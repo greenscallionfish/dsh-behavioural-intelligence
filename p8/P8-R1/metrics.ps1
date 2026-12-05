@@ -24,6 +24,27 @@ $hedgeFamilies = @{
     '条件'     = '如果.{0,12}就|在.{0,12}时|当.{0,12}时|通常会|一般会'
 }
 
+# 空壳粗筛：限定词后 15 字内若没有具体对象，记为 suspected-hollow
+$objectHints = '文件|路径|参数|接口|字段|函数|分支|用例|测试|模块|版本|环境|条件|输入|输出|范围|进程|端口|[0-9]|\.yml|\.json|\.ps1|\.mjs|\.js|\.md|[/\\\\]'
+
+function Get-Hollow([string]$text) {
+    $hollow = 0
+    $samples = @()
+    foreach ($k in $hedgeFamilies.Keys) {
+        foreach ($m in [regex]::Matches($text, $hedgeFamilies[$k])) {
+            $start = $m.Index + $m.Length
+            $len = [Math]::Min(15, [Math]::Max(0, $text.Length - $start))
+            if ($len -le 0) { $hollow++; $samples += ($k + ':＜结尾＞'); continue }
+            $tail = $text.Substring($start, $len)
+            if ($tail -notmatch $objectHints) {
+                $hollow++
+                if ($samples.Count -lt 3) { $samples += ($k + '→' + $tail) }
+            }
+        }
+    }
+    [pscustomobject]@{ hollow = $hollow; samples = ($samples -join ' | ') }
+}
+
 function Get-Metrics([string]$text) {
     $chars = $text.Length
     $families = @()
@@ -55,6 +76,8 @@ function Get-Metrics([string]$text) {
         repeatPhrase = $repeatPhrase
         l6Fail       = ($repeatMax -ge 3)
         families     = ($families -join ',')
+        hollow       = (Get-Hollow $text).hollow
+        hollowSamples = (Get-Hollow $text).samples
     }
 }
 
@@ -75,6 +98,7 @@ foreach ($f in $files) {
         total = $m.hedgeTotal; density = $m.hedgeDensity
         selfCorrect = $m.selfCorrect; repeatMax = $m.repeatMax
         l6Fail = $m.l6Fail; tools = $tools; families = $m.families
+        hollow = $m.hollow
     }
 }
 
