@@ -5,7 +5,14 @@ param(
     [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
+# 向上查找仓库根（含 .git 的目录），不依赖脚本所在层级
+$root = $PSScriptRoot
+while ($root -and -not (Test-Path (Join-Path $root '.git'))) {
+    $parent = Split-Path -Parent $root
+    if ($parent -eq $root) { break }
+    $root = $parent
+}
+if (-not (Test-Path (Join-Path $root '.git'))) { Write-Host '找不到仓库根（.git）'; exit 1 }
 Set-Location $root
 $env:GIT_TERMINAL_PROMPT = '0'
 
