@@ -80,5 +80,5 @@ tag：v0.6.1-baseline → r1.1-golden → r1.2-lang → r1.3-behavior → r1.4-f
 ## 7. 当前进度
 
 - R1.0：完成
-- R1.1：进行中（本轮采集）
+- R1.1：样本已定版（tag r1.1-golden）；E1 已用带轨迹样本更正（tag r1.1-golden-v2）
 - R1.2–R1.4：未开始
