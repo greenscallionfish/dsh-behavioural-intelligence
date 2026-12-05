@@ -1,0 +1,2 @@
+{"ts":"2026-12-06T02:23:15.9983256+08:00","turn":1,"source":"MODEL","tool":"glob","callId":"call_00_7Wd9w5DAdK1MHfiQ6b8Y0135","input":"{\"pattern\":\"**/test.mjs\"}","protocol":"p8-r13a-b"}
+{"ts":"2026-12-06T02:23:16.0053251+08:00","turn":1,"source":"MODEL","tool":"grep","callId":"call_01_5a3j69hYxviHRteamxDz5029","input":"{\"pattern\":\"assert\\\\.rejects\",\"include\":\"*.mjs\"}","protocol":"p8-r13a-b"}

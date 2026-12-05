@@ -81,4 +81,6 @@ tag：v0.6.1-baseline → r1.1-golden → r1.2-lang → r1.3-behavior → r1.4-f
 
 - R1.0：完成
 - R1.1：样本已定版（tag r1.1-golden）；E1 已用带轨迹样本更正（tag r1.1-golden-v2）
-- R1.2–R1.4：未开始
+- R1.2：✅ 保留（tag r1.2-lang）
+- R1.3-A：❌ 已判定回滚（限定未增加，出现 L6 违规，工具调用下降）
+- R1.3-B/C、R1.4、R1.5：未开始
