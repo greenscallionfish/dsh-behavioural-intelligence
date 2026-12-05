@@ -7,3 +7,9 @@ p8/P8-C3/runs/env/*.log
 # 系统
 Thumbs.db
 .DS_Store
+# 读取本机凭据路径的探针脚本，不进仓库
+cf-eng-phase1/peek-credentials.cjs
+
+# 运行期日志（web 实例持续写入）
+p8/P8-C3/runs/env/*.log*
+
