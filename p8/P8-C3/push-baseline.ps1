@@ -1,4 +1,4 @@
-# 把基线仓库推送到远端（需要先提供远端 URL）
+﻿# 把基线仓库推送到远端（需要先提供远端 URL）
 # 用法：.\tools\push-baseline.ps1 -Remote "https://github.com/<owner>/<repo>.git"
 param(
     [Parameter(Mandatory = $true)][string]$Remote,
