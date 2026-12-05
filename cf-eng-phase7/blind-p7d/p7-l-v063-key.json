@@ -1,0 +1,22 @@
+{
+  "P01": {
+    "task": "MOD",
+    "arm": "B",
+    "sample": "PG-MOD-V063"
+  },
+  "P02": {
+    "task": "MOD",
+    "arm": "A",
+    "sample": "PG-MOD-A"
+  },
+  "P03": {
+    "task": "READ",
+    "arm": "A",
+    "sample": "PG-READ-A3"
+  },
+  "P04": {
+    "task": "READ",
+    "arm": "B",
+    "sample": "PG-READ-V063"
+  }
+}

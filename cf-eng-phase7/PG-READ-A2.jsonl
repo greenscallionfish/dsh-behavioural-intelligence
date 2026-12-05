@@ -1,0 +1,4 @@
+{"type":"session","version":4,"id":"session-f1e3f2f8-1246-46bd-9c65-5c0fd97b55e3","createdAt":1796472135921,"cwd":"C:\\Users\\44762\\Documents\\deepseek-harness\\p7e-ws-A","isSeeded":false,"delegationDepth":0,"agentPreset":"standard"}
+{"type":"permission/preset","seq":0,"time":1796472135929,"data":{"preset":"workspace-write"}}
+{"type":"sandbox/mode","seq":1,"time":1796472135931,"data":{"mode":"workspace-write"}}
+{"type":"approval/policy","seq":2,"time":1796472135931,"data":{"policy":"ask"}}

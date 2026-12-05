@@ -1,0 +1,4 @@
+exit=0
+{"total":30.5,"average":15.25,"count":2}
+{"total":0,"average":0,"count":0}
+TypeError: orders[0].amount 必须是有限数字

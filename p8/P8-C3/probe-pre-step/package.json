@@ -1,0 +1,10 @@
+{
+  "name": "@local/p8-pre-step-probe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "P8-C3.3.5 read-only probe: records agent/pre-step payload structure for isolation verification. Does not modify state, prompt, or flow.",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "cordis.patch.yml", "README.md"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

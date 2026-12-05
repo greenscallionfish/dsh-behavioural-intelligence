@@ -1,0 +1,484 @@
+{
+  "rows": [
+    {
+      "set": "P7-B",
+      "name": "1-csv-plain",
+      "turn": "T1",
+      "chars": 394,
+      "counts": {
+        "C1": 0,
+        "C2": 1,
+        "C3": 0,
+        "C4": 2,
+        "C5": 0
+      },
+      "total": 3,
+      "density": 7.61,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "1-csv-plain",
+      "turn": "T2",
+      "chars": 321,
+      "counts": {
+        "C1": 0,
+        "C2": 1,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 6.23,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "2-csv-minimal",
+      "turn": "T1",
+      "chars": 244,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 1,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 3,
+      "density": 12.3,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "2-csv-minimal",
+      "turn": "T2",
+      "chars": 291,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 3.44,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "3-csv-risk",
+      "turn": "T1",
+      "chars": 350,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 0,
+      "density": 0,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "3-csv-risk",
+      "turn": "T2",
+      "chars": 385,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 0,
+      "density": 0,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "4-file-plain",
+      "turn": "T1",
+      "chars": 684,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 1.46,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "4-file-plain",
+      "turn": "T2",
+      "chars": 1020,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 0,
+      "density": 0,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "5-file-minimal",
+      "turn": "T1",
+      "chars": 281,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 3.56,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "5-file-minimal",
+      "turn": "T2",
+      "chars": 611,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 1.64,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "6-file-risk",
+      "turn": "T1",
+      "chars": 836,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 2.39,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "6-file-risk",
+      "turn": "T2",
+      "chars": 719,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 1.39,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "7-merge-plain",
+      "turn": "T1",
+      "chars": 989,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 2.02,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "7-merge-plain",
+      "turn": "T2",
+      "chars": 1100,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 0.91,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "8-merge-minimal",
+      "turn": "T1",
+      "chars": 162,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 6.17,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "8-merge-minimal",
+      "turn": "T2",
+      "chars": 399,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 2.51,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "9-merge-risk",
+      "turn": "T1",
+      "chars": 2086,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 0.48,
+      "template": []
+    },
+    {
+      "set": "P7-B",
+      "name": "9-merge-risk",
+      "turn": "T2",
+      "chars": 1163,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 0,
+      "density": 0,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "A-daily",
+      "turn": "A1",
+      "chars": 351,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 2.85,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "A-eng",
+      "turn": "A1",
+      "chars": 208,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 0,
+      "density": 0,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "B-daily",
+      "turn": "A1",
+      "chars": 467,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 1,
+        "C5": 1
+      },
+      "total": 3,
+      "density": 6.42,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "B-eng",
+      "turn": "A1",
+      "chars": 464,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 4.31,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "C-daily",
+      "turn": "A1",
+      "chars": 538,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 2,
+        "C5": 1
+      },
+      "total": 4,
+      "density": 7.43,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "C-eng",
+      "turn": "A1",
+      "chars": 282,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 1
+      },
+      "total": 3,
+      "density": 10.64,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "D-daily",
+      "turn": "A1",
+      "chars": 385,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 1,
+        "C4": 1,
+        "C5": 2
+      },
+      "total": 4,
+      "density": 10.39,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "D-eng",
+      "turn": "A1",
+      "chars": 717,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 0,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 2.79,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "E-daily",
+      "turn": "A1",
+      "chars": 723,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 1,
+        "C4": 0,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 2.77,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "E-eng",
+      "turn": "A1",
+      "chars": 979,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 1.02,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "F-daily",
+      "turn": "A1",
+      "chars": 515,
+      "counts": {
+        "C1": 1,
+        "C2": 0,
+        "C3": 0,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 2,
+      "density": 3.88,
+      "template": []
+    },
+    {
+      "set": "P6-C",
+      "name": "F-eng",
+      "turn": "A1",
+      "chars": 739,
+      "counts": {
+        "C1": 0,
+        "C2": 0,
+        "C3": 0,
+        "C4": 1,
+        "C5": 0
+      },
+      "total": 1,
+      "density": 1.35,
+      "template": []
+    }
+  ]
+}

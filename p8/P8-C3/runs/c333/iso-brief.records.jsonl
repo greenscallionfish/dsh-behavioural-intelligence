@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T23:13:50.8222767+08:00","turn":1,"source":"MODEL","tool":"pwsh","callId":"call_00_z9kTDTdVidhEpv7ieTLI0786","input":"{\"command\":\"Get-ChildItem -Force -Name | Sort-Object\",\"description\":\"List names in current directory\"}","resultStatus":"completed","dedupKey":"call_00_z9kTDTdVidhEpv7ieTLI0786"}
+{"ts":"2026-12-05T23:13:50.8332731+08:00","source":"HOST","plugin":"llm-deepseek-api-key","detail":"model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)"}

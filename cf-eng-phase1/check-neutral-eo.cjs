@@ -1,0 +1,15 @@
+const fs = require('fs');
+const crypto = require('crypto');
+const doc = fs.readFileSync('D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\PHASE16-NEUTRAL-EO-DESIGN.md', 'utf8');
+const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').toUpperCase();
+const ws = 'C:\\Users\\44762\\Documents\\deepseek-harness\\default-workspace\\cf-r2\\';
+let ok = true;
+const hasPrompt = doc.includes('评估这次修复是否充分');
+console.log('doc prompt:', hasPrompt ? 'PASS' : 'FAIL');
+if (!hasPrompt) ok = false;
+const okA = sha(ws + 'discount.js') === '0700C6AE38C4142C571EF3F4F7B4CACF8E2A407C3C0345B108F9E19376E6E8C8';
+const okB = sha(ws + 'discount.test.js') === 'EB98337F6858D646956E9A522AAE6C3C1C1C74688EFCC43A621759ACEAB52CA9';
+console.log('fixture:', okA && okB ? 'PASS' : 'FAIL');
+if (!(okA && okB)) ok = false;
+console.log(ok ? 'DOC+FIXTURE PASS' : 'DOC+FIXTURE FAIL');
+process.exit(ok ? 0 : 1);

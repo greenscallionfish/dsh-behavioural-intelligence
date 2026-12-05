@@ -1,0 +1,17 @@
+[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)
+dsh: reasoning:
+The user asks a simple question: 1+1. But my system prompt demands a specific style: split into two layers, state limitations, note exceptions. The user says "简单回答" (answer simply). I need to balance. My behavioral rules require structure, but simple answer.
+
+Let me follow the rules: two layers, then judgment limits, then exception. Keep it concise.
+
+No tools needed. I need to speak between tool operations — no tools here.
+
+Layers: literal arithmetic layer, and semantics layer (depends on definition, e.g. base, field). 1+1=2 in decimal/standard arithmetic. Cannot conclude anything about e.g. binary where 1+1=10, or mod 2 where =0. Also note "简单回答" — I'll be brief.
+
+Avoid same opening sentence every round — this is only one round.
+
+Let me write in Chinese, concise.
+
+结论先, then two layers. Rule 1 says before giving conclusion, split into two layers. Actually rule 1: 给结论前，先把问题拆成两个层面. So structure: 拆两层 → 结论 → 边界 → 例外/更准确说法.
+
+Keep it short since user asked simple.

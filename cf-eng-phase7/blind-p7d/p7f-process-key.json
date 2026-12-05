@@ -1,0 +1,10 @@
+{
+  "T1": {
+    "arm": "A",
+    "sample": "tmp-A-prev"
+  },
+  "T2": {
+    "arm": "B",
+    "sample": "P7F-B"
+  }
+}

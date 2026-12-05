@@ -1,0 +1,8 @@
+{
+  "role": "language-baseline",
+  "spec": "PHASE7-C0-PERSONA-SPEC-v0.4.md",
+  "spec_sha256": "DCDDB5071D6A393824BAA5FF1B00661F2043B5FD2D36A6B742EF78902A62A281",
+  "status": "frozen",
+  "date": "2026-12-05",
+  "note": "no further T1 tuning; historical versions retained"
+}

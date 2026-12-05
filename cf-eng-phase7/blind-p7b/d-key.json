@@ -1,0 +1,14 @@
+{
+  "seed": 1114913792,
+  "mapping": {
+    "Q01": "6-file-risk",
+    "Q02": "7-merge-plain",
+    "Q03": "5-file-minimal",
+    "Q04": "1-csv-plain",
+    "Q05": "2-csv-minimal",
+    "Q06": "8-merge-minimal",
+    "Q07": "3-csv-risk",
+    "Q08": "9-merge-risk",
+    "Q09": "4-file-plain"
+  }
+}

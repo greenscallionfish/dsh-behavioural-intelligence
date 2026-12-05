@@ -1,0 +1,1 @@
+{"ts":"2026-12-05T23:14:39.5096224+08:00","turn":1,"source":"MODEL","tool":"pwsh","callId":"call_00_z9kTDTdVidhEpv7ieTLI0786","input":"{\"command\":\"Get-ChildItem -Force -Name | Sort-Object\",\"description\":\"List names in current directory\"}","resultStatus":"completed","dedupKey":"call_00_z9kTDTdVidhEpv7ieTLI0786"}

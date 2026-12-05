@@ -1,0 +1,4 @@
+D:\dsh-codex-behavioural-intelligence\p8\P8-C3\runs\t.ps1 : deliberate-stderr
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,t.ps1
+ 

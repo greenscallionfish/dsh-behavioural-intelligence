@@ -1,0 +1,8 @@
+{"type":"session","sessionId":"session-9ee0d604-e259-4d81-abb4-fe299bf55a62","cwd":"D:\\dsh-codex-behavioural-intelligence"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"thinking","text":""}
+{"type":"text","text":"好。"}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":150,"outputTokens":3,"cacheReadTokens":6656,"cacheWriteTokens":0,"totalTokens":6809}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"completed"}}
+{"type":"final","sessionId":"session-9ee0d604-e259-4d81-abb4-fe299bf55a62","reason":{"kind":"completed"},"text":"好。"}

@@ -1,0 +1,23 @@
+exit=0
+✔ 解析 JSON 配置 (4.0561ms)
+✔ 解析 +json 后缀的媒体类型 (0.4973ms)
+✔ 解析表单配置，同名键收集成数组 (0.5308ms)
+✔ 空 body 默认报 400 (0.7839ms)
+✔ allowEmpty 时空 body 返回空对象 (0.3543ms)
+✔ JSON 语法错误报 INVALID_JSON (0.4507ms)
+✔ 数组或标量顶层 JSON 被拒绝 (0.8059ms)
+✔ 拒绝原型污染键（含深层） (0.7809ms)
+✔ 超限 body 报 413：无 content-length 的流式路径 (0.3454ms)
+✔ 超限 body 报 413：靠 content-length 提前拦截 (1.0035ms)
+✔ 不支持的 Content-Type 报 415，缺失也报 415 (0.4529ms)
+✔ 非法 UTF-8 被拒绝而不是静默替换 (0.7257ms)
+✔ 嵌套过深报 TOO_DEEP (0.3764ms)
+✔ 结果能与 mergeConfigs 合并（回归：保持普通对象） (1.4096ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20.7617

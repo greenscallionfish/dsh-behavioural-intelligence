@@ -1,0 +1,9 @@
+exit=0
+PASS  嵌套
+PASS  带BOM
+PASS  数组根节点
+PASS  文件不存在  (code=ENOENT)
+PASS  普通对象
+PASS  语法错误  (code=ERR_INVALID_JSON)
+
+6/6 通过

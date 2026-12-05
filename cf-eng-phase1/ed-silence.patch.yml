@@ -1,0 +1,8 @@
+# CF-Engineering experiment overlay: silence the ED gate steer for the 6 A/B/C runs.
+# The gate false-positives on ordinary shell stderr redirection (`2>&1`, `2>nul`),
+# which injects a mid-turn "verify" task and changes the final answer.
+# maxBlocksPerTurn: 0 keeps the ED plugin loaded (evidence_record etc.) but disables steering.
+- id: engineering-discipline
+  name: "@local/dsh-engineering-discipline"
+  config:
+    maxBlocksPerTurn: 0

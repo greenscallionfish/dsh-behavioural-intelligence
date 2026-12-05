@@ -1,0 +1,2 @@
+exit=1
+stdoutLen=0

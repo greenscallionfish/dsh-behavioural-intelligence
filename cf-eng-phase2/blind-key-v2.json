@@ -1,0 +1,50 @@
+{
+  "seed": 20261205,
+  "mapping": {
+    "T1": {
+      "file": "BI-OFF-J-O.md",
+      "group": "BIOFF_J-O",
+      "session": "13fa4d6a"
+    },
+    "T2": {
+      "file": "BI-OFF-E-O.md",
+      "group": "BIOFF_E-O",
+      "session": "6f3e19cb"
+    },
+    "T3": {
+      "file": "R2-J-S.md",
+      "group": "R2_J-S",
+      "session": "e991c431"
+    },
+    "T4": {
+      "file": "NEUTRAL-E-O.md",
+      "group": "BIOFF_NEUTRAL_E-O",
+      "session": "8fa1e936"
+    },
+    "T5": {
+      "file": "BI-OFF-J-S.md",
+      "group": "BIOFF_J-S",
+      "session": "9d37b291"
+    },
+    "T6": {
+      "file": "R2-E-O.md",
+      "group": "R2_E-O",
+      "session": "de0b1777"
+    },
+    "T7": {
+      "file": "BI-OFF-E-S.md",
+      "group": "BIOFF_E-S",
+      "session": "81aa50b8"
+    },
+    "T8": {
+      "file": "R2-J-O.md",
+      "group": "R2_J-O",
+      "session": "52b32685"
+    },
+    "T9": {
+      "file": "R2-E-S.md",
+      "group": "R2_E-S",
+      "session": "d5367959"
+    }
+  }
+}

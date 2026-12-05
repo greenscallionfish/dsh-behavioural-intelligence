@@ -1,0 +1,3 @@
+- insert:
+    - id: behavioral-intelligence
+      name: '@local/dsh-behavioral-intelligence'

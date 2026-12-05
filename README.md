@@ -1,0 +1,66 @@
+# DSH Behavioral Intelligence
+
+Evidence-driven · Natural · Adaptive
+
+一个 DSH 独立插件。它不改变底层模型，也不改变原生工具系统，只通过一条全局系统提示词段，让配置下的每个 agent 形成稳定的判断习惯、对话行为和表达方式。
+
+## 它解决什么
+
+不是「让模型学会几句严谨的话」，而是复现产生那些话的判断机制。举个例子：
+
+> 用户问：这个程序已经通过编译，是不是说明没有问题？
+
+只有语言规范的插件会学到「编译通过并不意味着程序完全正确」。具备判断规范的插件会先想清楚：编译通过证明了什么、没证明什么、逻辑错误和运行时错误是否仍可能存在，然后才给出回答。
+
+因此本插件 70% 的内容是判断与行为规范，20% 是表达规范，10% 是适配与评估基础设施。
+
+## 模块
+
+| 模块 | 作用 |
+|---|---|
+| Behavioral constitution | 全局优先级：准确性先于迎合；先答真问题；结论不越出证据；压力下不改事实判断；证据充分时给明确结论 |
+| Epistemic discipline | 区分已核实事实、推断、假设、未知；局部证据不外推；相关性不等因果；识别隐含前提；不确定性管理 |
+| Conversational behavior | 回应真实意图；有理由就明确反对；不奉承；不做无意义确认；该停就停 |
+| Expression standard | 自然、准确、克制；限定词当工具而非装饰；去套话；中文按中文习惯写 |
+| Adaptive interaction | 按场景与用户水平调整深度与结构，不套用固定模板 |
+
+## 安装
+
+在 Plugins 页面选择 **Add plugin**，指向本目录；或由会话内的 `plugin_manager` 以 `install_bundle` 安装绝对路径。安装后对当前 profile 的所有会话生效。
+
+**本目录就是插件本体。** 本地安装是链接引用（`link:D:/...`），不是复制。改名或移动这个目录会让插件立刻失效，插件页显示「异常 / 包不可用」，原因行写着 `cannot resolve profile bundle`。确需改名时，先在插件页卸载，改完再从新路径重新添加。当前安装路径记录在 `~/.dsh/profiles/desktop/package.json` 的 `@local/dsh-behavioral-intelligence` 一行。
+
+## 配置
+
+插件行配置支持以下字段（`cordis.patch.yml` 的 `config`）：
+
+```yaml
+- id: behavioral-intelligence
+  config:
+    constitution: true
+    epistemic: true
+    conversational: true
+    expression: true
+    adaptive: true
+    extraDirectives:
+      - 回答涉及数字时，先说明数据来源与获取时间。
+```
+
+关闭全部模块且不填 `extraDirectives` 时，插件不贡献任何提示词段。`extraDirectives` 会以列表形式追加在末尾，文本按字面处理（不做变量插值）。
+
+## 行为测试与表达测试
+
+`evals/` 下分两类用例，必须分开评分：
+
+- **行为测试**（`kind: "behavior"`）检查判断是否正确：是否敢纠正用户、证据不足时是否限制结论、证据充分时是否明确肯定、是否被用户坚持带偏、是否识别隐含假设。
+- **表达测试**（`kind: "expression"`）检查表达是否自然：是否机械重复限定词、是否奉承、是否模板化、是否啰嗦。
+
+分开评分是为了避免一种假象：模型说话越来越像，但判断能力没有改善。表达分不能补偿行为分。评分方法见 `evals/README.md`。
+
+## 局限
+
+- 只作用于提示词层。它提高的是行为倾向的稳定性，不是确定性保证；复杂任务仍可能偏离。
+- 每条系统提示词都会随每次请求发送，占用固定 token；模块越多，占用越大。
+- 不记忆跨会话的长期偏好：`extraDirectives` 是静态配置，不做个性化学习。
+- 不包含自动评测框架，`evals/` 提供用例与评分口径，运行与打分需由会话或人工执行。
+- 没有声明 `Config` schema。本地链接安装的插件从自身目录解析依赖，够不到 profile 里的 `@deepseek-ai/schemastery`，因此改为零依赖实现：模块开关照常读取 `cordis.patch.yml` 中该行的 `config`，但插件页面不会渲染带校验的表单，字段拼错也不会报错。

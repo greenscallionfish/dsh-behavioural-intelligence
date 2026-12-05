@@ -1,0 +1,4 @@
+# P8 最小探针：以一次 insert 挂载一行，不做其它改动
+- insert:
+    - id: p8-state-probe
+      name: "@local/p8-state-probe"

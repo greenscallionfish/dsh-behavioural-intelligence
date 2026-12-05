@@ -1,0 +1,13 @@
+{
+  "path": "storageDomain",
+  "fallback": false,
+  "error": null,
+  "seeded": false,
+  "value": {
+    "state": "verbose",
+    "text": "先拆两层，给结论后说明能证明到什么程度，再补一个例外。",
+    "updatedAt": "2026-12-05T15:17:38.867Z"
+  },
+  "openMs": 101,
+  "at": "2026-12-05T15:17:42.435Z"
+}

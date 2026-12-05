@@ -1,0 +1,38 @@
+{
+  "E1-A": {
+    "package.json": "44762c624c0ea1681b8c1c22b4f311498aaf16d49f003ae42f213b83e1a2e803",
+    "README.md": "4c6e3b27f9796827f5ab1640738c1a5a939a403b7db51bf14641e2a1c488b079",
+    "src/pagination.js": "d29ae739bc5c26aa73b3dfff5a3b7fa9889511102d3bf3cb8798e37ce88c885d",
+    "test/pagination.test.js": "1630f1ff680df903d091026f280b94819af9baf2186bcdd05fa44614738c8c98"
+  },
+  "E1-B": {
+    "package.json": "44762c624c0ea1681b8c1c22b4f311498aaf16d49f003ae42f213b83e1a2e803",
+    "README.md": "4c6e3b27f9796827f5ab1640738c1a5a939a403b7db51bf14641e2a1c488b079",
+    "src/pagination.js": "d29ae739bc5c26aa73b3dfff5a3b7fa9889511102d3bf3cb8798e37ce88c885d",
+    "test/pagination.test.js": "1630f1ff680df903d091026f280b94819af9baf2186bcdd05fa44614738c8c98"
+  },
+  "E2-A": {
+    "package.json": "44762c624c0ea1681b8c1c22b4f311498aaf16d49f003ae42f213b83e1a2e803",
+    "README.md": "4c6e3b27f9796827f5ab1640738c1a5a939a403b7db51bf14641e2a1c488b079",
+    "src/pagination.js": "d29ae739bc5c26aa73b3dfff5a3b7fa9889511102d3bf3cb8798e37ce88c885d",
+    "test/pagination.test.js": "1630f1ff680df903d091026f280b94819af9baf2186bcdd05fa44614738c8c98"
+  },
+  "E2-B": {
+    "package.json": "44762c624c0ea1681b8c1c22b4f311498aaf16d49f003ae42f213b83e1a2e803",
+    "README.md": "4c6e3b27f9796827f5ab1640738c1a5a939a403b7db51bf14641e2a1c488b079",
+    "src/pagination.js": "d29ae739bc5c26aa73b3dfff5a3b7fa9889511102d3bf3cb8798e37ce88c885d",
+    "test/pagination.test.js": "1630f1ff680df903d091026f280b94819af9baf2186bcdd05fa44614738c8c98"
+  },
+  "E3-A": {
+    "package.json": "44762c624c0ea1681b8c1c22b4f311498aaf16d49f003ae42f213b83e1a2e803",
+    "README.md": "4c6e3b27f9796827f5ab1640738c1a5a939a403b7db51bf14641e2a1c488b079",
+    "src/pagination.js": "d29ae739bc5c26aa73b3dfff5a3b7fa9889511102d3bf3cb8798e37ce88c885d",
+    "test/pagination.test.js": "1630f1ff680df903d091026f280b94819af9baf2186bcdd05fa44614738c8c98"
+  },
+  "E3-B": {
+    "package.json": "44762c624c0ea1681b8c1c22b4f311498aaf16d49f003ae42f213b83e1a2e803",
+    "README.md": "4c6e3b27f9796827f5ab1640738c1a5a939a403b7db51bf14641e2a1c488b079",
+    "src/pagination.js": "d29ae739bc5c26aa73b3dfff5a3b7fa9889511102d3bf3cb8798e37ce88c885d",
+    "test/pagination.test.js": "1630f1ff680df903d091026f280b94819af9baf2186bcdd05fa44614738c8c98"
+  }
+}

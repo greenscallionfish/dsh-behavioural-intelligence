@@ -1,0 +1,17 @@
+exit=0
+{"total":30.5,"average":15.25,"count":2}
+{"total":0,"average":0,"count":0}
+TypeError: orders[0].amount 必须是有限数字
+✔ normal orders (0.8992ms)
+✔ empty orders (0.7551ms)
+✔ string amount throws (0.3806ms)
+✔ NaN amount throws (0.1322ms)
+✔ non-array throws (0.1311ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.7906

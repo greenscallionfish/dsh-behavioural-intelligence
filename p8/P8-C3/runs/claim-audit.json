@@ -1,0 +1,86 @@
+﻿[
+    {
+        "sample":  "d1-register.events",
+        "tools":  0,
+        "chars":  0,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "d1-register2.events",
+        "tools":  0,
+        "chars":  1,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "d2-write.events",
+        "tools":  0,
+        "chars":  1,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "good_tag_01.events",
+        "tools":  1,
+        "chars":  4,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "iso-brief.events",
+        "tools":  1,
+        "chars":  282,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "model-branch.events",
+        "tools":  1,
+        "chars":  4,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "origin-field.events",
+        "tools":  0,
+        "chars":  2,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "r0-eng-1.events",
+        "tools":  19,
+        "chars":  3441,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "r0-wanan-tools.events",
+        "tools":  0,
+        "chars":  343,
+        "claims":  "跑过",
+        "verdict":  "⚠ 无工具却有核查声明"
+    },
+    {
+        "sample":  "rewrite-smoke.events",
+        "tools":  0,
+        "chars":  2,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "verify-classify.events",
+        "tools":  1,
+        "chars":  4,
+        "claims":  "—",
+        "verdict":  "无声明"
+    },
+    {
+        "sample":  "verify-classify2.events",
+        "tools":  1,
+        "chars":  4,
+        "claims":  "—",
+        "verdict":  "无声明"
+    }
+]

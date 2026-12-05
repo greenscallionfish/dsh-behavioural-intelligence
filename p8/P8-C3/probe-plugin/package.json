@@ -1,0 +1,10 @@
+{
+  "name": "@local/p8-state-probe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "P8-C3.3 minimal probe: registers the prompt variable p8_state so persona text can vary by runtime state.",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "cordis.patch.yml", "state.json", "README.md"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

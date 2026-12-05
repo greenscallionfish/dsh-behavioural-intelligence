@@ -1,0 +1,74 @@
+﻿[
+    {
+        "port":  12901,
+        "pid":  2764,
+        "started":  "\/Date(1796472314505)\/",
+        "profile":  "(default)",
+        "patch":  "\"D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml\"",
+        "fingerprint":  "",
+        "cpuSec":  112.1
+    },
+    {
+        "port":  12903,
+        "pid":  4916,
+        "started":  "\/Date(1796473979202)\/",
+        "profile":  "(default)",
+        "patch":  "\"D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml\"; \"D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\gpt-persona-v0.5.patch.yml\"",
+        "fingerprint":  "",
+        "cpuSec":  68.7
+    },
+    {
+        "port":  12904,
+        "pid":  11420,
+        "started":  "\/Date(1796469178166)\/",
+        "profile":  "(default)",
+        "patch":  "D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml; D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\p7-l-v0.6.patch.yml",
+        "fingerprint":  "ed-silence.patch.yml:D2033330; p7-l-v0.6.patch.yml:D7A5A7B5",
+        "cpuSec":  80.5
+    },
+    {
+        "port":  12905,
+        "pid":  12120,
+        "started":  "\/Date(1796470040244)\/",
+        "profile":  "(default)",
+        "patch":  "D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml; D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\p7-l-v0.6.1.patch.yml",
+        "fingerprint":  "ed-silence.patch.yml:D2033330; p7-l-v0.6.1.patch.yml:9FE44F9E",
+        "cpuSec":  83
+    },
+    {
+        "port":  12906,
+        "pid":  11376,
+        "started":  "\/Date(1796471470050)\/",
+        "profile":  "(default)",
+        "patch":  "D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml; D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\p7-l-v0.6.2.patch.yml",
+        "fingerprint":  "ed-silence.patch.yml:D2033330; p7-l-v0.6.2.patch.yml:55DDBB29",
+        "cpuSec":  70.4
+    },
+    {
+        "port":  12907,
+        "pid":  28768,
+        "started":  "\/Date(1796472072226)\/",
+        "profile":  "(default)",
+        "patch":  "D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml; D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\p7-l-v0.6.3.patch.yml",
+        "fingerprint":  "ed-silence.patch.yml:D2033330; p7-l-v0.6.3.patch.yml:7F7B513B",
+        "cpuSec":  88.2
+    },
+    {
+        "port":  12908,
+        "pid":  13412,
+        "started":  "\/Date(1796472855747)\/",
+        "profile":  "(default)",
+        "patch":  "D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml; D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\p7-l-v0.6.4.patch.yml",
+        "fingerprint":  "ed-silence.patch.yml:D2033330; p7-l-v0.6.4.patch.yml:D3C7449B",
+        "cpuSec":  68.5
+    },
+    {
+        "port":  12909,
+        "pid":  3360,
+        "started":  "\/Date(1796475192086)\/",
+        "profile":  "(default)",
+        "patch":  "D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase1\\ed-silence.patch.yml; D:\\dsh-codex-behavioural-intelligence\\cf-eng-phase7\\persona\\p7-g-v0.7.0.patch.yml",
+        "fingerprint":  "ed-silence.patch.yml:D2033330; p7-g-v0.7.0.patch.yml:C904035E",
+        "cpuSec":  70
+    }
+]

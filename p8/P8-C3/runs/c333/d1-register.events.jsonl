@@ -1,0 +1,6 @@
+{"type":"session","sessionId":"session-fc468da2-66e4-447d-90b1-6af913f47ac0","cwd":"D:\\dsh-codex-behavioural-intelligence"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"status","phase":"step_end","turn":1,"step":1}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"error","error":{"message":"unknown prompt variable \"{{p8_state}}\" in section \"deployment:persona-prefix\"; registered variables: provider, model","code":"UNKNOWN"}}}
+{"type":"final","sessionId":"session-fc468da2-66e4-447d-90b1-6af913f47ac0","reason":{"kind":"error","error":{"message":"unknown prompt variable \"{{p8_state}}\" in section \"deployment:persona-prefix\"; registered variables: provider, model","code":"UNKNOWN"}},"text":""}

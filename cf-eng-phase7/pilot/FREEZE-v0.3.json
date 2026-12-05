@@ -1,0 +1,11 @@
+{
+  "spec": "PHASE7-C0-PERSONA-SPEC-v0.3.md",
+  "spec_sha256": "A214CA6B81C40BCA81A1F41D99ECAE06F13ABD64475529B3A01F8418651B4F4B",
+  "status": "frozen",
+  "date": "2026-12-05",
+  "note": "P7-C.1 data preserved; BI/ED/EF untouched",
+  "overlay": "persona/gpt-persona-v0.3.patch.yml",
+  "overlay_sha256": "315294FB24F8D05E33D6ED7B4C132EAB49F794A347C4F8DF8864EE3E7843FC89",
+  "config_dump_sha256": "6FD4385A6ACB1C4C8E2B739A45BCCBCADD1C00D8E9ED4214DE96CBBEFF452710",
+  "b_http": 200
+}

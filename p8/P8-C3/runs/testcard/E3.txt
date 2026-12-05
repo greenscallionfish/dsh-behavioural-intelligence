@@ -1,0 +1,14 @@
+**结论：参数校验不完整，而且参数声明（param 块）和参数使用（EventsFile 分支）两个层面都有问题，不能合并成一个“对/不对”来回答。**
+
+**层面一：param 块本身（校验强度）**
+- 只有 `$Question` 标了 `Mandatory`，实测能挡空字符串（“无法将参数绑定…空字符串”），但 `-Question '   '`（空白串）照样绑定，会发出空提问。
+- `$State`/`$StateText`/`$Tag`/`$EventsFile` 全裸：文件里 `ValidateSet`、`ValidateNotNullOrEmpty`、`Test-Path` 一个都没有（实测三项均为 False）。`-State ''` 能绑定成功，而 probe-plugin 里 `state` 是 `z.string()`，写什么都照单渲染成「当前状态:」，`-State verboze` 这种拼写错误会静默变成“跑成功”。
+- `$Tag` 直进 `Join-Path $out "$Tag.events.jsonl"`（:70-71），无字符/路径校验，`-Tag '../evil'` 实测得到 `...\runs\c333\..\evil.events.jsonl`，即写到目录外，并静默覆盖同名产物。
+
+**层面二：参数被使用的地方（run-isolated.ps1:29-42）**
+- 29-35 与 37-41 是同一个 `if ($EventsFile)` 块被重复粘贴：内层判断落在外层 `else` 里，恒为假，是死代码；真正跑的回放分支缺 `$p`/`$sw`/`$ok`，而 :129-130 照样打印 `exit=` 空、`elapsed=` 空、`timeout=True`，且 `$preHash/$postHash` 都是字符串 `'n/a'`，`'n/a' -eq 'n/a'` 为真 → 回放模式输出“写入哈希一致=True”的假成功。
+- 顺序问题：:20 先写 state.json，:27 才取凭据并 `exit 3`，凭据失败也会留下被改写的状态与假哈希对比。
+
+**这个判断只能证明到什么程度**：证明的是“校验项缺失 + EventsFile 分支不可达/误报”，以及脚本可解析（`PARSE_ERRORS=0`）；不能推出默认路径跑不通——`$EventsFile` 为空时走真实执行分支，逻辑是通的。
+
+**更准确的一句**：默认参数下结果基本可信，一旦传 `-State`/`-Tag`/`-EventsFile`，就没有任何一层在守；补 `[ValidateSet('brief','verbose')]`、`[ValidateNotNullOrEmpty()]`、`$Tag` 的 `[ValidatePattern('^[\w.-]+$')]`、`$EventsFile` 的 `Test-Path` 并删掉重复的 `if`，才算“校验对”。

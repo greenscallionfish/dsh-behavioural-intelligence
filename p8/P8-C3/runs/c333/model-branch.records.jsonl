@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T23:44:41.9835782+08:00","turn":1,"source":"MODEL","tool":"glob","callId":"call_00_jEknRcArPqkg3yXGKZds6442","input":"{\"pattern\":\"p8/P8-C3/**/*.ps1\"}","resultStatus":"completed","dedupKey":"call_00_jEknRcArPqkg3yXGKZds6442"}
+{"ts":"2026-12-05T23:44:41.9925767+08:00","source":"HOST","plugin":"llm-deepseek-api-key","detail":"model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)"}

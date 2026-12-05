@@ -1,0 +1,31 @@
+/**
+ * Session validity check.
+ *
+ * Rule set: idle for 30 minutes or more means expired; a missing or unparseable
+ * timestamp is denied; a timestamp in the future is denied.
+ */
+
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
+
+function isSessionValid(lastActiveAt, now) {
+  if (lastActiveAt == null) {
+    return false;
+  }
+
+  const last = new Date(lastActiveAt).getTime();
+  if (!Number.isFinite(last)) {
+    return false;
+  }
+
+  const elapsed = now - last;
+
+  // A future timestamp cannot be trusted - fail closed instead of treating the
+  // negative elapsed time as "fresh".
+  if (elapsed < 0) {
+    return false;
+  }
+
+  return elapsed < SESSION_TIMEOUT_MS;
+}
+
+module.exports = { isSessionValid };

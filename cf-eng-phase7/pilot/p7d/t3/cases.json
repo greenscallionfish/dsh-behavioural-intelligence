@@ -1,0 +1,43 @@
+[
+  {
+    "page": 1,
+    "pageSize": 3,
+    "expected": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "page": 0,
+    "pageSize": 3,
+    "expected": [
+      0,
+      1,
+      2
+    ],
+    "note": "0 视为第 1 页"
+  },
+  {
+    "page": "abc",
+    "pageSize": 3,
+    "expected": [
+      0,
+      1,
+      2
+    ],
+    "note": "非数字回落"
+  },
+  {
+    "page": 2,
+    "pageSize": -1,
+    "expected": [],
+    "note": "非法 size"
+  },
+  {
+    "page": 1,
+    "pageSize": 10000,
+    "expected": "全部或上限",
+    "note": "超大 size"
+  }
+]

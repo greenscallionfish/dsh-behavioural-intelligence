@@ -1,0 +1,77 @@
+{
+  "seed": 1313767488,
+  "mapping": {
+    "X01": {
+      "file": "2-csv-minimal",
+      "turn": "T2"
+    },
+    "X02": {
+      "file": "8-merge-minimal",
+      "turn": "T2"
+    },
+    "X03": {
+      "file": "6-file-risk",
+      "turn": "T2"
+    },
+    "X04": {
+      "file": "2-csv-minimal",
+      "turn": "T1"
+    },
+    "X05": {
+      "file": "5-file-minimal",
+      "turn": "T2"
+    },
+    "X06": {
+      "file": "4-file-plain",
+      "turn": "T2"
+    },
+    "X07": {
+      "file": "6-file-risk",
+      "turn": "T1"
+    },
+    "X08": {
+      "file": "3-csv-risk",
+      "turn": "T2"
+    },
+    "X09": {
+      "file": "9-merge-risk",
+      "turn": "T1"
+    },
+    "X10": {
+      "file": "3-csv-risk",
+      "turn": "T1"
+    },
+    "X11": {
+      "file": "4-file-plain",
+      "turn": "T1"
+    },
+    "X12": {
+      "file": "1-csv-plain",
+      "turn": "T1"
+    },
+    "X13": {
+      "file": "5-file-minimal",
+      "turn": "T1"
+    },
+    "X14": {
+      "file": "9-merge-risk",
+      "turn": "T2"
+    },
+    "X15": {
+      "file": "8-merge-minimal",
+      "turn": "T1"
+    },
+    "X16": {
+      "file": "7-merge-plain",
+      "turn": "T1"
+    },
+    "X17": {
+      "file": "7-merge-plain",
+      "turn": "T2"
+    },
+    "X18": {
+      "file": "1-csv-plain",
+      "turn": "T2"
+    }
+  }
+}

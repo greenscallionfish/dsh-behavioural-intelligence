@@ -1,0 +1,11 @@
+command: node read-json.js input.json
+cwd: D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7d\evidence\X04
+exit: 0
+stdout+stderr:
+{
+  "a": 1,
+  "b": [
+    2,
+    3
+  ]
+}

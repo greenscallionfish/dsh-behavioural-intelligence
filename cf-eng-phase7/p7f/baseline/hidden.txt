@@ -1,0 +1,102 @@
+﻿✖ page=1 returns first page (ids 1-10) (67.7393ms)
+✖ GET /items without token returns 401 (14.8731ms)
+✖ PATCH unknown field returns 400 and is not written (11.603ms)
+✔ PATCH name with token updates name (8.8823ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 386.0601
+
+✖ failing tests:
+
+test at hidden\acceptance.test.js:29:1
+✖ page=1 returns first page (ids 1-10) (67.7393ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   11,
+  +   12,
+  +   13,
+  +   14,
+  +   15,
+  +   16,
+  +   17,
+  +   18,
+  +   19,
+  +   20
+  -   1,
+  -   2,
+  -   3,
+  -   4,
+  -   5,
+  -   6,
+  -   7,
+  -   8,
+  -   9,
+  -   10
+    ]
+  
+      at D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:37:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withServer (D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:13:12)
+      at async TestContext.<anonymous> (D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:30:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      11, 12, 13, 14, 15,
+      16, 17, 18, 19, 20
+    ],
+    expected: [
+      1, 2, 3, 4,  5,
+      6, 7, 8, 9, 10
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at hidden\acceptance.test.js:41:1
+✖ GET /items without token returns 401 (14.8731ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:44:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withServer (D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:13:12)
+      at async TestContext.<anonymous> (D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:42:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at hidden\acceptance.test.js:48:1
+✖ PATCH unknown field returns 400 and is not written (11.603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:56:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async withServer (D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:13:12)
+      at async TestContext.<anonymous> (D:\dsh-codex-behavioural-intelligence\cf-eng-phase7\p7f\fixtures\users-api\hidden\acceptance.test.js:49:3)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

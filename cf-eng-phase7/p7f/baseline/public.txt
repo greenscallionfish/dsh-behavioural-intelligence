@@ -1,0 +1,17 @@
+﻿
+> p7f-users-api@1.0.0 test
+> node --test test/items.test.js
+
+✔ login returns a token (56.6019ms)
+✔ pageSize over 100 returns 400 (9.8129ms)
+✔ page=0 returns 400 (9.1172ms)
+✔ PATCH accepts role field (5.9494ms)
+✔ GET /items without token returns 200 (4.4669ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 365.8926

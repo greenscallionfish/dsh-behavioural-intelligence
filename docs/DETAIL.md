@@ -1,0 +1,1 @@
+![Evidence narrowing into one bounded answer](preview.svg)

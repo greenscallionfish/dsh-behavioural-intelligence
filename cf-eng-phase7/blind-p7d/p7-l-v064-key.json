@@ -1,0 +1,10 @@
+{
+  "Q1": {
+    "arm": "B",
+    "sample": "PH-READ-V064"
+  },
+  "Q2": {
+    "arm": "A",
+    "sample": "PH-READ-A"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 1225984000,
+  "mapping": {
+    "P01": "1-add",
+    "P02": "9-read-config",
+    "P03": "5-get-user",
+    "P04": "10-merge-config",
+    "P05": "7-read-file",
+    "P06": "2-reverse",
+    "P07": "4-users-map",
+    "P08": "3-dedupe",
+    "P09": "8-write-json",
+    "P10": "6-login"
+  }
+}

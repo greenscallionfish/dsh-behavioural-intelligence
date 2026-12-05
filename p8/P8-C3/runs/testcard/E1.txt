@@ -1,0 +1,1 @@
+可以：`return` 之后，`x` 既不是 `null`，也不是 `undefined`，可以直接使用。

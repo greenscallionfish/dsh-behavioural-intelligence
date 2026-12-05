@@ -1,0 +1,5 @@
+node -v; Get-Location
+
+---
+
+node read-json.test.js; "--- CLI ---"; Set-Content -Path "$env:TEMP\demo.json" -Value '{"a":1,"b":[2,3]}' -Encoding utf8; node read-json.js "$env:TEMP\demo.json"

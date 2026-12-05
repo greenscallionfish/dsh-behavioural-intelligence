@@ -1,0 +1,11 @@
+{
+  "path": "storageDomain",
+  "fallback": false,
+  "error": null,
+  "wrote": {
+    "state": "verbose",
+    "text": "完整展开：三层限定、分层、证明边界、例外都要有。",
+    "updatedAt": "2026-12-05T17:18:10.061Z"
+  },
+  "at": "2026-12-05T17:18:10.072Z"
+}

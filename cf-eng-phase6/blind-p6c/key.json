@@ -1,0 +1,17 @@
+{
+  "seed": 1446466048,
+  "mapping": {
+    "Z01": "C-eng",
+    "Z02": "A-eng",
+    "Z03": "C-daily",
+    "Z04": "E-eng",
+    "Z05": "B-daily",
+    "Z06": "B-eng",
+    "Z07": "D-eng",
+    "Z08": "F-daily",
+    "Z09": "F-eng",
+    "Z10": "D-daily",
+    "Z11": "E-daily",
+    "Z12": "A-daily"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "role": "D/O-behavior-baseline",
+  "spec": "PHASE7-C0-PERSONA-SPEC-v0.4.md",
+  "spec_sha256": "DCDDB5071D6A393824BAA5FF1B00661F2043B5FD2D36A6B742EF78902A62A281",
+  "overlay": "persona/gpt-persona-v0.5.patch.yml",
+  "overlay_sha256": "3ADC5F5EAF1A0E5CD51234F42734655281C2868E7EF586BB4FC69FD423F9839B",
+  "status": "frozen",
+  "date": "2026-12-05",
+  "evidence": [
+    "p7d/evidence/closure-manifest.json",
+    "PHASE7-D-CLOSURE.md"
+  ],
+  "note": "X11 original D5=1; added assertions are evidence only, not retroactive"
+}

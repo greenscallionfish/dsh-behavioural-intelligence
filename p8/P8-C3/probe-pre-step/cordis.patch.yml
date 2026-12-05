@@ -1,0 +1,4 @@
+# P8-C3.3.5 只读探针：一次 insert，只挂 listener，不改任何配置
+- insert:
+    - id: p8-pre-step-probe
+      name: "@local/p8-pre-step-probe"

@@ -1,0 +1,9 @@
+# 临时/工具
+_dsh_tmp/
+node_modules/
+*.log
+p8/P8-C3/runs/env/*.log
+
+# 系统
+Thumbs.db
+.DS_Store

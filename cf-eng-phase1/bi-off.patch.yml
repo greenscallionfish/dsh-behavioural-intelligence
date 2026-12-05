@@ -1,0 +1,9 @@
+# CF-Engineering BI A2.4-off arm: keep ED loaded with the gate silenced, disable BI A2.4.
+# This is the experiment treatment, not a permanent profile change.
+- id: engineering-discipline
+  name: "@local/dsh-engineering-discipline"
+  config:
+    maxBlocksPerTurn: 0
+- id: behavioral-intelligence
+  name: "@local/dsh-behavioral-intelligence"
+  disabled: true
