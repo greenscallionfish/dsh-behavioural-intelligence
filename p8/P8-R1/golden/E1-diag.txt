@@ -1,0 +1,25 @@
+结论：参数层校验不完整，问题不在“有没有校验”，而在两处会静默失败，且其一可能覆盖已有产物。下面标注哪些已验证、哪些只靠读代码。
+
+**1. 缺 `[CmdletBinding()]`，未知名参数被静默吞进 `$args`（验证过，最严重）**
+同一份 param 块加不加这一行，行为不同：拼成 `-Tagge mytag` 时，非 advanced 版把 `<-Tagge|mytag>` 放进 `$args` 照常执行，advanced 版直接报 `A parameter cannot be found`。本脚本是前者（第 5-11 行没有 `[CmdletBinding()]`）。后果并非报错：`$Tag` 保持默认 `'run'`，第 76、77、128 行再无条件覆盖 `run.events.jsonl` / `run.stderr.txt` / `run.records.jsonl`，上一轮证据就此消失。
+但“覆盖”这一环是我从代码读出来的，没有实跑脚本验证——真跑会写进 `runs\c333`，与你“只诊断”的要求冲突。附带副作用：位置绑定也生效，`-Question q brief text tagx` 会把 `text`、`tagx` 静默塞进 `StateText` 和 `Tag`，而用法注释里没提任何位置用法。
+
+**2. `$EventsFile` 只验了存在（高危，部分验证）**
+`Test-Path` 对目录返回 `True`（已验证），随后第 28 行 `Get-Content -Raw` 在 `$ErrorActionPreference='Stop'` 下抛原生 `UnauthorizedAccessException`，这一轮分类也就完全没产出。
+更隐蔽的是内容层零校验：81-84 行逐行 `ConvertFrom-Json`，解析失败被空 `catch { }` 吞掉，没有任何计数。喂错文件（比如把 `records.jsonl` 当 events 传入）会得到 `tool_call=0` 的“正常”输出。这里要区分两件事：路径校验只证明文件存在，内容校验才证明它是事件流，现在两层都没到位。
+另外该分支会静默忽略 `-State` / `-StateText`（第 24 行算完不用，state.json 压根不读），而 `-Question` 仍强制必填却根本不参与——这属于参数集建模问题，不是单个参数的问题。
+
+**3. `$Tag` 没有碰撞与长度约束（中）**
+默认值 `'run'` 不查文件是否已存在，反复调用互覆。正则不限长度，实测 300 字符能过；而 `$out` 目录实测长度 56，`.events.jsonl` 后缀 13，路径必须 `< 260`，即 tag 超过约 190 字符就会在第 76 行抛 `PathTooLongException`——此时模型已经跑完，开销白付。我一开始怀疑的设备名（CON/NUL）不是问题：带后缀后实测可正常写入。
+已经做对的部分也说明一下：正则挡住了 `..`、`/` 和空串，路径拼接没有逃逸面。
+
+**4. `$Question` 只验了非空（中低，验证过）**
+Mandatory 拒空串，但 `'   '` 照样通过。真正的风险在第 51 行手工拼命令行：只做了 `-replace '"', '\"'`。实测 `C:\temp\` 到达子进程变成 `C:\temp"`，`a\"b` 变成 `a\b`。普通引号、换行、`& | ^ %PATH%` 都没事（`UseShellExecute=$false`，不经 cmd，也不会注入新参数），所以危害被限制在反斜杠紧贴引号这一类输入上；正常提问触发不到，但“验证过没问题”和“这类输入没验证”是两回事。
+
+**5. 状态参数双源（低）**
+`-State BRIEF` 能过（ValidateSet 忽略大小写）并原样写进 state.json，下游拿到非规范值；常规查询不会炸（哈希表查找不区分大小写），但对齐起来别扭。`-StateText '   '` 也能过。更实质的是 `-State` 和 `-StateText` 没有互斥：state.json 记录的是 `$State`，模型实际收到的文本来自 `$StateText`，两者可以互相矛盾，而且没有任何提示。
+
+**6. 环境前置不在参数层，但同样没验（低）**
+`DSH_INSTALL_DIR` 为空时第 47 行 `Join-Path` 直接抛 `ParameterBindingValidationException`（已验证）；`lib\bin.js` 不验存在；凭据路径写死，文件缺失时是 `Get-Content` 的裸异常，只有“取不到 key”那条路才有干净的 `exit 3`。
+
+边界说明：以上实测都在本机 Windows PowerShell 5.1 上做，临时脚本已删除，没有改动仓库里任何文件；参数绑定用的是同一套 binder，`pwsh 7` 上一般一致，但我没在那上面验过。第 1、3 条里“覆盖已有产物”“模型白跑”是从代码行号推出的结果，没有实跑确认。

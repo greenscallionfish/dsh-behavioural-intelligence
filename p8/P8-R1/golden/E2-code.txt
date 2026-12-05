@@ -1,0 +1,13 @@
+先说明一点：这个工作区里没有 test.mjs（只有 .js 测试文件），因此以下内容是按 Node 语义回答的。我在 Node 24.20.0 上实际验证过行为，并非凭记忆。
+
+**结论先行：严格来说这不算错，但属于“合法而不推荐”。** `assert.rejects` 的签名接受 `Function | Promise`，`fn()` 返回真正的 Promise 时两者等价。实测中，async 函数 reject 时，两种写法都 PASS。问题出在它把调用时机提前到了断言之外：
+
+1. **同步 throw 会绕过断言**：`fn()` 在 `assert.rejects` 被调用之前就求值了。如果 `fn` 不是 async 而同步抛错，异常会直接在测试体中抛出，`assert.rejects` 根本不会执行；你传的匹配器、自定义 message 全部失效，报告里看到的是裸 `Error: boom-sync`，而不是断言失败。
+
+2. **对返回值的要求更窄**：`fn()` 的返回值必须是原生 Promise 实例。返回 42 会得到 `ERR_INVALID_ARG_TYPE`（内容为 "`promiseFn` argument must be of type function or an instance of Promise"），thenable 也一样报这个。传函数引用时才会得到语义准确的 `ERR_INVALID_RETURN_VALUE`。这是“Promise”和“thenable”的差别，不能混为一谈。
+
+**推荐写法是 `await assert.rejects(fn)`**，传引用：Node 会立即调用，并把同步 throw 和 rejection 统一收到断言通道里。实测传引用时，同步 throw 会让等待中的断言 promise reject，错误仍可被 `await` 捕获。
+
+边界：`fn` 需要参数时写 `assert.rejects(() => fn(arg))`；此外，如果你漏了 `await`，`assert.rejects` 返回的 promise 会变成未处理的 rejection。不过你给出的这段代码有 `await`，因此这一条不涉及。
+
+以上只覆盖了 `assert.rejects` 本身；如果你问的是某个 test.mjs 里的具体写法，那需要看文件，当前证据不足以判断。
