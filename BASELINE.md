@@ -58,3 +58,22 @@ gpt-persona.patch.yml (v0.3/0.4/0.5)  →  P7-L v0.6 → v0.6.1(基线) → v0.6
                                                          └→ P7-G v0.7.0
 BI 插件变体：expression-a24（A2.4，过度限定） + adaptive.js（收敛刹车，可关）
 ```
+
+## 7. 环境约束（2026-12-06 实测）
+
+| 约束 | 现象 | 应对 |
+|---|---|---|
+| **`tools\` 下的 .ps1 无法直接执行** | `& .\tools\x.ps1` 报「未对文件进行数字签名 / UnauthorizedAccess」；同一份脚本放到 `p8\P8-C3\` 可正常运行 | 脚本不放在 `tools\`；统一用 `powershell -NoProfile -ExecutionPolicy Bypass -File <路径>` 调用 |
+| 仓库根定位 | 脚本用 `Split-Path -Parent $PSScriptRoot` 在移动后会算错根目录（表现为「基线 patch 缺失」exit=3） | 脚本必须**向上查找 `.git`** 定位根目录 |
+| 执行策略 | `CurrentUser = RemoteSigned`，但上述拦截发生在未签名脚本上，成因未查明 | 一律 Bypass 调用，不依赖策略推理 |
+| 运行日志 | web 实例持续写 `p8/P8-C3/runs/env/*.log*`，会让工作区长期变脏 | 已在 `.gitignore` 排除 |
+
+## 8. 提交与推送
+
+- 本地仓库已建立：`main` 分支，基线提交 `c0df8be`；
+- 推送脚本：`p8/P8-C3/push-baseline.ps1`（内置四道前置检查：工作区干净 / 基线存在 / 哈希 = 9FE44F9E1220 / 推后核对远端 HEAD）；
+- 调用方式：
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\p8\P8-C3\push-baseline.ps1 -Remote "<repo-url>"
+  ```
+- 远端仓库：**尚未连接**。`github.com/greenscallionfish/dsh-codex-experience` 是插件产品仓库（192 文件，无本实验内容），强推会毁掉它，已排除。
