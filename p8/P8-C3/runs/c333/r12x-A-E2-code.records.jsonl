@@ -1,0 +1,2 @@
+{"ts":"2026-12-06T02:09:37.4075724+08:00","turn":1,"source":"MODEL","tool":"glob","callId":"call_00_j7fvNJNbaUQoHMn0O6A82406","input":"{\"pattern\":\"**/test*.mjs\"}","protocol":"p8-p7v061-cli"}
+{"ts":"2026-12-06T02:09:37.4135772+08:00","turn":1,"source":"MODEL","tool":"glob","callId":"call_01_PTcnPIIlL8sjDKA9o8zX5611","input":"{\"pattern\":\"**/*.test.*\"}","protocol":"p8-p7v061-cli"}
