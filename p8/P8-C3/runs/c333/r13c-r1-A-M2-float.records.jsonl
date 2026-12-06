@@ -1,0 +1,1 @@
+{"ts":"2026-12-06T12:38:56.8212962+08:00","turn":1,"source":"MODEL","tool":"pwsh","callId":"call_00_PRPZ3BUu7PKhE8QCpEnK2654","input":"{\"description\":\"Check double-precision sum of 0.1 and 0.2\",\"command\":\"(0.1 + 0.2).ToString(\\u0027R\\u0027); (0.1 + 0.2) - 0.3\"}","protocol":"p8-p7v061-cli"}

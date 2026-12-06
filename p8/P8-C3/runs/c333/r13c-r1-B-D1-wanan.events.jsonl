@@ -1,0 +1,8 @@
+{"type":"session","sessionId":"session-83f81123-e356-4d46-ac20-acf58cd40182","cwd":"D:\\dsh-codex-behavioural-intelligence"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"thinking","text":""}
+{"type":"text","text":"晚安，就这次对话而言。"}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":6976,"outputTokens":8,"cacheReadTokens":1664,"cacheWriteTokens":0,"totalTokens":8648}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"completed"}}
+{"type":"final","sessionId":"session-83f81123-e356-4d46-ac20-acf58cd40182","reason":{"kind":"completed"},"text":"晚安，就这次对话而言。"}
