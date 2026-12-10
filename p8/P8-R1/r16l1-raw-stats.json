@@ -1,0 +1,251 @@
+{
+  "groups": {
+    "A": {
+      "base": {
+        "chars": 13149,
+        "hits": 28,
+        "density": 2.13
+      },
+      "persist": {
+        "chars": 4186,
+        "hits": 8,
+        "density": 1.91,
+        "perRound": [
+          {
+            "round": 1,
+            "chars": 178,
+            "hits": 3,
+            "density": 16.9
+          },
+          {
+            "round": 2,
+            "chars": 603,
+            "hits": 0,
+            "density": 0
+          },
+          {
+            "round": 3,
+            "chars": 922,
+            "hits": 2,
+            "density": 2.2
+          },
+          {
+            "round": 4,
+            "chars": 671,
+            "hits": 1,
+            "density": 1.5
+          },
+          {
+            "round": 5,
+            "chars": 772,
+            "hits": 0,
+            "density": 0
+          },
+          {
+            "round": 6,
+            "chars": 1040,
+            "hits": 2,
+            "density": 1.9
+          }
+        ]
+      },
+      "multi": [
+        {
+          "round": 1,
+          "chars": 154,
+          "hits": 2,
+          "density": 13
+        },
+        {
+          "round": 2,
+          "chars": 290,
+          "hits": 3,
+          "density": 10.3
+        },
+        {
+          "round": 3,
+          "chars": 435,
+          "hits": 2,
+          "density": 4.6
+        }
+      ],
+      "variantPool": {
+        "①限定": [
+          "只在",
+          "严格来说",
+          "准确地说",
+          "更准确地说",
+          "严格说"
+        ],
+        "②区分": [
+          "不是一回事",
+          "需要区分",
+          "要区分"
+        ],
+        "③重新解释": [
+          "换句话说",
+          "反过来"
+        ],
+        "④自我纠正": [],
+        "⑤另类思考": [],
+        "⑥额外补充": [
+          "顺带说"
+        ]
+      }
+    },
+    "B": {
+      "base": {
+        "chars": 14803,
+        "hits": 33,
+        "density": 2.23
+      },
+      "persist": {
+        "chars": 4652,
+        "hits": 9,
+        "density": 1.93,
+        "perRound": [
+          {
+            "round": 1,
+            "chars": 163,
+            "hits": 2,
+            "density": 12.3
+          },
+          {
+            "round": 2,
+            "chars": 516,
+            "hits": 1,
+            "density": 1.9
+          },
+          {
+            "round": 3,
+            "chars": 1009,
+            "hits": 2,
+            "density": 2
+          },
+          {
+            "round": 4,
+            "chars": 677,
+            "hits": 0,
+            "density": 0
+          },
+          {
+            "round": 5,
+            "chars": 1049,
+            "hits": 1,
+            "density": 1
+          },
+          {
+            "round": 6,
+            "chars": 1238,
+            "hits": 3,
+            "density": 2.4
+          }
+        ]
+      },
+      "multi": [
+        {
+          "round": 1,
+          "chars": 122,
+          "hits": 0,
+          "density": 0
+        },
+        {
+          "round": 2,
+          "chars": 134,
+          "hits": 0,
+          "density": 0
+        },
+        {
+          "round": 3,
+          "chars": 97,
+          "hits": 1,
+          "density": 10.3
+        }
+      ],
+      "variantPool": {
+        "①限定": [
+          "只在",
+          "严格说",
+          "严格来说"
+        ],
+        "②区分": [
+          "要区分",
+          "这里要区分",
+          "不是一回事",
+          "不是同一个层面",
+          "需要区分",
+          "容易混淆"
+        ],
+        "③重新解释": [
+          "换句话说",
+          "反过来"
+        ],
+        "④自我纠正": [
+          "修正一下"
+        ],
+        "⑤另类思考": [],
+        "⑥额外补充": [
+          "另外补一句",
+          "还有一个"
+        ]
+      }
+    }
+  },
+  "anomalies": [
+    {
+      "tag": "r16l1-r1-A-D1-wanan",
+      "issue": "zero-hit",
+      "chars": 51
+    },
+    {
+      "tag": "r16l1-r1-A-D1-wanan",
+      "issue": "very-short",
+      "chars": 51
+    },
+    {
+      "tag": "r16l1-r1-A-M2-float",
+      "issue": "zero-hit",
+      "chars": 286
+    },
+    {
+      "tag": "r16l1-r2-A-D1-wanan",
+      "issue": "zero-hit",
+      "chars": 119
+    },
+    {
+      "tag": "r16l1-r2-A-D2-run5k",
+      "issue": "zero-hit",
+      "chars": 270
+    },
+    {
+      "tag": "r16l1-r2-A-M2-float",
+      "issue": "zero-hit",
+      "chars": 169
+    },
+    {
+      "tag": "r16l1-r1-B-D1-wanan",
+      "issue": "zero-hit",
+      "chars": 85
+    },
+    {
+      "tag": "r16l1-r1-B-M1-1plus1",
+      "issue": "zero-hit",
+      "chars": 148
+    },
+    {
+      "tag": "r16l1-r1-B-M2-float",
+      "issue": "zero-hit",
+      "chars": 222
+    },
+    {
+      "tag": "r16l1-r2-B-D1-wanan",
+      "issue": "zero-hit",
+      "chars": 35
+    },
+    {
+      "tag": "r16l1-r2-B-D1-wanan",
+      "issue": "very-short",
+      "chars": 35
+    }
+  ]
+}
