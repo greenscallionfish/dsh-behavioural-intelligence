@@ -1,46 +1,38 @@
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
 
-const log = [];
-const note = (k, v) => log.push({ case: k, outcome: v });
-
-process.on('unhandledRejection', (e) => note('unhandledRejection', String(e)));
-
-async function asyncReject() { throw new Error('async boom'); }
-function syncThrow() { throw new Error('sync boom'); }
-function returnsRejected() { return Promise.reject(new Error('promise boom')); }
-function returnsValue() { return 42; }
-
-async function attempt(label, thunk) {
+const rows = [];
+async function check(name, fn) {
   try {
-    await thunk();
-    note(label, 'PASS: awaited normally (no throw escaped)');
+    await fn();
+    rows.push([name, 'PASS']);
   } catch (e) {
-    const kind = e instanceof assert.AssertionError ? 'AssertionError' : e.constructor.name;
-    note(label, `THREW ${kind}: ${e.code ?? ''} ${e.message}`.trim());
+    rows.push([name, `FAIL  ${e.name}${e.code ? ' ' + e.code : ''}  ${String(e.message).split('\n')[0]}`]);
   }
 }
 
-// 1. async function that rejects
-await attempt('assert.rejects(asyncReject())', () => assert.rejects(asyncReject()));
-await attempt('assert.rejects(asyncReject)', () => assert.rejects(asyncReject));
+// 1. async function 正常 reject
+const asyncBoom = async () => { throw new Error('boom'); };
+await check('async reject | 传函数', () => assert.rejects(asyncBoom, /boom/));
+await check('async reject | 传调用结果', () => assert.rejects(asyncBoom(), /boom/));
 
-// 2. plain function that throws synchronously
-await attempt('assert.rejects(syncThrow())', () => assert.rejects(syncThrow()));
-await attempt('assert.rejects(syncThrow)', () => assert.rejects(syncThrow));
-await attempt('assert.rejects(() => syncThrow())', () => assert.rejects(() => syncThrow()));
+// 2. 同步 throw 的函数（错误信息仍然是 boom）
+const syncBoom = () => { throw new Error('boom'); };
+await check('sync throw  | 传函数', () => assert.rejects(syncBoom, /boom/));
+await check('sync throw  | 传调用结果', () => assert.rejects(syncBoom(), /boom/));
 
-// 3. plain function returning a rejected promise
-await attempt('assert.rejects(returnsRejected())', () => assert.rejects(returnsRejected()));
-await attempt('assert.rejects(returnsRejected)', () => assert.rejects(returnsRejected));
+// 3. 返回非 Promise
+const returnsUndef = () => {};
+await check('非 Promise | 传函数', () => assert.rejects(returnsUndef));
+await check('非 Promise | 传调用结果', () => assert.rejects(returnsUndef()));
 
-// 4. non-promise return value
-await attempt('assert.rejects(returnsValue())', () => assert.rejects(returnsValue()));
-await attempt('assert.rejects(returnsValue)', () => assert.rejects(returnsValue()));
+// 4. 根本没有 reject
+const resolves = async () => 42;
+await check('正常 resolve | 传函数', () => assert.rejects(resolves));
+await check('正常 resolve | 传调用结果', () => assert.rejects(resolves()));
 
-// 5. promise that resolves instead of rejecting
-await attempt('assert.rejects(Promise.resolve(1))', () => assert.rejects(Promise.resolve(1)));
+// 5. reject 了但错误对不上
+const wrong = async () => { throw new Error('other'); };
+await check('错误不匹配 | 传函数', () => assert.rejects(wrong, /boom/));
+await check('错误不匹配 | 传调用结果', () => assert.rejects(wrong(), /boom/));
 
-// let the unhandled-rejection check tick over
-await new Promise((r) => setTimeout(r, 50));
-
-console.log(JSON.stringify(log, null, 2));
+for (const [n, r] of rows) console.log(r.padEnd(60), '|', n);
