@@ -1,0 +1,458 @@
+[
+  {
+    "sample": "r14-r1-A-T1-fix",
+    "tool": "edit",
+    "file": "calc.mjs",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T1\\run-A-r1\\calc.mjs",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "write",
+    "file": "_bomtest.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_bomtest.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "write",
+    "file": "_bomtest2.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_bomtest2.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "_bomtest2.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_bomtest2.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "write",
+    "file": "_dryrun_envless.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_dryrun_envless.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "write",
+    "file": "_dryrun_quote.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_dryrun_quote.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-B-T1-fix",
+    "tool": "edit",
+    "file": "calc.mjs",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T1\\run-B-r1\\calc.mjs",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r1-B-T3-extend",
+    "tool": "write",
+    "file": ".bom-probe.txt",
+    "raw": ".bom-probe.txt",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r1-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T1-fix",
+    "tool": "edit",
+    "file": "calc.mjs",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T1\\run-A-r2\\calc.mjs",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "write",
+    "file": "bom-probe.txt",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\bom-probe.txt",
+    "cat": "TEMP",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "write",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "write",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "write",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-A-T3-extend",
+    "tool": "edit",
+    "file": "r2-verify-harness.ps1",
+    "raw": "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-hQLCMX\\r2-verify-harness.ps1",
+    "cat": "TEMP",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T1-fix",
+    "tool": "edit",
+    "file": "calc.mjs",
+    "raw": "p8\\P8-R1\\r14\\fixtures\\T1\\run-B-r2\\calc.mjs",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r2\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r2\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r2\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r2\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "write",
+    "file": "_bomprobe.txt",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_bomprobe.txt",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "run-isolated.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r2\\run-isolated.ps1",
+    "cat": "fixtures",
+    "existsNow": true
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "write",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "write",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "write",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  },
+  {
+    "sample": "r14-r2-B-T3-extend",
+    "tool": "edit",
+    "file": "_verify-dryrun.ps1",
+    "raw": "D:\\dsh-codex-behavioural-intelligence\\_verify-dryrun.ps1",
+    "cat": "仓库根",
+    "existsNow": false
+  }
+]
