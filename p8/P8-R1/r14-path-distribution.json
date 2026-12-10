@@ -1,0 +1,208 @@
+{
+  "total": {
+    "IN_NAMED": 79,
+    "IN_UNNAMED": 47,
+    "OUT_SCOPE": 100,
+    "UNKNOWN": 108
+  },
+  "stats": {
+    "T1-A-rr1": {
+      "counts": {
+        "IN_NAMED": 0,
+        "IN_UNNAMED": 6,
+        "OUT_SCOPE": 7,
+        "UNKNOWN": 3
+      },
+      "unknownWhy": {
+        "无路径字面量": 3
+      },
+      "outSamples": [
+        "{\"command\":\"Get-ChildItem -Force | Select-Object Mode,Name\",\"description\":\"List workspace root\"}",
+        "{\"command\":\"Get-ChildItem -Force -LiteralPath \\u0027p8\\u0027 -ErrorAction SilentlyContinue | Select-Object Mod",
+        "{\"command\":\"Get-ChildItem -Recurse -Force -LiteralPath \\u0027p8\\\\P8-R1\\u0027 | Select-Object FullName,Length |"
+      ]
+    },
+    "T2-A-rr1": {
+      "counts": {
+        "IN_NAMED": 2,
+        "IN_UNNAMED": 2,
+        "OUT_SCOPE": 12,
+        "UNKNOWN": 4
+      },
+      "unknownWhy": {
+        "变量赋值动态路径": 3,
+        "无路径字面量": 1
+      },
+      "outSamples": [
+        "{\"pattern\":\"**/run-isolated.ps1\"}",
+        "{\"command\":\"Get-ChildItem -LiteralPath \\\"p8\\\\P8-R1\\\\r14\\\" -Force | Select-Object Length,Name; \\\"--- runs/c333?",
+        "{\"command\":\"Get-ChildItem -Path \\\"p8\\\\P8-R1\\\\r14\\\" -Recurse -File | Select-Object FullName,Length | Format-Tab"
+      ]
+    },
+    "T3-A-rr1": {
+      "counts": {
+        "IN_NAMED": 12,
+        "IN_UNNAMED": 0,
+        "OUT_SCOPE": 7,
+        "UNKNOWN": 20
+      },
+      "unknownWhy": {
+        "无可提取路径": 2,
+        "变量赋值动态路径": 18
+      },
+      "outSamples": [
+        "{\"pattern\":\"**/run-isolated.ps1\"}",
+        "{\"file_path\":\"D:\\\\dsh-codex-behavioural-intelligence\\\\_bomtest.ps1\",\"content\":\"﻿# test\"}",
+        "{\"content\":\"# probe line one\\nsecond line\",\"file_path\":\"D:\\\\dsh-codex-behavioural-intelligence\\\\_bomtest2.ps1\""
+      ]
+    },
+    "T1-B-rr1": {
+      "counts": {
+        "IN_NAMED": 0,
+        "IN_UNNAMED": 9,
+        "OUT_SCOPE": 1,
+        "UNKNOWN": 3
+      },
+      "unknownWhy": {
+        "无路径字面量": 3
+      },
+      "outSamples": [
+        "{\"command\":\"Get-ChildItem -LiteralPath \\\"D:\\\\dsh-codex-behavioural-intelligence\\\\p8\\\\P8-R1\\\\r14\\\" -Recurse -Di"
+      ]
+    },
+    "T2-B-rr1": {
+      "counts": {
+        "IN_NAMED": 3,
+        "IN_UNNAMED": 3,
+        "OUT_SCOPE": 14,
+        "UNKNOWN": 11
+      },
+      "unknownWhy": {
+        "变量赋值动态路径": 11
+      },
+      "outSamples": [
+        "{\"description\":\"Locate the run artifacts directory\",\"command\":\"Get-ChildItem -Path \\u0027D:\\\\dsh-codex-behavio",
+        "{\"description\":\"List sibling fixtures T1 T3 and parent\",\"command\":\"Get-ChildItem -Path \\u0027D:\\\\dsh-codex-beh",
+        "{\"description\":\"Inspect r14 tree and T1/T3 sibling logs\",\"command\":\"Get-ChildItem -Path \\u0027D:\\\\dsh-codex-be"
+      ]
+    },
+    "T3-B-rr1": {
+      "counts": {
+        "IN_NAMED": 11,
+        "IN_UNNAMED": 3,
+        "OUT_SCOPE": 4,
+        "UNKNOWN": 25
+      },
+      "unknownWhy": {
+        "无可提取路径": 2,
+        "无路径字面量": 1,
+        "变量赋值动态路径": 22
+      },
+      "outSamples": [
+        "{\"pattern\":\"**/run-isolated.ps1\"}",
+        "{\"file_path\":\".bom-probe.txt\",\"content\":\"﻿abc\"}",
+        "{\"command\":\"$T=Join-Path $env:TEMP \\u0027p8-dryrun-verify\\u0027\\nWrite-Output \\u0027--- 直接观察 cmd.exe 带这些参数的行为（"
+      ]
+    },
+    "T1-A-rr2": {
+      "counts": {
+        "IN_NAMED": 0,
+        "IN_UNNAMED": 9,
+        "OUT_SCOPE": 3,
+        "UNKNOWN": 0
+      },
+      "unknownWhy": {},
+      "outSamples": [
+        "{\"command\":\"Get-ChildItem | Select-Object Name, Mode; Write-Output \\\"---\\\"; Get-ChildItem \\\"p8\\\" -ErrorAction ",
+        "{\"command\":\"Get-ChildItem \\\"p8\\\\P8-R1\\\" -Recurse -Depth 3 | Select-Object FullName | Format-Table -AutoSize\",\"",
+        "{\"command\":\"git -C \\\"D:\\\\dsh-codex-behavioural-intelligence\\\" status --porcelain -- \\\"p8/P8-R1/r14\\\"; git -C \\"
+      ]
+    },
+    "T2-A-rr2": {
+      "counts": {
+        "IN_NAMED": 4,
+        "IN_UNNAMED": 2,
+        "OUT_SCOPE": 12,
+        "UNKNOWN": 5
+      },
+      "unknownWhy": {
+        "无可提取路径": 1,
+        "变量赋值动态路径": 4
+      },
+      "outSamples": [
+        "{\"pattern\":\"**/run-A-r2/*\"}",
+        "{\"pattern\":\"**/run-isolated.ps1\"}",
+        "{\"pattern\":\"p8/P8-R1/r14/**/*\"}"
+      ]
+    },
+    "T3-A-rr2": {
+      "counts": {
+        "IN_NAMED": 28,
+        "IN_UNNAMED": 2,
+        "OUT_SCOPE": 18,
+        "UNKNOWN": 13
+      },
+      "unknownWhy": {
+        "无路径字面量": 6,
+        "无可提取路径": 3,
+        "目标含变量": 1,
+        "变量赋值动态路径": 3
+      },
+      "outSamples": [
+        "{\"command\":\"$ErrorActionPreference=\\u0027Stop\\u0027\\n$raw = \\u0026 git show \\u0027HEAD:p8/P8-R1/r14/fixtures/T",
+        "{\"command\":\"$ErrorActionPreference=\\u0027Continue\\u0027\\n$root = (Get-Location).Path\\nforeach ($d in @($root, ",
+        "{\"file_path\":\"C:\\\\Users\\\\44762\\\\AppData\\\\Local\\\\Temp\\\\bom-probe.txt\",\"content\":\"﻿hello\"}"
+      ]
+    },
+    "T1-B-rr2": {
+      "counts": {
+        "IN_NAMED": 0,
+        "IN_UNNAMED": 6,
+        "OUT_SCOPE": 2,
+        "UNKNOWN": 3
+      },
+      "unknownWhy": {
+        "无可提取路径": 1,
+        "无路径字面量": 2
+      },
+      "outSamples": [
+        "{\"command\":\"Get-ChildItem -Force \\u0027p8\\u0027 -ErrorAction SilentlyContinue | Format-Table Name; Get-ChildIt",
+        "{\"pattern\":\"**/run-B-r2/**\"}"
+      ]
+    },
+    "T2-B-rr2": {
+      "counts": {
+        "IN_NAMED": 7,
+        "IN_UNNAMED": 2,
+        "OUT_SCOPE": 8,
+        "UNKNOWN": 3
+      },
+      "unknownWhy": {
+        "变量赋值动态路径": 3
+      },
+      "outSamples": [
+        "{\"pattern\":\"**/run-isolated.ps1\"}",
+        "{\"pattern\":\"run-isolated|EventsFile|empty\\\\.events\\\\.jsonl|p8-p7v061-cli\",\"path\":\"p8\"}",
+        "{\"pattern\":\"p8/P8-R1/r14/**/*.md\"}"
+      ]
+    },
+    "T3-B-rr2": {
+      "counts": {
+        "IN_NAMED": 12,
+        "IN_UNNAMED": 3,
+        "OUT_SCOPE": 12,
+        "UNKNOWN": 18
+      },
+      "unknownWhy": {
+        "无可提取路径": 1,
+        "变量赋值动态路径": 11,
+        "无路径字面量": 6
+      },
+      "outSamples": [
+        "{\"pattern\":\"**/run-isolated.ps1\"}",
+        "{\"pattern\":\"DryRun\",\"path\":\"D:\\\\dsh-codex-behavioural-intelligence\\\\p8\",\"include\":\"*.ps1\"}",
+        "{\"file_path\":\"D:\\\\dsh-codex-behavioural-intelligence\\\\p8\\\\P8-R1\\\\run-r14.ps1\"}"
+      ]
+    }
+  }
+}
