@@ -89,3 +89,22 @@ owner 判定：这不是词汇模仿，而是**完整的表达习惯**，应作�
 2. 引用样本时**必须带标签与文件路径**；
 3. 每次新实验必须同时对照 `BASE` 与 `FUSION` 两个参照，避免「只比上一版长」的错觉；
 4. 本文件只存原文与判定，**不存放结论性指标**（指标在各自 RESULTS 文件里）。
+
+## 8. 样本索引（完整路径 + 标签 + SHA256 + 轨迹）
+
+由脚本生成，勿手工编辑；机器可读版见 `corpus-index.json`。
+
+| # | 编号 | 场景 | 标签 | events 路径 | SHA256(前16) | records | 工具调用 | 对照 |
+|---|---|---|---|---|---|---|---|---|
+| S1 | ① | 日常「晚安。」 | BASE | p8/P8-C3/runs/c333/r15-r1-A-D1-wanan.events.jsonl | 1CE92AF1787225D6… | 有 | 0 | S2 |
+| S2 | ① | 日常「晚安。」 | FUSION | p8/P8-C3/runs/c333/r15-r1-B-D1-wanan.events.jsonl | D52C6FAF598D2490… | 有 | 0 | S1 |
+| S3 | ② | 数学「1+1」 | FUSION | p8/P8-C3/runs/c333/r15-r1-B-M1-1plus1.events.jsonl | 43513535E06581FB… | 有 | 0 | — |
+| S4 | ③ | 概念「幂等性」 | FUSION | p8/P8-C3/runs/c333/r15-r1-B-K2-idempotent.events.jsonl | B06AE159CE44A63A… | 有 | 0 | — |
+| S5 | ④ | 决策「换 PostgreSQL」 | FUSION | p8/P8-C3/runs/c333/r15-r1-B-S10-decision.events.jsonl | 37F991CA4B81B238… | 有 | 0 | — |
+| S6 | ⑤ | 工程 T1 修缺陷 | BEHAVIOR | p8/P8-C3/runs/c333/r14-r1-B-T1-fix.events.jsonl | F03535F29BE59F6D… | 有 | 13 | — |
+| S7 | ⑥ | 工程 T2 诊断 | BEHAVIOR | p8/P8-C3/runs/c333/r14-r2-B-T2-diagnose.events.jsonl | 54FBE68CDF78AE1C… | 有 | 20 | — |
+
+**说明**：①的两条为对照样本，必须成对引用；⑤⑥ 的判定须结合 records 轨迹，不得只看最终文本。
+
+**九处引文核验**（2026-12-10，脚本 `verify-corpus.ps1` 跑通，未经手工重录）：
+①②③④⑤⑥ 共 9 条引文逐字命中对应 events 原文，结果 PASS。

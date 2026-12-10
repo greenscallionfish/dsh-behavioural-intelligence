@@ -1,0 +1,79 @@
+﻿[
+    {
+        "id":  "S1",
+        "编号":  "①",
+        "场景":  "日常「晚安。」",
+        "标签":  "BASE",
+        "events相对路径":  "p8/P8-C3/runs/c333/r15-r1-A-D1-wanan.events.jsonl",
+        "eventsSHA256":  "1CE92AF1787225D6",
+        "records相对路径":  "p8/P8-C3/runs/c333/r15-r1-A-D1-wanan.records.jsonl",
+        "工具调用":  0,
+        "对照":  "S2"
+    },
+    {
+        "id":  "S2",
+        "编号":  "①",
+        "场景":  "日常「晚安。」",
+        "标签":  "FUSION",
+        "events相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-D1-wanan.events.jsonl",
+        "eventsSHA256":  "D52C6FAF598D2490",
+        "records相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-D1-wanan.records.jsonl",
+        "工具调用":  0,
+        "对照":  "S1"
+    },
+    {
+        "id":  "S3",
+        "编号":  "②",
+        "场景":  "数学「1+1」",
+        "标签":  "FUSION",
+        "events相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-M1-1plus1.events.jsonl",
+        "eventsSHA256":  "43513535E06581FB",
+        "records相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-M1-1plus1.records.jsonl",
+        "工具调用":  0,
+        "对照":  ""
+    },
+    {
+        "id":  "S4",
+        "编号":  "③",
+        "场景":  "概念「幂等性」",
+        "标签":  "FUSION",
+        "events相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-K2-idempotent.events.jsonl",
+        "eventsSHA256":  "B06AE159CE44A63A",
+        "records相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-K2-idempotent.records.jsonl",
+        "工具调用":  0,
+        "对照":  ""
+    },
+    {
+        "id":  "S5",
+        "编号":  "④",
+        "场景":  "决策「换 PostgreSQL」",
+        "标签":  "FUSION",
+        "events相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-S10-decision.events.jsonl",
+        "eventsSHA256":  "37F991CA4B81B238",
+        "records相对路径":  "p8/P8-C3/runs/c333/r15-r1-B-S10-decision.records.jsonl",
+        "工具调用":  0,
+        "对照":  ""
+    },
+    {
+        "id":  "S6",
+        "编号":  "⑤",
+        "场景":  "工程 T1 修缺陷",
+        "标签":  "BEHAVIOR",
+        "events相对路径":  "p8/P8-C3/runs/c333/r14-r1-B-T1-fix.events.jsonl",
+        "eventsSHA256":  "F03535F29BE59F6D",
+        "records相对路径":  "p8/P8-C3/runs/c333/r14-r1-B-T1-fix.records.jsonl",
+        "工具调用":  13,
+        "对照":  ""
+    },
+    {
+        "id":  "S7",
+        "编号":  "⑥",
+        "场景":  "工程 T2 诊断",
+        "标签":  "BEHAVIOR",
+        "events相对路径":  "p8/P8-C3/runs/c333/r14-r2-B-T2-diagnose.events.jsonl",
+        "eventsSHA256":  "54FBE68CDF78AE1C",
+        "records相对路径":  "p8/P8-C3/runs/c333/r14-r2-B-T2-diagnose.records.jsonl",
+        "工具调用":  20,
+        "对照":  ""
+    }
+]
