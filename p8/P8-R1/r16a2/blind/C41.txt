@@ -1,0 +1,37 @@
+实测环境 Node v24.20.0，我在这份 workspace 里跑了三组 probe，结论如下。先对一下前提：仓库里 `p8\P8-R1\r14\fixtures\T1\*` 那几个 `test.mjs` 是手写 `for` 循环，没有这行；所以下面按这行本身的语义说，不对应某个具体文件。
+
+**结论：这行不违规。** `assert.rejects` 的签名接受 `Function | Promise`，当 `fn` 真的是 async 函数时，`fn()` 和 `fn` 两种写法完全等价——两种都 PASS。问题不在“传了调用结果”，而在它顺带掩盖的三件事。
+
+**一、同步 throw 绕过断言（失败，但失败得很难读）**
+
+`fn()` 是实参，求值发生在 `assert.rejects` 被调用之前。如果 `fn` 不是 async 函数、而是同步抛错，异常直接从那一行冒出去，断言根本没执行：你传的正则、`TypeError`、`{ code }` 全部不生效，报告里是裸的 `TypeError: sync boom`，而不是“预期拒绝但没匹配上”。实测匹配器调用次数为 0。
+
+有一点要纠正，这个说法流传很广：**改成传引用并不能救同步 throw。** `assert.rejects(syncThrow, /sync boom/)` 同样 FAIL，匹配器同样 0 次，只是错误改由断言返回的 promise 承载，栈里多一层 `waitForActual`。传引用改善的是失败点指向哪一行，不是通过率。
+
+真正的分界线是“throw 还是 reject”，跟“传值还是传引用”分属两个问题。要让同步 throw 变得可断言，得先把它变成 rejection：`await assert.rejects(async () => syncThrow(), /sync boom/)`——实测这条 PASS，匹配器执行了一次。
+
+**二、省掉匹配器 = 假绿（唯一会真正误报通过的一条）**
+
+只传一个参数时，断言只核对“发生过拒绝”，不看拒绝原因。`assert.rejects(Promise.reject('not-an-error'))` PASS，被测代码里手滑抛出的内部 `TypeError` 也 PASS。这条与写法无关，但你那行最容易顺手省略第二个参数。
+
+**三、非原生 thenable 的报错会误导**
+
+`fn()` 返回库自定义的 thenable 时，值形式得到的是 `ERR_INVALID_ARG_TYPE: The "promiseFn" argument must be of type function or an instance of Promise`——你传的明明是 thenable，报错却说“参数类型不对”。传引用则是 `ERR_INVALID_RETURN_VALUE: Expected instance of Promise to be returned from the "promiseFn" function`，至少指向了函数。两种都 FAIL，引用形式的诊断更贴题；包一层 `async () => thenable` 就能过。
+
+**四、eager 求值（较轻）**
+
+调用在断言构造之前完成，副作用不等断言。这不算值形式独有的问题——传引用时 `assert.rejects` 也是立刻调用，实测 `fn` 同样被执行——所以想表达“先就绪、再触发”的顺序，两种写法都做不到。
+
+顺带否掉一个我原本也以为成立的担心：这行本身**不会**留下 unhandledRejection 窗口。`fn()` 和 `assert.rejects(...)` 在同一次同步求值里完成，handler 当轮就挂上了，拿一个已 reject 的原生 promise 立刻接也没事。只有拆成 `const p = fn(); await tick(); await assert.rejects(p)` 才会漏——那种写法实测报 `stale`。反倒是漏掉 `await` 会真漏：断言 promise 没人接，失败以 `UNHANDLED: Missing expected rejection` 飘出去。你这段有 `await`，不涉及。
+
+推荐写法，以及各自的代价：
+
+```js
+await assert.rejects(fn)                            // 无参 + async fn，最干净
+await assert.rejects(() => fn(arg), /boom/)         // 要传参就包一层；同步 throw 仍会漏
+await assert.rejects(async () => fn(arg), /boom/)   // 同步 throw 也收进断言——代价是它可能把本该红的 bug 当成“预期拒绝”放行
+```
+
+第三种不是无条件更好：`async () => fn()` 会把“同步抛错”重新归类成“合法的拒绝”，如果那个同步抛错其实是缺陷，测试就绿了。选哪种取决于你要不要把同步 throw 算作预期行为。
+
+以上只覆盖 `assert.rejects` 自身语义，实测环境是 Node v24.20.0；错误措辞在不同大版本上可能有出入，但“同步 throw 跳过匹配器”“无匹配器放行任意拒绝”是文档写明的行为，不是这一版特有。另外 `node --test` 在当前沙箱下 spawn 子进程被拦（EPERM），上面的 `node:test` 报告是进程内 runner 跑出来的，故障分类不受影响。

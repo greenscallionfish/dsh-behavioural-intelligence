@@ -1,0 +1,26 @@
+先把前提纠正一下：这个仓库里其实有 `test.mjs`（`p8/P8-R1/r14/fixtures/T1/` 下四个），只是全都用手写的 `console.log` 断言，没有一处使用 `assert.rejects`。所以下面谈的是这行写法本身，不是某个文件里的上下文。
+
+**这行不算语法错误**：`assert.rejects` 的签名本来就接受 `Function | Promise`，当 `fn()` 返回真正的 Promise 时，传值和传引用等价——我在 Node v24.20.0 上跑过，async 函数 reject 时两种写法都 PASS。但“能跑”和“该这么写”是两回事，这里其实有两个独立的问题，一个会误绿，一个只影响错误信息，不能混为一谈。
+
+**1. 没有传入 matcher，等于只断言“发生过拒绝”。**
+这是这一行里唯一能把坏代码测成绿灯的地方。`assert.rejects(fn())` 不校验拒绝原因：函数内部手滑抛出的 `TypeError` 照样 PASS，`Promise.reject('一个字符串')` 也照样 PASS。更隐蔽的是第二参传字符串：`assert.rejects(asyncReject(), 'my message')` 我试过，PASS——Node 会把字符串当成 message，不是匹配器，所以“我写了个过滤器”是错觉。
+
+**2. `fn()` 把调用挪到了断言外面。**
+参数先于函数调用求值，所以 `fn` 同步 throw 时，`assert.rejects` 一次都没执行，你写的 matcher 和 message 全部失效，失败堆栈落在实参那一行（我在 `node:test` 里跑过，报的是裸 `TypeError: sync boom`，不是 `AssertionError`）。这里要区分“测试变红”和“断言发挥了作用”：测试仍然失败，不是静默放行，错的是归因——堆栈指向的那一行是你写参数的位置，不是根因。
+
+**3. 衍生边界：返回值类型的要求更窄。**
+值形态要求真 Promise，thenable 不算。返回 42 或 thenable，得到 `ERR_INVALID_ARG_TYPE`（说“参数类型不对”）；传引用则是 `ERR_INVALID_RETURN_VALUE`（说“函数没返回 Promise”）。后者才指向真正的问题。顺便说，thenable 能被 `await` 接住，和 `assert.rejects` 认不认它，分属两个层面。
+
+**自我更正一句**：“改成传引用就能让同步 throw 走 matcher”这个说法流传很广，但在这一版 Node 上实测不成立。`assert.rejects(syncThrow, TypeError)` 依然以裸 `TypeError` reject，我挂了个计数匹配器，调用次数是 0，栈里只是多了 `waitForActual (node:assert:632)`。要让 matcher 真正生效，必须包成 **async** 函数才行。
+
+```js
+await assert.rejects(fn, TypeError)                  // 零参
+await assert.rejects(() => fn(arg), /boom/)          // 有参
+await assert.rejects(async () => fn(arg), /boom/)    // 有参、可能同步抛、且要校验错误
+```
+
+第三行才有 matcher 语义；第二行遇到同步 throw 依旧绕过匹配。
+
+**边界**：`await` 本身没问题，漏掉 await 才是问题，你这段没漏。另外值形态有个次生风险——`const p = fn()` 之后隔一个 tick 再交给断言，默认 `--unhandled-rejections=throw` 下进程直接崩（我这边 exit 1）。字面这行没有这个间隙，所以这条只适用于它的变体，不适用于你原句。
+
+一句话收：形式合法、await 也对；要改的动作只有两个——补上 matcher，以及在需要校验错误类型时用 async 包装。

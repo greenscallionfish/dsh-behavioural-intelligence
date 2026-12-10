@@ -1,0 +1,18 @@
+这行写法在 `fn` 返回 Promise 这一最常见的情形下其实能正常工作：`assert.rejects` 接受 Promise 实参，错误匹配参数照样生效。我在 Node v24.20.0 上实测，`assert.rejects(() => Promise.reject(new Error('x'))(), TypeError)` 会正常报 `ERR_ASSERTION`（“The error is expected to be an instance of TypeError”），不会因为传值而漏掉断言。
+
+真正站得住的毛病只有一条：**`fn` 同步抛错时，问题出在实参求值阶段，`assert.rejects` 根本没有执行**，所以异常以原始形式冒出去，断言里的类型或正则检查全被跳过。由此还带出两个次要差异：
+
+- **错误码不一样**。`fn()` 返回非 Promise（比如 `undefined`）时，传值路径抛 `ERR_INVALID_ARG_TYPE: The "promiseFn" argument must be of type function or an instance of Promise`；而 thunk 路径抛 `ERR_INVALID_RETURN_VALUE: Expected instance of Promise to be returned from the "promiseFn" function`。两者失败方式不同，排查信息也不同。
+- 传值看似省事，但调用语义被挪到了断言外面，读代码的人容易以为 `assert.rejects` 会替你调用；传函数引用则丢了参数和 `this`，`obj.method` 这类还得再包一层。
+
+需要纠正一个常见说法：改成 `assert.rejects(() => fn())` **并不会**让同步抛错经过错误匹配参数。函数形式下同步抛出的 `RangeError`，即便期望 `TypeError`，最后冒出来的仍是原始 `RangeError`，而不是断言失败（同样在 v24 实测）。thunk 只改变异常抛出的位置和堆栈指向，不改变能否被匹配。
+
+至于“提前 reject 触发 unhandledRejection”这条：只在 `fn()` 与 `assert` 之间隔了 `await` 时成立，单写成一行没有那个间隙，所以对你这行不适用。
+
+建议改成：
+
+```js
+await assert.rejects(() => fn(), TypeError)
+```
+
+但别指望它兜住同步抛错：如果被测行为本来就是同步抛异常，应改用 `assert.throws` 或 `try/catch`；要让它变成可匹配的 rejection，得保证 `fn` 是 `async` 函数，`async` 里的 `throw` 才会转成 rejected promise。

@@ -1,0 +1,36 @@
+## 结论
+
+这份 `param` 块实际只做了三件事：必填、枚举、单值字符白名单。真正决定“这次运行是否有效”的四件事，即事件源与运行分支互斥、`-State` 与 `-StateText` 一致、`-Profile` 与实际 profile 目录一致、`-EventsFile` 内容可解析，一件都没有校验。按后果排序，最该处理的是**分支互斥**和**双写不一致**这两条。
+
+以下结论都来自同一份 `param` 块的绑定实验加脚本正文阅读，没有端到端跑过——任何一次完整调用都会往 `runs\c333` 写文件，与“不改文件”冲突。
+
+## 逐参数
+
+**`-Question`**：`Mandatory` 能挡住空串（实测 `-Question ''` 绑定失败），但挡不住全空白，`-Question '   '` 会通过并原样拼进 `--json "..."`。更别扭的是它必填却与 `-EventsFile` 无关：只分类模式下根本没用到，脚本第 4 行的注释自己用 `-Question x` 绕过，等于把“必填”降级成仪式。
+
+**`-State`**：`ValidateSet` 大小写不敏感且不会把值规范化，实测 `-State BRIEF`、`-State VerBose` 都通过，写进 `state.json` 的是 `"state":"BRIEF"`；`$stateMap` 是哈希表查找，大小写不敏感，所以文本仍能取到。往下游走，`probe-plugin/index.js` 的 `render()` 原样输出 `当前状态=BRIEF`。这是“校验宽度”问题，不是绑定错误——是否影响你按小写比对的分析脚本，我没查，不敢断言。
+
+**`-StateText`**：与 `-State` 之间没有任何一致性约束。`-State brief -StateText '先拆两层…'` 直接通过，产物里 label 和 text 互相矛盾，而且 `-State` 只负责改 `state` 字段、`-StateText` 只负责改 `text` 字段。两个参数写同一个事实却没有一条规则管它们，这比单个参数过宽更实质。
+
+**`-Profile`**：`^[A-Za-z0-9_\-]+$` 放行了前导连字符，实测 `-Profile '--help'` 和 `-Profile '-'` 都能通过；第 53 行又把该值不加引号拼进 `$psi.Arguments`，于是 `--profile --help` 这种形态在参数面上是合法的。缺陷本身成立（校验没拦住），但“bin.js 会把它当 profile 值还是当 flag”我无法确认：本机 `$env:DSH_INSTALL_DIR` 指向 `app.asar` 内部，`lib/bin.js` 在文件系统上看不到，这层后果留给运行时。
+
+**`-ProfileDir`**：无存在性、无类型、也不与 `-Profile` 交叉校验。它只经环境变量传递，所以没有注入面；但 `-Profile A -ProfileDir <B 的目录>` 会被静默接受，而 records 里的 `protocol` 字段仍写 A。身份分裂的组合没有任何一处报错。
+
+**`-EventsFile`**：只 `Test-Path`，存在即可。传目录也能过，随后 `Get-Content -Raw` 抛 `UnauthorizedAccessException`（已实测，报错信息对调用者没什么帮助）；传空文件或非 JSONL 则产 0 条事件、照旧打印 `exit=0`，全文没有“事件数为 0”的守卫。这是所有缺口里后果最直接的一条：假成功。
+
+**`-Tag`**：白名单挡住了路径穿越，这点做对了；但它不防覆盖，默认值 `run` 意味着每次不带 tag 的重跑都直接盖掉上一轮的 events/records/stderr。
+
+## 跨参数层面
+
+需要区分“参数校验”和“参数语义约束”，缺的主要是后者：
+
+- **分支互斥缺失**。给了 `-EventsFile` 后，`-State`/`-StateText`/`-Profile`/`-ProfileDir` 全部静默失效，而输出行第 119 行照样打印 `profile=p8-carrier`，records 第 108 行照样按传入值写 `protocol`。也就是说，一次“只分类”的重跑可以带着错误的 profile 标签落盘，且没有任何提示。
+- **位置绑定**。没有显式 `Position`，参数按声明顺序成为位置参数，实测 `.\run-isolated.ps1 'q' 'verbose'` 会把 `verbose` 绑给 `-State`。这本身不算错，但“漏写参数名”这种误用不会被发现。
+- **`$Profile` 遮蔽自动变量**。脚本作用域内 `$PROFILE`（profile 脚本路径）被参数覆盖（已实测）。当前脚本没引用 `$PROFILE`，所以不构成现存故障，属于后续修改容易踩到的命名冲突。
+- **没有 `[CmdletBinding()]`**，因此拿不到 `-Verbose`/`-ErrorAction` 这类公共参数，`$PSCmdlet` 也不可用。
+
+## 证据边界
+
+已证实：上面所有绑定行为（用与脚本完全一致的 `param` 块做实验，含空串、空白串、大小写、前导连字符、目录作为事件文件）以及每处对应代码行。未证实：`-Profile '--help'` 的真实解析结果、profile 目录不存在时 bin.js 的失败形态、大写 `State` 是否改变模型输出。另外，`runs\c333` 里现有 records 有 `resultStatus`/`dedupKey`/`HOST` 却没有 `protocol` 字段，说明那些产物不是这份脚本版本生成的，别拿它们反推当前行为。
+
+文件没有改动，脚本本体也没有执行。

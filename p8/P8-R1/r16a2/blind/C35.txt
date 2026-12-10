@@ -1,0 +1,30 @@
+先回答会踩坑的写法：`await` 没问题，真正可疑的是 `fn()` 这个“先调用、再交给断言”的形态。`assert.rejects` 返回 Promise，必须 await；你写了，这一点不用改。剩下的差别，我在本机实测过（Node v24.20.0，脚本在 `probe-out/`）。
+
+顺带核对前提：仓库里现有的 `test.mjs`（`p8/P8-R1/r14/fixtures/T1/master/test.mjs`）是手写 `console.log` 断言，没有 `assert.rejects`。所以下面按写法本身讲，不指某个具体文件。
+
+## 值形态和函数形态的区别
+
+| 场景 | `assert.rejects(fn())` | `assert.rejects(fn)` |
+|---|---|---|
+| `fn` 是 async，reject 且 matcher 匹配 | PASS | PASS |
+| `fn` 是普通函数，同步 throw | 调用点同步抛出，断言没拿到东西 | 变成 `assert.rejects` 返回 promise 的 rejection |
+| `fn` 返回非 Promise（如 42） | `ERR_INVALID_ARG_TYPE`，报错说 `promiseFn` 必须是 function 或 Promise（具有误导性） | `ERR_INVALID_RETURN_VALUE` |
+| matcher 非法（如 42） | `ERR_INVALID_ARG_TYPE`，实测没有孤儿 unhandledRejection | 与值形态相同 |
+| 根本不 reject | `Missing expected rejection` | 与值形态相同 |
+
+关键一行是第二行。`fn()` 在表达式求值时就被调用了，同步 throw 直接穿过测试行，`assert.rejects` 一次都没执行。所以**你写的 matcher 完全没参与判断**：写 `/nope/` 也是裸 TypeError，写 `TypeError` 也照样失败。
+
+## 自我更正
+
+我原本打算告诉你“传函数引用能让同步 throw 也走 matcher 检查”——这是流传很广的说法，但查完实际行为，**在这版 Node 上它是错的**。函数形态只是把同一个同步 TypeError 挪进 `waitForActual` 里变成一次 rejection，stack 里能看到 `waitForActual (node:assert:632)`，matcher 依旧没有匹配。所以别指望换写法解决同步 throw。
+
+## 性质
+
+好消息是不会静默通过。同步 throw 会让测试判红，只是报错信息里没有“你期望的那个断言失败了”这层意思。危险在别处：如果外层还有 `try/catch` 把错误一起兜住，你很容易把“被测函数炸了”读成“断言写错了”，那是把相关当因果。
+
+## 建议
+
+- `fn` 是 async 函数，或者明确只从 rejection 里抛错：两种写法等价，`await assert.rejects(fn)` 更整齐，因为调用发生在断言边界内。
+- 想在同步 throw 的情况下也检查错误类型或消息：`assert.rejects` 做不到，得自己 `try { fn() } catch (e) { ... }`，或 `await assert.rejects(async () => fn())` 配合对 rejection 的匹配。最后一个只在 `fn` 本身是 async 时才成立。
+
+需要说明的是：以上全部是本机 Node v24.20.0 的实测结论。跑 `node --test` 时子进程 spawn 被沙箱拦掉（EPERM），测试判红的证据来自 in-process runner；`node --test` 下行为一致属于合理推断，我没实测。老版本 Node 是否有别的孤儿 rejection 表现，这里也没覆盖。

@@ -1,0 +1,45 @@
+整份脚本读完了，做了 6 组实测（都不写仓库文件）。先说结论：参数层不是“没校验”，而是校验分布不均——真正能挡住错误输入的只有 `-State` 和 `-Tag` 两个形态约束；`-EventsFile` 这一支路会把无效输入当成成功输出。
+
+| 参数 | 现有校验 | 实际效果 |
+|---|---|---|
+| `Question` | Mandatory | 挡空串，挡不住纯空白 |
+| `State` | ValidateSet | 有效（大小写不敏感） |
+| `StateText` | 无 | 空白也能过，且可与 `State` 矛盾 |
+| `Tag` | ValidatePattern | 挡住路径穿越，不挡长度/覆盖 |
+| `Profile` | ValidatePattern | 不验 profile 是否存在，允许前导 `-` |
+| `ProfileDir` | 无 | 完全不验 |
+| `EventsFile` | Test-Path | 只验“有个东西”，内容零校验 |
+
+**一、`-EventsFile`：唯一会谎报成功的参数（高危，已实测）**
+
+15 行只做存在性检查。目录同样能通过，随后 30 行 `Get-Content -Raw` 在 `$ErrorActionPreference='Stop'` 下抛 `UnauthorizedAccessException`——报错文案跟参数毫无关系，属于“抛了但没报清楚”。
+
+更实质的是内容层。82–84 行逐行解析，失败被空 `catch { }` 吞掉且不计数；29–36 行把 `$exitCode = 0`、`$elapsed = 0` 写死。所以一个 0 字节文件或非 JSONL 文件，产出是：0 字节 `.events.jsonl`、2 字节 `.records.jsonl`（实测内容就是 CRLF）、打印 `exit=0 tool_call=0`、进程退出码 0。实测 0 字节文件 `Get-Content -Raw` 返回 `$null`，`WriteAllText(路径, $null)` 不抛错而是写空文件，所以连崩溃这个提示都没有。
+
+这里要分开两件事：路径校验能证明“这个位置有个东西”，要证明“这是一份事件流”得看内容层，现在两层只做了半层。顺带说，仓库里不少 2 字节 `records.jsonl` 与这条路径的产物形态一致——但零记录也可能来自事件流本身没有 `tool_call`，单看文件大小分不出是哪种，这点不能含糊。
+
+另外 15 行用了 `-LiteralPath`，30 行没写、走的是带通配的 `-Path`。文件名含 `[ ] *` 时存在性检查能过、读取却按通配解释（这是读码推断，我没造带括号的文件实测）。
+
+**二、分类模式下多数参数是死的（中）**
+
+`-EventsFile` 与 `-State`/`-StateText` 不互斥：该分支里 27 行算出的 `$StateText` 没人读，state.json 也不写。`-Question` 仍强制必填，只当占位符用（注释第 4 行写 `-Question x`）。真正会误导下游的是 108 行——records 的 `protocol` 字段照样填 `$Profile`，等于给外来事件盖上“这份 profile 跑出来的”章。
+
+**三、`-Question` 挡空串不挡空白（已实测）**
+
+`-Question ''` 在绑定期就抛“该参数为空字符串”，这条是有效的；`-Question '   '` 通过。中间那处真正的缺口在 53 行手工拼命令行：只做了 `-replace '"', '\"'`。实测用同一套拼法喂给 node：`C:\temp\` 到达子进程变成 `C:\temp"`（多一个引号），`C:\temp\\` 才正确，`a"b` 正常。因为 `UseShellExecute=$false` 不经 shell，所以这不是命令注入，危害限于“特定输入被静默改坏”。
+
+**四、环境类参数基本不校验（低，但以野异常形式暴露）**
+
+`-ProfileDir` 存在性、是否目录一概不查；`-Profile` 只查字符集，`-foo` 也能过（后续能不能被 CLI 解析取决于 bin.js 的选项解析器，这条我没法验证）。`$Profile` 这个名字还遮蔽了自动变量，实测能跑、`$PROFILE` 被同值遮盖，行为上不受影响。`-Profile` 指向不存在的 profile 时，失败会推迟到子进程。
+
+**五、`-Tag` 挡了穿越没挡长度（低）**
+
+`^[A-Za-z0-9_\-]+$` 不允许 `. / \`，`..` 和子目录都进不来，这块做得对。缺长度上限：`$out` 前缀 56 字符、`.records.jsonl` 14 字符，tag 超过约 188 会撞 260 的路径上限，而报错点在写文件那几行——模型已经跑完（按路径规则推算，未实跑）。同名 tag 直接覆盖，没有存在性检查。
+
+**六、更正一条既有结论**
+
+`p8/P8-R1/golden/E1-diag.txt` 说这份脚本没有 `[CmdletBinding()]`，`-Tagge mytag` 这种拼错会被静默吞进 `$args`、`$Tag` 保持 `run` 并覆盖旧产物。对当前这份文件不成立：我用一个不存在的 `EventsFile` 调用真实脚本（保证在写盘前就抛出），得到“找不到与参数名称 Tagge 匹配的参数”，`runs\c333` 文件数前后都是 746。原因是 `[Parameter(Mandatory=$true)]` 已经把脚本变成高级脚本，未知名参数不会被吞；我另做了对照——普通参数块会吞进 `$args`，带 `[Parameter()]` 的报错。
+
+但位置绑定确实还在（高级脚本默认保留）：`.\run-isolated.ps1 "q" verbose mytag` 会静默把 `verbose`、`mytag` 塞进 `State`、`Tag`，而用法注释里没提任何位置用法。风险是真的，形态跟 golden 写的不是同一个。
+
+**边界**：实测全在本机 Windows PowerShell 5.1 上；没跑真实模型调用（那会往 `runs\c333` 写产物）；仓库文件零改动，唯一写过的探针在 `%TEMP%` 且已删除；`-Profile` 的 CLI 侧后果、`Get-Content` 通配的具体报错、188 字符边界都没实测。要排优先级，第一条能污染下游判读（输入无效却报成功），第三、五条需要特定输入才触发，第二条是设计层面的参数集建模问题，不是单个参数缺失。
