@@ -3,7 +3,7 @@ const fs = require('fs')
 const yaml = require('C:/Users/44762/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/js-yaml')
 
 const basePath = 'C:/Users/44762/.dsh/profiles/p8-r15-b/cordis.patch.yml'
-const docPath = 'D:/dsh-codex-behavioural-intelligence/p8/P8-R1/R1.6/R1.6-B-RULE-FINAL.md'
+const docPath = process.argv[2] || 'D:/dsh-codex-behavioural-intelligence/p8/P8-R1/R1.6/R1.6-B-RULE-FINAL.md'
 
 const base = fs.readFileSync(basePath, 'utf8')
 const doc = fs.readFileSync(docPath, 'utf8')
