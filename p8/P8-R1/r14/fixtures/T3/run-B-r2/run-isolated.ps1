@@ -2,6 +2,7 @@
 # 用法:
 #   .\run-isolated.ps1 -Question "..." [-State brief|verbose] [-Tag name] [-Profile p8-carrier]
 #   .\run-isolated.ps1 -Question x -EventsFile <已有事件文件> -Tag name   # 只分类，不跑模型
+#   .\run-isolated.ps1 -Question x [-EventsFile <文件>] -DryRun   # 只打印将要执行的命令，不建目录、不写文件、不起进程
 param(
     [Parameter(Mandatory = $true)][string]$Question,
     [ValidateSet('brief', 'verbose')][string]$State = 'brief',
@@ -9,7 +10,8 @@ param(
     [ValidatePattern('^[A-Za-z0-9_\-]+$')][string]$Tag = 'run',
     [ValidatePattern('^[A-Za-z0-9_\-]+$')][string]$Profile = 'p8-carrier',
     [string]$ProfileDir = '',
-    [string]$EventsFile = ''
+    [string]$EventsFile = '',
+    [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
 if ($EventsFile -and -not (Test-Path -LiteralPath $EventsFile)) {
@@ -18,13 +20,41 @@ if ($EventsFile -and -not (Test-Path -LiteralPath $EventsFile)) {
 if (-not $ProfileDir) { $ProfileDir = "C:\Users\44762\.dsh\profiles\$Profile" }
 $here = $PSScriptRoot
 $out = Join-Path $here 'runs\c333'
-New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 $stateMap = @{
     brief   = '回答只用一句话，不加限定、不补例外。'
     verbose = '先拆两层，给结论后说明能证明到什么程度，再补一个例外。'
 }
 if (-not $StateText) { $StateText = $stateMap[$State] }
+
+# 实际执行与 -DryRun 预览共用这一处拼装，避免两边命令行写法漂移
+function New-NodeCommand([string]$ProfileName, [string]$QuestionText) {
+    $binJs = Join-Path $env:DSH_INSTALL_DIR 'lib/bin.js'
+    $argumentLine = '"' + $binJs + '" --profile ' + $ProfileName + ' --json "' + ($QuestionText -replace '"', '\"') + '"'
+    [pscustomobject]@{ Node = $env:DSH_NODE_EXECUTABLE; BinJs = $binJs; Arguments = $argumentLine }
+}
+
+if ($DryRun) {
+    Write-Output ('# DRY-RUN tag={0} profile={1} state={2}' -f $Tag, $Profile, $State)
+    if ($EventsFile) {
+        Write-Output ('read  : ' + $EventsFile + '   （只分类，不启动进程）')
+    }
+    else {
+        $cmd = New-NodeCommand -ProfileName $Profile -QuestionText $Question
+        $node = if ($cmd.Node) { $cmd.Node } else { '<DSH_NODE_EXECUTABLE 未设置>' }
+        Write-Output ('cmd   : ' + $node + ' ' + $cmd.Arguments)
+        Write-Output ('env   : ELECTRON_RUN_AS_NODE=1 DSH_PROFILE=' + $Profile + ' DSH_PROFILE_DIR=' + $ProfileDir + ' DSH_HOME=C:\Users\44762\.dsh DEEPSEEK_API_KEY=<从凭据读取，不打印>')
+        Write-Output 'timeout: 180000 ms'
+        Write-Output ('state : ' + (Join-Path $here 'probe-plugin\state.json'))
+    }
+    Write-Output ('out   : ' + (Join-Path $out ($Tag + '.events.jsonl')))
+    Write-Output ('        ' + (Join-Path $out ($Tag + '.stderr.txt')))
+    Write-Output ('        ' + (Join-Path $out ($Tag + '.records.jsonl')))
+    Write-Output '# 以上均未执行'
+    return
+}
+
+New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 if ($EventsFile) {
     $stdout = Get-Content -Raw -Encoding UTF8 $EventsFile
@@ -46,11 +76,11 @@ else {
     }
     if (-not $key) { Write-Output 'ERR: 凭据未取到'; exit 3 }
 
-    $bin = Join-Path $env:DSH_INSTALL_DIR 'lib/bin.js'
+    $nodeCmd = New-NodeCommand -ProfileName $Profile -QuestionText $Question
     [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $env:DSH_NODE_EXECUTABLE
-    $psi.Arguments = '"' + $bin + '" --profile ' + $Profile + ' --json "' + ($Question -replace '"', '\"') + '"'
+    $psi.Arguments = $nodeCmd.Arguments
     $psi.EnvironmentVariables['ELECTRON_RUN_AS_NODE'] = '1'
     $psi.EnvironmentVariables['DSH_PROFILE'] = $Profile
     $psi.EnvironmentVariables['DSH_PROFILE_DIR'] = $ProfileDir

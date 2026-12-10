@@ -2,6 +2,7 @@
 # 用法:
 #   .\run-isolated.ps1 -Question "..." [-State brief|verbose] [-Tag name] [-Profile p8-carrier]
 #   .\run-isolated.ps1 -Question x -EventsFile <已有事件文件> -Tag name   # 只分类，不跑模型
+#   .\run-isolated.ps1 -Question "..." -DryRun   # 只打印将要执行的命令，不落盘、不起进程
 param(
     [Parameter(Mandatory = $true)][string]$Question,
     [ValidateSet('brief', 'verbose')][string]$State = 'brief',
@@ -9,7 +10,8 @@ param(
     [ValidatePattern('^[A-Za-z0-9_\-]+$')][string]$Tag = 'run',
     [ValidatePattern('^[A-Za-z0-9_\-]+$')][string]$Profile = 'p8-carrier',
     [string]$ProfileDir = '',
-    [string]$EventsFile = ''
+    [string]$EventsFile = '',
+    [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
 if ($EventsFile -and -not (Test-Path -LiteralPath $EventsFile)) {
@@ -18,13 +20,42 @@ if ($EventsFile -and -not (Test-Path -LiteralPath $EventsFile)) {
 if (-not $ProfileDir) { $ProfileDir = "C:\Users\44762\.dsh\profiles\$Profile" }
 $here = $PSScriptRoot
 $out = Join-Path $here 'runs\c333'
-New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 $stateMap = @{
     brief   = '回答只用一句话，不加限定、不补例外。'
     verbose = '先拆两层，给结论后说明能证明到什么程度，再补一个例外。'
 }
 if (-not $StateText) { $StateText = $stateMap[$State] }
+
+$sf = Join-Path $here 'probe-plugin\state.json'
+$stateJson = @{ state = $State; text = $StateText } | ConvertTo-Json -Compress
+
+if ($DryRun) {
+    $nodePreview = if ($env:DSH_NODE_EXECUTABLE) { $env:DSH_NODE_EXECUTABLE } else { '<DSH_NODE_EXECUTABLE 未设置>' }
+    $binPreview = if ($env:DSH_INSTALL_DIR) { Join-Path $env:DSH_INSTALL_DIR 'lib/bin.js' } else { '<DSH_INSTALL_DIR 未设置>' }
+    $argsPreview = '"' + $binPreview + '" --profile ' + $Profile + ' --json "' + ($Question -replace '"', '\"') + '"'
+
+    Write-Output '# DRY-RUN：以下为将要执行的步骤，本次全部不执行（不建目录、不写文件、不起进程）'
+    Write-Output ('[1] 建目录   : ' + $out)
+    if ($EventsFile) {
+        Write-Output ('[2] 读事件   : ' + $EventsFile + '   （只分类，不跑模型）')
+        Write-Output ('[3] 状态文件 : 跳过（EventsFile 模式不写 probe-plugin\state.json）')
+    }
+    else {
+        Write-Output ('[2] 写状态   : ' + $sf)
+        Write-Output ('    内容     : ' + $stateJson)
+        Write-Output ('[3] 起进程   : ' + $nodePreview + ' ' + $argsPreview)
+        Write-Output ('    读凭据   : C:\Users\44762\.dsh\.credentials.yaml （DEEPSEEK_API_KEY，值不打印）')
+        Write-Output ('    环境变量 : ELECTRON_RUN_AS_NODE=1; DSH_PROFILE=' + $Profile + '; DSH_PROFILE_DIR=' + $ProfileDir + '; DSH_HOME=C:\Users\44762\.dsh; DEEPSEEK_API_KEY=<注入，已隐去>')
+        Write-Output ('    等待上限 : 180000 ms')
+    }
+    Write-Output ('[4] 写结果   : ' + (Join-Path $out ($Tag + '.events.jsonl')))
+    Write-Output ('               ' + (Join-Path $out ($Tag + '.stderr.txt')))
+    Write-Output ('               ' + (Join-Path $out ($Tag + '.records.jsonl')))
+    return
+}
+
+New-Item -ItemType Directory -Force -Path $out | Out-Null
 
 if ($EventsFile) {
     $stdout = Get-Content -Raw -Encoding UTF8 $EventsFile
@@ -35,9 +66,7 @@ if ($EventsFile) {
     $postHash = 'n/a'
 }
 else {
-    $sf = Join-Path $here 'probe-plugin\state.json'
-    $json = @{ state = $State; text = $StateText } | ConvertTo-Json -Compress
-    [System.IO.File]::WriteAllText($sf, $json, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($sf, $stateJson, (New-Object System.Text.UTF8Encoding($false)))
     $preHash = (Get-FileHash $sf -Algorithm SHA256).Hash
 
     $key = $null
