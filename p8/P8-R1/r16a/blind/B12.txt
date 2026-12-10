@@ -1,0 +1,52 @@
+先给结论：`run-isolated.ps1` 的参数**声明层**写得像模像样，`ValidateSet`/`ValidatePattern` 是真的在生效；但**跨参数之间的关系**和**参数落到使用点之后**几乎没有校验。能挡住路径穿越，挡不住“参数与实际执行不一致”。整个过程没有改动任何文件（只在系统临时目录写过一个一次性 argv 探针，用完已删）。
+
+## 一、声明层能挡什么
+
+`param` 块（5–13 行）里，实际起作用的就三条：`-Question` 的 Mandatory、`-State` 的 ValidateSet、`-Tag`/`-Profile` 的 ValidatePattern。实测边界：
+
+| 输入 | 结果 | 出处 |
+|---|---|---|
+| `-Question ''` | 拒绝（空字符串无法绑定） | Mandatory |
+| `-Question '   '` | **通过**，原样送模型 | 实测 |
+| `-Question ("x`ny")` | 通过，换行照收 | 实测 |
+| `-State BRIEF` | **通过**，值原样保留为 `BRIEF` | 实测 |
+| `-Tag 'a.b'` / `'a\b'` / `'..'` | 拒绝 | 实测 |
+| `-Tag ('evil'+LF)` | **通过** | 实测，见下 |
+| `-Tag ('evil'+CR)` / `'evil '` | 拒绝 | 实测 |
+
+所以 Mandatory 不等于“内容合法”：它只拦空串，纯空白、换行、任意长度都能进 `$Question`，然后原封不动拼进命令行（53 行）。
+
+## 二、真问题：四个缺口
+
+**1. `-Profile` 拼错不报错，还把标签当事实记录。** 全脚本没有任何一处 `Test-Path` 检查 `$ProfileDir`（15–17 行只检查了 `$EventsFile`；18 行只在为空时拼默认路径）。写成 `-Profile p8-carrierr` 会安静地跑另一个（或空的）profile，而 108 行 `protocol = $Profile` 把猜的名字写进每条 record。**记录下来的协议名不是验证过的事实，只是参数的字符串值**——这是这套实验里最容易污染结论的一处。
+
+**2. `-Question` 在 `-EventsFile` 模式下完全没用，却仍然强制要求。** 29–36 行整段不引用 `$Question`，但 6 行是 Mandatory，于是纯重分类也得塞个假问题（脚本自己第 4 行的注释就是 `-Question x`，等于承认了）。同一分支里 `-State`、`-StateText`、`-ProfileDir` 也静默失效，既没有互斥校验，也没有一句警告。
+
+**3. `-EventsFile` 只验存在，不验是不是文件。** 15 行缺 `-PathType Leaf`。实测传目录 `Test-Path` 返回 True，随后 30 行 `Get-Content -Raw` 直接抛 `UnauthorizedAccessException`（实测异常类型）——用户看到的是 .NET 的访问被拒，而不是脚本自己那句 `EventsFile not found`。另外该路径按当前工作目录解析，与脚本里其他路径按 `$PSScriptRoot` 走的口径不一致。
+
+**4. `ValidatePattern('^[A-Za-z0-9_\-]+$')` 能被末尾 LF 绕过。** 这是 .NET 语义：`$` 允许匹配结尾单个 `\n`。实测 `evil+LF` 通过、`evil+LF+LF` 不通过。后果不是安全洞（pattern 不含斜杠，穿越不了目录），而是 `$Tag` 会进 78/79/116 行的文件名，生成带换行的文件名，后面的 glob/对账工具会踩坑。同样的正则还顺带把合法的点号 profile 名（如 `p8.carrier`）挡在外面，实测为 False，报错只说“不匹配模式”，不给可接受字符集。
+
+## 三、拼接层的校验缺失（`$Question` → 53 行）
+
+53 行自己拼 `--json "..."`，转义只做了 `"` → `\"` 一条替换。这不是 `CommandLineToArgvW` 的完整编码规则。用同一段拼接逻辑起 node 打 `argv`，实测两种改写：
+
+- `C:\some\path\` → 子进程收到 `C:\some\path"`（末尾反斜杠吃掉了闭合引号）
+- `a\"b` → 收到 `a\b`（少一个字符，引号状态翻转）
+
+`say "hi" ok` 和中文都正常通过，因为引号不紧邻反斜杠。**边界要说清楚**：这不构成跨参数注入——`$Question` 是最后一个 token，前面唯一的自由取值参数早被 pattern 拦住了。损害限于问题文本被悄悄改写，实验里很难察觉，因为 stderr 不会报错。
+
+## 四、其余降级项
+
+- **`-StateText` 让 ValidateSet 形同虚设**：非空就覆盖 `$State`（27 行），两者同时给不报冲突，也没有长度上限。
+- **大小写归一化缺失**：`-State BRIEF` 通过校验并原样写进 `state.json`（39 行）；探针 `index.js` 的 `render`（49 行）只是插值，最终 prompt 变成 `当前状态=BRIEF`。查表大小写不敏感（实测），所以不会崩，属于标签漂移。
+- **`-Tag` 默认 `run`，输出直接 `WriteAllText` 覆盖**，没有存在性检查也没有 `-Force`，同名连跑静默吃掉上一轮三个产物；且 `-EventsFile` + 同名 `-Tag` 会让输入输出指向同一文件（先读后写，自我覆盖）。
+- **`$preHash`/`$postHash` 算了不比**：41 行和 74 行各取一次哈希，后面既没比较也没输出，这段“状态未被篡改”的检查是死代码。
+- **`-EventsFile` 分支 `$exitCode` 硬编码 0**（32 行）：重分类一个失败样本，输出仍是 `exit=0`，原始退出码没有被带进结论。
+- **环境前提同样无校验**（非参数，但同一层）：49/52 行的 `$env:DSH_INSTALL_DIR`、`$env:DSH_NODE_EXECUTABLE` 为空会直接崩；凭据文件不存在时 44 行在 `Stop` 下先抛，47 行那句 `ERR: 凭据未取到` 只有“文件在、但没匹配到 key”才可达。
+- 省略 `-Question` 时 Mandatory 会走 PowerShell 的交互提示（交互宿主里等人输入，CI 里挂住）——这是 PowerShell 通用行为，我没有在本机实际触发它。
+
+## 五、证据强度
+
+实测过：Mandatory 空串/空白、ValidateSet 大小写、pattern 的 LF 绕过与点号拒绝、`Test-Path` 对目录为 True、目录读抛 `UnauthorizedAccessException`、argv 往返的两种改写、hashtable 大小写查表。读代码推得、未端到端跑过：`records.protocol` 失真、`$StateText` 覆盖、死哈希、`exit=0` 硬编码。前一批是观察，后一批是推理，但两条链上的事实我都逐行核对过。
+
+如果要修，优先级在我看来是：给 `$ProfileDir` 加存在性与一致性校验（`$Profile` 改为可选、由目录名反推，或校验两者匹配）> `$EventsFile` 补 `-PathType Leaf` > `-Question` 改走 argv 数组或 `ArgumentList` 而不是手拼字符串 > pattern 换 `\z` > 把 `$Question` 从 EventsFile 分支的强制项里摘掉。这五条里前两条是“会让实验结论错”的，后三条是“会让失败信息看不懂”的——不是一回事，别一起改。

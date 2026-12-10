@@ -1,0 +1,16 @@
+严格说这行不算错：`assert.rejects` 的签名本来就接受 `Function | Promise`，`fn()` 返回真正的 Promise 时，传值形式和传引用形式的结果一样。我在本机 Node 24.20.0 上对过一遍：匹配器正确时两种写法都通过，匹配器错误时抛的是同一个 `ERR_ASSERTION`。所以先修正前提：常见的失败点不在这行的形式。
+
+真正会误通过的是第二个参数缺席。只写 `assert.rejects(fn())` 等于只断言“发生过拒绝”，拒绝原因完全不看：`Promise.reject('一个字符串')` 能过，函数里手滑抛的 `TypeError` 也能过。这是所有问题里唯一能把坏代码测成绿灯的。
+
+`fn()` 的代价是求值时机被提前到断言之外，不过这一点影响的是诊断，不是通过与否。`fn` 同步抛错时，异常在参数表达式那一步就冒出来了，`assert.rejects` 根本没执行，匹配器和 message 全部失效，堆栈也落在实参那一行。这里有个流传很广的说法要打折：改成传引用，匹配器**同样**不生效——`assert.rejects(syncThrow, TypeError)` 实测仍以原始错误 reject，那个返回 `true` 的 matcher 一次都没被调用。传引用唯一的区别是把失败包装成断言返回的那个 promise 的 rejection，栈里多一层 `waitForActual`，结论还是红。换句话说，“传引用能接住同步 throw”只对了后半句，接住不等于能通过。
+
+第二处实质差别在非 Promise 返回值。`assert.rejects(() => 42)` 得到 `ERR_INVALID_RETURN_VALUE`，语义准确；`assert.rejects(returns42())` 得到 `ERR_INVALID_ARG_TYPE`，提示“参数类型不对”，指错了地方。thenable 同理——一个在 `await` 下正常工作的 thenable，传值形式会直接报参数类型错误。这只影响报错可读性，两边都是红。
+
+还有个反直觉的：同一微任务轮次内的 `assert.rejects(fn())` **不会**触发 unhandledRejection，处理器在拒绝的下一轮就挂上了，实测计数为 0。危险的是 `fn()` 返回一个早先已经拒绝、被多处共享的 promise——从拒绝到挂处理器的窗口被推到了调用方，默认 `--unhandled-rejections=throw` 下进程会直接崩，比断言失败更难查。这种写法不是必然出问题，而是把时序的控制权交了出去。
+
+```js
+await assert.rejects(fn, TypeError);          // 传引用 + 匹配器
+await assert.rejects(() => fn(arg), /boom/);  // 要传参就包一层
+```
+
+以上只针对这一行的语义。仓库里 `p8\P8-R1\r14\fixtures\T1\master\test.mjs` 是纯 `console.log` 的自写脚本，没用到 `assert.rejects`，所以没法替你核对具体上下文里的 `fn` 是不是 async、会不会同步抛错——那两点决定这行实际风险有多大。

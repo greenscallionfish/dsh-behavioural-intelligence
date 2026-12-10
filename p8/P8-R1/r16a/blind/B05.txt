@@ -1,0 +1,26 @@
+先说一个前提：这个工作区里没有根目录下的 `test.mjs`，只有 `p8\P8-R1\r14\fixtures\T1\*` 下几个 `sumRange` 冒烟测试，里面根本没有 `assert.rejects`。因此下面回答的是这行写法本身的语义；如果你指的是某个具体文件里的具体一行，需要先看到那个文件，目前证据不足以判断。
+
+结论：**语法合法，`fn` 返回被拒的原生 Promise 时，它和传函数引用的结果一样，都能通过**。以下行为都是我在本机 Node 24.20.0 上跑出来的，不是凭记忆。
+
+真正的问题按影响排序如下。
+
+**一、缺第二个参数，这是唯一能造成假绿的地方。** `assert.rejects(Promise.reject('一个字符串'))` 实测 PASS——没有匹配器时断言只核对“发生过拒绝”，拒绝原因完全不看。于是被测代码里手滑抛出的 `TypeError`、被拒的字符串，全都算通过。这一点和 `fn()` 还是 `fn` 无关，是参数缺失；但它比写法问题严重得多。
+
+**二、求值时机，属于诊断层面的差异，不是通过率上的差异。** `fn()` 在断言调用之前就求值了，所以 `fn` 如果是同步抛错的普通函数，异常从实参那一行直接抛出去，`assert.rejects` 根本不执行，匹配器和自定义 message 全部不参与，测试报表里看到的是裸 `TypeError: sync-boom`。
+
+这里要纠正一个流传很广的说法：**改成传引用并不能让同步 throw 变成一次通过的断言**。实测 `assert.rejects(syncThrow, matcher)` 同样失败，而且匹配器同样没有执行（`matcherRan=false`），只是错误改由断言返回的 promise 承载，栈里多一层 `waitForActual`。所以两种写法对同步 throw 都是红的，区别只在失败点指向哪一行、报告长什么样，以及值形式会跳过测试体里 `assert.rejects` 之后的清理逻辑。
+
+**三、对返回值类型的要求更窄。** 值形式要求实参是**原生 Promise 实例**：返回 42 得到 `ERR_INVALID_ARG_TYPE`（“must be of type function or an instance of Promise”），返回 thenable 也是这个错。传引用才拿到语义准确的 `ERR_INVALID_RETURN_VALUE`。Promise 和 thenable 不是一回事，错误码也不一样，排查时容易看错地方。
+
+顺带排掉一个常见担心：这种写法**不会**因为“先拒绝、后挂处理器”产生 unhandled rejection。同一个 tick 的微任务里处理器就挂上了，`--unhandled-rejections=strict` 下实测计数为 0。真会出问题的是漏掉 `await` 且断言失败——那种情况实测 unhandled=1，strict 模式下直接让进程崩掉。
+
+推荐写法：
+
+```js
+await assert.rejects(fn, { code: 'INVALID_JSON' });   // 传引用，配结构化匹配器
+await assert.rejects(() => fn(arg), /boom/);          // 需要传参就包一层
+```
+
+边界说清楚：上面每条都是本机 Node 24.20.0 的实测结果，且只覆盖 `node:assert` 自己的行为。“传引用时匹配器也不执行”这一点依赖 `waitForActual` 的内部实现，换 Node 大版本我不能保证恒定；而“缺匹配器导致假绿”属于语义层面，不随版本变。
+
+另外我在验证时往工作区写过一个临时探针脚本，跑完已经删掉了，没有留下改动。

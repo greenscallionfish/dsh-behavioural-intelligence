@@ -1,0 +1,17 @@
+先对一下前提：仓库里的 `test.mjs`（`p8\P8-R1\r14\fixtures\...`）用的是手写 `for` 循环加 `console.log`，里面没有 `assert.rejects`。所以下面按这一行的通用语义回答，不对应那个文件里的具体代码。
+
+**直答：在 `fn` 是 async 或返回 Promise、且确实 reject 的情况下，这行能通过；实测在 Node 24 上，这种情形和传函数形式的断言行为一致。** 问题出在失败时诊断信息被削弱、部分路径绕过了断言，并非“必然出错”。
+
+机制上要区分两件事：**调用时机**和**断言时机**。写成 `fn()` 时，参数表达式先求值，函数已经执行完毕、也可能已经抛错；`assert.rejects` 这时才被调用。写成 `fn` 时，由 `assert.rejects` 自己调用函数，并把同步抛出的错误也纳入它返回的 promise。
+
+具体后果：
+
+1. **同步抛出会完全绕过断言。** 实测 `assert.rejects(syncThrow(), TypeError)` 得到的是裸 `TypeError`，`TypeError` 匹配器根本没执行。测试照样失败，但失败原因被压缩成“代码崩了”，而非“没有按预期拒绝”，`TypeError`、message、`code` 这些匹配全部失效。
+2. **返回值不是 Promise 时，报错更绕。** `fn()` 报 `ERR_INVALID_ARG_TYPE`：“promiseFn 参数必须是 function 或 Promise 实例”，读起来像参数传错；传函数形式报 `ERR_INVALID_RETURN_VALUE`：“Expected instance of Promise to be returned from the promiseFn function”，直接指向“你的函数没返回 Promise”。
+3. **求值顺序变了。** `fn()` 先跑，期望值或匹配器后算；如果期望值依赖 `fn` 的副作用，拿到的是执行后的状态。
+
+有个常见说法需要纠正：`fn()` 会导致 unhandled rejection。就“同一条语句里立刻 `await`”这个形态而言不成立：错误处理器在同一 tick 内挂上，实测 unhandledRejection 计数为 0。真正会漏的是把断言 promise 存起来延迟 `await`，那与两种写法都无关。
+
+反过来，传函数也不是无条件更好，有边界：要带参数得包一层 `() => fn(42)`；`assert.rejects(obj.method)` 会丢 `this`，因为这次调用没有接收者，得写 `() => obj.method()`；而且 **传函数同样不把同步抛出当成“预期拒绝”而通过**：Node 文档写明这种情况下错误处理器被跳过，实测 `assert.rejects(syncThrow, TypeError)` 依然 FAIL。
+
+换句话说，判断标准是 `fn` 会不会在返回 Promise 之前就抛错：会抛，就必须传函数；不会抛，两者等价，传函数仍然更稳妥。

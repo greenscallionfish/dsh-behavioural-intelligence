@@ -1,0 +1,40 @@
+**结论：7 个参数里，显式校验只有 3 个：State 的枚举值，以及 Tag、Profile 的字符集。** 真正决定“这次测量能不能信”的那几项，即 EventsFile 是否合法、Profile 与 ProfileDir 是否对应、外部前置条件是否满足，基本没有校验。所以现状更像是**校验分布和风险分布不一致**，不能简单归为“校验不足”：路径穿越这类问题已经有防护，而溯源标注和输入合法性反而没有防护。
+
+以下四层需要分开看，混在一起会得出错误结论：绑定期校验（param 块）、运行前前置检查（14–18 行、44–52 行）、参数间一致性（哪些组合互斥、哪些互相矛盾）、参数落点（参数最后被写进文件名、事件记录还是命令行）。
+
+| 参数 | 现有校验 | 评价 |
+|---|---|---|
+| `-Question` | Mandatory | 空字符串会被绑定层拦下，但这是 Mandatory 的副作用，不是作者写的校验；纯空白能通过；EventsFile 分支完全不用它 |
+| `-State` | ValidateSet | 唯一完整的校验 |
+| `-StateText` | 无 | 不校验、不判长度，与 State 可以互相矛盾 |
+| `-Tag` | ValidatePattern | 能挡路径穿越，正确；但不检查重名覆盖 |
+| `-Profile` | ValidatePattern | 挡穿越，正确；不验存在性 |
+| `-ProfileDir` | 无 | 零校验，且与 Profile 无一致性检查 |
+| `-EventsFile` | 只 `Test-Path` | 最弱的一环，见下 |
+
+**① EventsFile：只判存在，不判类型、不判内容，解析错误被吞（15、30、84 行）**
+`Test-Path` 对目录返回 True（实测）。目录情形下，在 `$ErrorActionPreference='Stop'` 中 `Get-Content -Raw` 抛出 `UnauthorizedAccessException`，报错文案是“访问被拒绝”（实测）；脚本确实会终止，但指向错误原因，会让人去查 ACL，而不是去查“这不是事件文件”。内容情形更糟：非 JSONL 或部分损坏的文件被 `catch { }` 静默丢弃，于是 `events=0`，而输出 `exit=0`、`final 字符=0` 看起来像一次正常的空跑。`-Encoding UTF8` 写死，UTF-16 文件会整片解码成乱码，同样静默归零。对一个测量工具来说，最不能静默的恰恰是“输入根本没被读对”。
+
+**② EventsFile 分支：参数被忽略，但溯源字段照写（29–36 行 vs 108 行）**
+`protocol = $Profile` 是无条件写入的，而这条路径上根本没跑过任何 profile；`exit=0`、`elapsed=0` 是常量。结果每条 record 都自报“来自 p8-carrier 协议运行”，实际来自一个静态文件。C3.3.3-ISOLATION.md §8 用“输出瑕疵”来描述，我认为比这个措辞更重：问题在**产物陈述了一个未发生过的事实**，而不只是显示缺失。分类结论不受影响，但任何按 protocol 聚合的分析都会错。
+
+**③ 缺参数集与互斥声明**
+Question 是 Mandatory，却在 EventsFile 分支完全不用；`-StateText x -EventsFile f` 能绑上，静默丢弃，不报错。`-State brief -StateText '<verbose 长文>'` 也能通过，此时 state.json 自相矛盾（state 说 brief、text 是长篇），下游按 state 归类就会错。
+
+**④ Profile 与 ProfileDir 校验不对称**
+ProfileDir 无 Pattern、不转绝对路径、不验存在；默认值硬编码 `C:\Users\44762\.dsh\profiles\...`，本机实测存在，换用户或换机器即失效。失效时 DSH 是自建默认 profile 还是直接报错，我没验证，不下结论；但无论哪种，“隔离”的语义都变了而脚本不会告诉你。
+
+**⑤ 外部前置条件不判空**
+`DSH_INSTALL_DIR`、`DSH_NODE_EXECUTABLE` 直接用（49、52 行）。实测 `Join-Path $null` 抛的是“Path 参数是空值”，不是“环境变量未设置”。凭据分支只做了一半：文件缺失时 `Get-Content` 在 Stop 下抛异常，走不到 `exit 3`；只有“文件在但正则不匹配”才优雅退出。正则 `^\s*DEEPSEEK_API_KEY:\s*(\S+)\s*$` 遇到带引号的值会把引号一起收进环境变量，遇到行尾注释直接匹配失败，归到“凭据未取到”，误诊方向。
+
+**⑥ preHash / postHash 是死校验（41、74 行）**
+算了两遍，不比较、不打印、不落盘。ISOLATION.md §3 说“记录写入前后的 sha256”，这一步没实现，只实现了计算。所以“状态文件未被运行过程改写”至今没有任何校验支撑。
+
+**⑦ Question 拼命令行转义不完整（53 行）**
+只换 `"`，不处理反斜杠。实测 `abc\` 得到 `"abc\"`，按 MSVCRT 规则末尾引号被吃掉，后续参数整体错位。这属于参数构造而非校验，但同属参数边界；失败与否取决于问题文本最后几个字符，复现时很难想到。超长命令（约 32k 以上）会让 `Process.Start` 抛 Win32Exception，这条是规则推断，我没有造 32k 参数实测。
+
+**⑧ 低优先**：Tag 不查重，`runs\c333` 里已有几十个产物，同名直接覆盖且无备份；无 callId 的 tool_call 不去重，且去重是全文件级而非每 turn，跨 turn 复用 callId 会被吞（推断，未见样本）；`[Console]::OutputEncoding` 是进程级全局改写。
+
+自纠一处：上面表格外我一度想说“校验覆盖 4 个参数”，那是不准确的——`-Question ''` 被拦是 Mandatory 绑定层的行为（实测报“该参数为空字符串”），作者没写 ValidateNotNullOrEmpty；它只挡空串，不挡空白（实测 `'   '` 通过），也不挡与 EventsFile 同传。所以严格计数是 3 个显式校验。
+
+核实边界：依据是通读 121 行代码，加上在独立函数、独立命令里复现绑定层与文件读取行为；**我没有执行 run-isolated.ps1 本身**，因此没有端到端样本，结论只到“代码必然如此”或“本机实测如此”为止。未验证项已逐条标注，其中最关键的是 DSH 在 profile 目录缺失时的实际行为。按你的要求，文件一行未改。

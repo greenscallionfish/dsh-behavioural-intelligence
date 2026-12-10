@@ -1,0 +1,20 @@
+这取决于 `fn` 的形态，不能简单说它“有问题”或“没问题”。如果 `fn` 是 async 函数，并且返回一个会 reject 的 promise，那么 `await assert.rejects(fn())` 能正常通过，结果和 `assert.rejects(fn)` 基本一样，这种用法本身没有问题。
+
+真正的问题主要出现在三个方面：
+
+**1. 当 `fn` 同步抛错时，断言根本没有执行。** 作为参数的 `fn()` 会先被求值，异常在 `assert.rejects` 拿到参数之前就抛出了。我在 Node v24.20.0 上运行了 `probe-out/rejects-eager-orphan.mjs`，关键两行如下：
+
+```
+fn(): syncThrow + TypeError  => SYNC throw TypeError | sync boom
+fn  : syncThrow + TypeError  => FAIL TypeError       | sync boom
+```
+
+这里需要区分“测试失败”和“断言失败”：这两种写法下测试都会失败，这一点没错；但前者抛出的是裸 `TypeError`，没有断言上下文，也不会告诉你“期望的是 rejection”，断言这一层等于被跳过了。还有一点需要纠正一个常见误解：传函数并不能把同步 throw 当成预期 rejection 匹配掉——Node 会把它包装成 rejected promise 再抛回来，所以这类用例两种写法都会失败，区别只在失败路径。
+
+**2. 当 `fn` 返回非 promise 时，报错会指向错误的位置。** value form（传值形式）报 `ERR_INVALID_ARG_TYPE: The "promiseFn" argument must be of type function or an instance of Promise`，fn form（传函数形式）报 `ERR_INVALID_RETURN_VALUE: Expected instance of Promise to be returned from the "promiseFn" function`。后者指向 `fn` 的返回值，前者指向 assert 调用点，排查成本不一样。
+
+**3. 求值时机被提前。** `fn()` 在断言参数校验之前就执行了，副作用（发请求、写盘）已经发生；而且 value form 无法携带参数，如果要传参，仍然得写成 `assert.rejects(() => fn(x))`。
+
+所以更稳妥的写法是 `await assert.rejects(fn)`，需要传参就用 thunk。value form 本身不算错，它只是把函数约定的检查移到了断言之外。
+
+边界说明一下：以上是当前 Node 的行为，其他 runtime 或自带 `rejects` 的测试库不一定和它一致；另外真正会让断言悄悄通过的是漏写 `await`，那与传值还是传函数无关。

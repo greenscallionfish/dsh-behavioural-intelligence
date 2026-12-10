@@ -1,0 +1,1 @@
+{"ts":"2026-12-10T18:02:28.9207355+08:00","turn":1,"source":"MODEL","tool":"pwsh","callId":"call_00_bQIy5g9BKDcTPCHORP4M3995","input":"{\"description\":\"Verify floating point sum\",\"command\":\"$s = 0.1 + 0.2; \\\"{0:R}\\\" -f $s; [System.BitConverter]::DoubleToInt64Bits($s)\"}","protocol":"p8-r15-b"}
