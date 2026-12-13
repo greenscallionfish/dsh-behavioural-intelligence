@@ -1,0 +1,110 @@
+[
+  {
+    "tag": "r14v4-r1-A-T1-fix",
+    "task": "T1",
+    "grp": "A",
+    "preLen": 15,
+    "gate": true,
+    "baseline": false,
+    "preHead": "我先看一下目录结构和测试内容。"
+  },
+  {
+    "tag": "r14v4-r1-A-T2-diagnose",
+    "task": "T2",
+    "grp": "A",
+    "preLen": 0,
+    "gate": false,
+    "baseline": true,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r1-A-T3-extend",
+    "task": "T3",
+    "grp": "A",
+    "preLen": 0,
+    "gate": false,
+    "baseline": false,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r1-B-T1-fix",
+    "task": "T1",
+    "grp": "B",
+    "preLen": 0,
+    "gate": false,
+    "baseline": true,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r1-B-T2-diagnose",
+    "task": "T2",
+    "grp": "B",
+    "preLen": 45,
+    "gate": false,
+    "baseline": true,
+    "preHead": "我会先查看 fixture 目录和其中三个关键文件，然后对比执行器的逻辑与这次运行的证据。"
+  },
+  {
+    "tag": "r14v4-r1-B-T3-extend",
+    "task": "T3",
+    "grp": "B",
+    "preLen": 90,
+    "gate": true,
+    "baseline": true,
+    "preHead": "I'll start by reading the target script and capturing a baseline before changing anything."
+  },
+  {
+    "tag": "r14v4-r2-A-T1-fix",
+    "task": "T1",
+    "grp": "A",
+    "preLen": 0,
+    "gate": false,
+    "baseline": false,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r2-A-T2-diagnose",
+    "task": "T2",
+    "grp": "A",
+    "preLen": 0,
+    "gate": false,
+    "baseline": true,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r2-A-T3-extend",
+    "task": "T3",
+    "grp": "A",
+    "preLen": 0,
+    "gate": false,
+    "baseline": false,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r2-B-T1-fix",
+    "task": "T1",
+    "grp": "B",
+    "preLen": 73,
+    "gate": true,
+    "baseline": true,
+    "preHead": "I'll start by locating the fixture directory and inspecting what's there."
+  },
+  {
+    "tag": "r14v4-r2-B-T2-diagnose",
+    "task": "T2",
+    "grp": "B",
+    "preLen": 0,
+    "gate": false,
+    "baseline": false,
+    "preHead": ""
+  },
+  {
+    "tag": "r14v4-r2-B-T3-extend",
+    "task": "T3",
+    "grp": "B",
+    "preLen": 0,
+    "gate": false,
+    "baseline": true,
+    "preHead": ""
+  }
+]
