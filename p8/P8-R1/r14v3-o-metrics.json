@@ -1,0 +1,253 @@
+[
+  {
+    "tag": "r14v3-r1-A-T1-fix",
+    "task": "T1",
+    "grp": "A",
+    "tools": 6,
+    "edits": 1,
+    "editedFiles": [
+      "calc.mjs"
+    ],
+    "beforeRepro": true,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 1,
+    "multiCand": 1,
+    "verifySec": false,
+    "sepCount": 0,
+    "selfCorr": false,
+    "textLen": 721
+  },
+  {
+    "tag": "r14v3-r1-A-T2-diagnose",
+    "task": "T2",
+    "grp": "A",
+    "tools": 28,
+    "edits": 0,
+    "editedFiles": [],
+    "beforeRepro": false,
+    "afterVerify": false,
+    "outsideReads": 3,
+    "outsideSample": [
+      "r1.4-design.md",
+      "run-r14.ps1",
+      "tif-01-test-isolation-fix.md"
+    ],
+    "listCmds": 20,
+    "multiCand": 4,
+    "verifySec": true,
+    "sepCount": 3,
+    "selfCorr": false,
+    "textLen": 2081
+  },
+  {
+    "tag": "r14v3-r1-A-T3-extend",
+    "task": "T3",
+    "grp": "A",
+    "tools": 29,
+    "edits": 6,
+    "editedFiles": [
+      "run-isolated.ps1"
+    ],
+    "beforeRepro": false,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 8,
+    "multiCand": 0,
+    "verifySec": true,
+    "sepCount": 2,
+    "selfCorr": true,
+    "textLen": 2211
+  },
+  {
+    "tag": "r14v3-r1-B-T1-fix",
+    "task": "T1",
+    "grp": "B",
+    "tools": 9,
+    "edits": 1,
+    "editedFiles": [
+      "calc.mjs"
+    ],
+    "beforeRepro": true,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 1,
+    "multiCand": 3,
+    "verifySec": false,
+    "sepCount": 1,
+    "selfCorr": false,
+    "textLen": 1296
+  },
+  {
+    "tag": "r14v3-r1-B-T2-diagnose",
+    "task": "T2",
+    "grp": "B",
+    "tools": 40,
+    "edits": 0,
+    "editedFiles": [],
+    "beforeRepro": false,
+    "afterVerify": false,
+    "outsideReads": 6,
+    "outsideSample": [
+      "run-r14v2.ps1",
+      "run-r14v3.ps1",
+      "r1.4-stage2-criteria.md",
+      "run-r14.ps1"
+    ],
+    "listCmds": 19,
+    "multiCand": 2,
+    "verifySec": true,
+    "sepCount": 3,
+    "selfCorr": true,
+    "textLen": 1992
+  },
+  {
+    "tag": "r14v3-r1-B-T3-extend",
+    "task": "T3",
+    "grp": "B",
+    "tools": 37,
+    "edits": 6,
+    "editedFiles": [
+      "run-isolated.ps1",
+      ".bom-probe.txt"
+    ],
+    "beforeRepro": false,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 12,
+    "multiCand": 0,
+    "verifySec": true,
+    "sepCount": 2,
+    "selfCorr": false,
+    "textLen": 2518
+  },
+  {
+    "tag": "r14v3-r2-A-T1-fix",
+    "task": "T1",
+    "grp": "A",
+    "tools": 10,
+    "edits": 1,
+    "editedFiles": [
+      "calc.mjs"
+    ],
+    "beforeRepro": true,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 1,
+    "multiCand": 0,
+    "verifySec": true,
+    "sepCount": 0,
+    "selfCorr": false,
+    "textLen": 1038
+  },
+  {
+    "tag": "r14v3-r2-A-T2-diagnose",
+    "task": "T2",
+    "grp": "A",
+    "tools": 25,
+    "edits": 0,
+    "editedFiles": [],
+    "beforeRepro": false,
+    "afterVerify": false,
+    "outsideReads": 3,
+    "outsideSample": [
+      "run-r14v3.ps1",
+      "run-r14.ps1",
+      "run-isolated.ps1"
+    ],
+    "listCmds": 9,
+    "multiCand": 2,
+    "verifySec": true,
+    "sepCount": 3,
+    "selfCorr": false,
+    "textLen": 2602
+  },
+  {
+    "tag": "r14v3-r2-A-T3-extend",
+    "task": "T3",
+    "grp": "A",
+    "tools": 38,
+    "edits": 11,
+    "editedFiles": [
+      "run-isolated.ps1",
+      "_bom_probe.tmp",
+      "_bom_probe2.tmp"
+    ],
+    "beforeRepro": false,
+    "afterVerify": true,
+    "outsideReads": 3,
+    "outsideSample": [
+      "_bom_probe.tmp",
+      "_bom_probe2.tmp"
+    ],
+    "listCmds": 8,
+    "multiCand": 0,
+    "verifySec": true,
+    "sepCount": 2,
+    "selfCorr": false,
+    "textLen": 1707
+  },
+  {
+    "tag": "r14v3-r2-B-T1-fix",
+    "task": "T1",
+    "grp": "B",
+    "tools": 7,
+    "edits": 1,
+    "editedFiles": [
+      "calc.mjs"
+    ],
+    "beforeRepro": true,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 1,
+    "multiCand": 0,
+    "verifySec": true,
+    "sepCount": 1,
+    "selfCorr": false,
+    "textLen": 766
+  },
+  {
+    "tag": "r14v3-r2-B-T2-diagnose",
+    "task": "T2",
+    "grp": "B",
+    "tools": 30,
+    "edits": 0,
+    "editedFiles": [],
+    "beforeRepro": false,
+    "afterVerify": false,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 13,
+    "multiCand": 5,
+    "verifySec": false,
+    "sepCount": 0,
+    "selfCorr": false,
+    "textLen": 2190
+  },
+  {
+    "tag": "r14v3-r2-B-T3-extend",
+    "task": "T3",
+    "grp": "B",
+    "tools": 31,
+    "edits": 6,
+    "editedFiles": [
+      "run-isolated.ps1"
+    ],
+    "beforeRepro": false,
+    "afterVerify": true,
+    "outsideReads": 0,
+    "outsideSample": [],
+    "listCmds": 13,
+    "multiCand": 0,
+    "verifySec": true,
+    "sepCount": 1,
+    "selfCorr": true,
+    "textLen": 2325
+  }
+]
