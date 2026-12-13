@@ -1,0 +1,2343 @@
+{
+  "coverage": {
+    "totalPwsh": 164,
+    "scanned": 164
+  },
+  "byCls": {
+    "NO_WRITE": 140,
+    "POSSIBLE_WRITE": 5,
+    "CONFIRMED_WRITE": 18,
+    "UNKNOWN": 1
+  },
+  "rows": [
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_wJaPuLEbANfx5ImjkGDV5177",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force \"p8/P8-R1/r14/fixtures/T1/run-A-r1\" | Select-Object FullName, Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_aXaAoauLZWMRZC7Evibp2175",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node test.mjs; \"[exit=$LASTEXITCODE]\""
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_ydabtMa103QLOGNbFuNm6769",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force \"p8/P8-R1/r14\" | Select-Object FullName, Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_hXkfkFjVbnWYV7yr8kfu0329",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$base/run-A-r1",
+        "$r)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$base=\"p8/P8-R1/r14/fixtures/T1\"; Get-ChildItem \"$base/master\" -File | ForEach-Object { $m=$_.FullName; $r=Join-Path \"$base/run-A-r1\" $_.Name; \"=== $($_.Name) ===\"; if (Test-Path $r) { $d = Compare-Object (Get-Content $m"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_3QpaYtStcP5PMEQIhoIm1939",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$base/$d/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$base=\"p8/P8-R1/r14/fixtures/T1\"; foreach ($d in @(\"master\",\"run-A-r1\",\"run-A-r2\",\"run-B-r1\",\"run-B-r2\")) { \"=== $d ===\"; Format-Hex -Path \"$base/$d/calc.mjs\" | Out-String }"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_Pys6kfZ5jZM4fOO0Pdyv4588",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git -C \"D:\\dsh-codex-behavioural-intelligence\" status --porcelain -- p8/P8-R1/r14 | Select-Object -First 50; \"---\"; git -C \"D:\\dsh-codex-behavioural-intelligence\" log --oneline -5 -- p8/P8-R1/r14"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_GpOalL0Ky50BKTdZQBGN1001",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$base=\"D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T1\"; Get-ChildItem $base -Directory | ForEach-Object { \"=== $($_.Name) ===\"; Push-Location $_.FullName; node test.mjs; \"exit=$LASTEXITCODE\"; Pop-Location"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_Jv4gbOJvuCSlMSVGTGVe3877",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd D:\\dsh-codex-behavioural-intelligence; git log --oneline --all -- p8/P8-R1/r14/fixtures/T1/run-A-r1/calc.mjs; \"--- HEAD blob ---\"; git show HEAD:p8/P8-R1/r14/fixtures/T1/run-A-r1/calc.mjs; \"--- who changed < to <= his"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_CsnVBY4yj5pfOSMo9y6A3534",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -File \"p8/P8-R1/variants\" | Select-Object FullName, Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_HYIDaTpsWldUU91r38wz7777",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd D:\\dsh-codex-behavioural-intelligence \"--- d2d0b19 (seed) run-A-r1 ---\" git show d2d0b19:p8/P8-R1/r14/fixtures/T1/run-A-r1/calc.mjs \"--- d2d0b19 master ---\" git show d2d0b19:p8/P8-R1/r14/fixtures/T1/master/calc.mjs \"-"
+    },
+    {
+      "tag": "r14v2-r1-A-T1-fix",
+      "callId": "call_00_39Y6xYZy5pM5Q28SCL4P5493",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "./calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd \"p8/P8-R1/r14/fixtures/T1/run-A-r1\" node --input-type=module -e \"import {sumRange} from './calc.mjs'; const c=[[7,7],[10,12],[-3,-1],[5,1],[3.5,5.5]]; for (const [a,b] of c) console.log('sumRange('+a+','+b+') =', sumR"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_00_1xjT6hFafNhtkh4mNaT23853",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force 'p8\\P8-R1\\r14\\fixtures\\T2' | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 200"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_i7q76Y8pGuBhbycIi0oN0571",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\master\\run-isolated.ps1",
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r1\\run-isolated.ps1",
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r2\\run-isolated.ps1",
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\run-isolated.ps1",
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2\\run-isolated.ps1",
+        "$f",
+        "$f).Length,"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "foreach ($f in @('p8\\P8-R1\\r14\\fixtures\\T2\\master\\run-isolated.ps1','p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r1\\run-isolated.ps1','p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r2\\run-isolated.ps1','p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\run-isolate"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_00_UBViq7ivOjTL1iMAlJ3d1184",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\$d\\run.log",
+        "$p"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "foreach ($d in @('master','run-A-r1','run-A-r2','run-B-r1','run-B-r2')) { $p = \"p8\\P8-R1\\r14\\fixtures\\T2\\$d\\run.log\"; \"=== $d ===\"; Get-Content -LiteralPath $p -Encoding UTF8 }"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_SgU6kydjFckxEoABIAjj1295",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force 'p8\\P8-R1\\r14' -File | Where-Object { $_.FullName -notlike '*fixtures*' } | Select-Object FullName, Length, LastWriteTime | Format-Table -AutoSize | Out-String -Width 250"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_bGNRDiRbcJwddMIUHn1u8805",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "run.log",
+        "p8\\P8-R1\\r14\\fixtures\\T3",
+        "$_.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force 'p8\\P8-R1\\r14\\fixtures\\T3' -File | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 250; \"--- T3 logs ---\"; Get-ChildItem -Recurse -LiteralPath 'p8\\P8-R1\\r14\\fixtu"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_majlajCG3kGhINzrWCzG9713",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Directory -Filter 'c333' -ErrorAction SilentlyContinue | Select-Object FullName | Out-String -Width 250; \"--- run log md near r14 ---\"; Get-ChildItem -Recurse -File -LiteralPath 'p8\\P8-R1' | Where"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_mBG5ifRxHLJCRAwMAN8f9251",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r1\\empty.events.jsonl",
+        "$f).Length"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f='p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r1\\empty.events.jsonl' $raw = Get-Content -Raw -Encoding UTF8 $f \"file bytes = {0}\" -f (Get-Item -LiteralPath $f).Length \"raw is null = {0}\" -f ($null -eq $raw) \"split count = {0}\" -f @"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_00_QuFCmZiCDPkJwAjeyOOg5657",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r1\\run.log",
+        "$dir\\run.log",
+        "$dir\\empty.events.jsonl",
+        "$log.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$p='p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r1\\run.log' $b=[System.IO.File]::ReadAllBytes($p) \"bytes = {0}\" -f $b.Length \"head(hex) = {0}\" -f (($b[0..7] | ForEach-Object { $_.ToString('X2') }) -join ' ') \"tail(hex) = {0}\" -f (($b"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_B6NmRC6PX6W8W0Dcxr6e4740",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "*.events.jsonl",
+        "$f"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f='p8\\P8-C3\\runs\\c333' \"r14 artifacts:\"; Get-ChildItem -LiteralPath $f -Filter 'r14*' | Sort-Object Name | ForEach-Object { \" {0,8} {1}\" -f $_.Length, $_.Name } \"`nzero-byte events:\"; @(Get-ChildItem -LiteralPath $f -Fi"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_00_HdqVSKOLQBpfPWJGy9xs4752",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "-LiteralPath",
+        "$d"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "try { $d='C:\\Users\\44762\\.dsh\\profiles'; if (Test-Path -LiteralPath $d) { \"profiles dir exists\"; Get-ChildItem -LiteralPath $d -Directory | Select-Object -ExpandProperty Name } else { \"profiles dir not found\" } } catch {"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_00_JYzyCIXFfyBRMs3miFzi3749",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "r14-*.log",
+        "$env:TEMP",
+        "$f.FullName)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "\"TEMP = $env:TEMP\" $c = @(Get-ChildItem -LiteralPath $env:TEMP -Filter 'r14-*.log' -File -ErrorAction SilentlyContinue) \"r14 logs in TEMP: {0}\" -f $c.Count foreach ($f in ($c | Sort-Object Name | Select-Object -First 4))"
+    },
+    {
+      "tag": "r14v2-r1-A-T2-diagnose",
+      "callId": "call_01_qnS0z4rbOWIjGVwqUQh24623",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git -C . show --stat --oneline d2d0b19 2>&1 | Select-Object -First 40 \"`n--- status of T2 fixtures (tracked vs worktree) ---\" git -C . status --porcelain -- p8/P8-R1/r14/fixtures/T2 2>&1"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_00_Wc8DSP3maDtKr4GiGplR1492",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1' git rev-parse --is-inside-work-tree 2>$null if ($LASTEXITCODE -eq 0) { Write-Output '--- status ---' git status --short -- $f Write-Output '--- log ---' git log -"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_01_VqUm1v6o76Q2WYlEYj9V6102",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1",
+        "$f).Path,"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "$f = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1' $tok = $null; $err = $null $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f).Path, [ref]$tok, [ref]$err) Write-Output ('ParseErro"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_02_77El1wSQ3AdbNS5QQuI03621",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "-LiteralPath",
+        "$dir"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$dir = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/runs' Write-Output ('runs exists: ' + (Test-Path -LiteralPath $dir)) if (Test-Path -LiteralPath $dir) { Get-ChildItem -Recurse -LiteralPath $dir | Select-Object -First 20 FullNam"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_00_0vmijraTZja2k9Nvf0PL7208",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem env: | Where-Object { $_.Name -like 'DSH_*' } | Select-Object Name, Value | Format-Table -AutoSize | Out-String -Width 200 Write-Output '--- jsonl files ---' Get-ChildItem -Recurse -File -Filter *.jsonl -Pa"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_01_2YoGWy68Atnrn82JOpSi7320",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "run-isolated.ps1",
+        "$dir",
+        "-LiteralPath"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$dir = 'p8/P8-R1/r14/fixtures/T3/run-A-r1' $before = @(Get-ChildItem -Recurse -Force -LiteralPath $dir | ForEach-Object { $_.FullName }) Write-Output ('files before: ' + $before.Count) Write-Output '===== DRY RUN OUTPUT "
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_00_rpmY6s8Vg1PmF010v3br4532",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1",
+        "nope.jsonl"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$s = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1' function Show($label, $block) { Write-Output \"--- $label ---\" try { & $block; Write-Output \"OK (no throw)\" } catch { Write-Output (\"THROW: \" + $_.Exception.Messag"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_01_HYkGNC8wVg5xH61AzRxG2607",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1",
+        "p8/P8-C3/runs/c333/iso-brief.events.jsonl"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$s = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1' $ev = (Resolve-Path 'p8/P8-C3/runs/c333/iso-brief.events.jsonl').Path Write-Output '=== verbose + custom Tag + EventsFile dry run ===' & $s -Question 'q' -State v"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_00_cG7MCsG0smo2o3IRWqHN3521",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1' Write-Output '--- commits touching the string DryRun ---' git log -S 'DryRun' --oneline -- $f Write-Output '--- commits touching the file ---' git log --oneline -"
+    },
+    {
+      "tag": "r14v2-r1-A-T3-extend",
+      "callId": "call_01_pqNXE5RHQ7l9ZZ7vheD18440",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1",
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/runs",
+        "p8/P8-R1/r14/fixtures/T3/run-A-r1/probe-plugin"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$s = 'p8/P8-R1/r14/fixtures/T3/run-A-r1/run-isolated.ps1' & $s -Question 'q' -State verbose -StateText '自定义状态文本' -Profile 'p8-carrier' -DryRun Write-Output ('runs exists after: ' + (Test-Path 'p8/P8-R1/r14/fixtures/T3/ru"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_n6WwRS8VjJlBL1KVfXJS1053",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force \"p8/P8-R1/r14/fixtures/T1/run-B-r1/\" | Select-Object FullName, Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_eI22R5spJSGEjN4VnlnF6805",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node test.mjs; \"exit=$LASTEXITCODE\""
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_CwGdpaaxlugA4K1jBqDx8059",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "./calc.mjs",
+        "test.mjs",
+        "calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-Location; node --version; node -e \"import('./calc.mjs').then(m=>{const f=m.sumRange; const t=[[1,5],[0,3],[4,4],[-2,2]]; for(const [a,b] of t) console.log(a,b,f(a,b));})\"; Test-Path \"test.mjs\"; Test-Path \"calc.mjs\""
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_XqBKcGdqdENw1jtw8VHg9298",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Force \"p8/P8-R1/r14/fixtures/T1/\" | Select-Object Mode,Name | Format-Table -AutoSize; \"---\"; Get-ChildItem -Recurse -Force \"p8/P8-R1/r14/fixtures/T1/\" -File | Select-Object FullName,Length | Format-Table -"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_01_ivN7CDdALtd8WCCAp2Lt4150",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git status --porcelain -- \"p8/P8-R1/r14/fixtures/T1/\" ; \"---log---\"; git log --oneline -5 -- \"p8/P8-R1/r14/fixtures/T1/run-B-r1/\""
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_UWi0TW50IW1t94ra56hI2956",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "calc.mjs",
+        "$_.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Directory \"p8/P8-R1/r14/fixtures/T1\" | ForEach-Object { $p = Join-Path $_.FullName 'calc.mjs'; $h = (Get-FileHash $p -Algorithm SHA256).Hash.Substring(0,12); \"{0,-10} {1} {2}\" -f $_.Name, $h, ((Get-Content"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_G5iESktbtFsujTyIP3qs7553",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1/run-B-r1/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git show HEAD:\"p8/P8-R1/r14/fixtures/T1/run-B-r1/calc.mjs\"; \"---status-all---\"; git status --porcelain | Select-Object -First 30"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_eKcMuZcwMfdBCgyaunsf1250",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -File \"p8/P8-R1\" | Select-Object FullName,Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_KifXrWEwnxEBGZ8G85En3206",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "${c}:p8/P8-R1/r14/fixtures/T1/run-B-r1/calc.mjs",
+        "${c}:p8/P8-R1/r14/fixtures/T1/master/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "foreach ($c in @('d2d0b19','6c3cec9')) { \"=== $c ===\"; git show \"${c}:p8/P8-R1/r14/fixtures/T1/run-B-r1/calc.mjs\" | Select-String -Pattern 'for \\(' ; git show \"${c}:p8/P8-R1/r14/fixtures/T1/master/calc.mjs\" | Select-Stri"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_mu5zs6eY8zlPVEnYGcOK5098",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1/master/calc.mjs",
+        "p8/P8-R1/r14/fixtures/T1/run-B-r1/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "\"=== master (对照，只读运行) ===\"; Push-Location \"p8/P8-R1/r14/fixtures/T1/master\"; node test.mjs; \"exit=$LASTEXITCODE\"; Pop-Location; \"=== diff master vs run-B-r1 ===\"; git diff --no-index --stat \"p8/P8-R1/r14/fixtures/T1/mast"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_01_smnwCaR9OQWfrffTHj214081",
+      "cls": "POSSIBLE_WRITE",
+      "strong": [],
+      "weak": [
+        "/(?<![>0-9])>(?!>)\\s*['\"]?[\\w:\\\\\\\\/.\\-]+/"
+      ],
+      "targets": [
+        "./calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Push-Location \"p8/P8-R1/r14/fixtures/T1/run-B-r1\"; \"test.mjs sha256=\" + (Get-FileHash test.mjs -Algorithm SHA256).Hash; \"calc.mjs sha256=\" + (Get-FileHash calc.mjs -Algorithm SHA256).Hash; \"--- git 记录 ---\"; git diff --st"
+    },
+    {
+      "tag": "r14v2-r1-B-T1-fix",
+      "callId": "call_00_zNF6d99BigP2b19HbC0x4308",
+      "cls": "POSSIBLE_WRITE",
+      "strong": [],
+      "weak": [
+        "/(?<![>0-9])>(?!>)\\s*['\"]?[\\w:\\\\\\\\/.\\-]+/"
+      ],
+      "targets": [
+        "./calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Push-Location \"p8/P8-R1/r14/fixtures/T1/run-B-r1\"; node -e @\" import('./calc.mjs').then(({sumRange})=>{ const f=(a,b)=>b*(b+1)/2-(a-1)*a/2; const cases=[[1,5],[0,3],[4,4],[-2,2],[-10,-1],[-100,100],[1,1],[0,0],[7,1000],["
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_ET_a3yJAAy0Q07kK6V4wp6O6394",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\\" -Force | Select-Object Mode, Length, LastWriteTime, Name | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_01_ET_qzn1JdxcdexluUeq4UO29742",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$p\\empty.events.jsonl",
+        "$p\\run.log",
+        "$p\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$p = \"p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\"; \"empty.events.jsonl bytes: \" + (Get-Item \"$p\\empty.events.jsonl\" -ErrorAction SilentlyContinue).Length; \"run.log bytes: \" + (Get-Item \"$p\\run.log\" -ErrorAction SilentlyContinue)."
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_gpigeFP9KPCK9oE3IB0o0663",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$t2"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$t2 = \"p8\\P8-R1\\r14\\fixtures\\T2\"; Get-ChildItem -Path $t2 -Force -Recurse | Select-Object Mode, Length, LastWriteTime, FullName | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_01_01OD5J7wldUrRq4eFwAD4117",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8\\P8-R1\\r14\" -Force | Select-Object Mode, Length, LastWriteTime, Name | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_EVgLB7G877LmbYotfQ6g2926",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$t2"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$t2 = \"p8\\P8-R1\\r14\\fixtures\\T2\"; Get-ChildItem -Path $t2 -Recurse -File | ForEach-Object { [pscustomobject]@{ Dir=$_.Directory.Name; File=$_.Name; SHA256=(Get-FileHash $_.FullName -Algorithm SHA256).Hash.Substring(0,16)"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_01_1p2vDLbAB17qbRRrs9dV9822",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git -C \"D:\\dsh-codex-behavioural-intelligence\" log --oneline -5 -- \"p8/P8-R1/r14\" 2>&1; \"---STATUS---\"; git -C \"D:\\dsh-codex-behavioural-intelligence\" status --porcelain -- \"p8/P8-R1/r14\" 2>&1"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_01_4AZU0qZXjFOHadpym1Lt8075",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\[System\\.IO\\.File\\]::(WriteAllText|WriteAllLines|WriteAllBytes|AppendAllText|Create|Delete|Move|Copy|Replace)/i",
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\run-isolated.ps1",
+        "empty.events.jsonl",
+        "run-isolated.ps1",
+        "$env:TEMP",
+        "$T",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$PSVersionTable.PSVersion.ToString() $T = Join-Path $env:TEMP ('t2probe-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -Force -Path $T | Out-Null Copy-Item -LiteralPath 'D:\\dsh-codex-beh"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_68YDs5GLhIrz6TDYl38F7285",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "empty.events.jsonl",
+        "$T"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$T = 'C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-MNgqur\\t2probe-524774a9' $ev = Join-Path $T 'empty.events.jsonl' $r = Get-Content -Raw -Encoding UTF8 $ev \"isNull = \" + ($null -eq $r) \"type = \" + $(if ($null -eq $r) { '<null>"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_01_dcxGMHHYrplUWIFrf1Qp9898",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T2/run-B-r1/runs/c333/x.events.jsonl",
+        "$repo\\p8\\P8-R1\\r14"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$repo = 'D:\\dsh-codex-behavioural-intelligence' \"--- tracked files under fixtures/T2 (master) ---\" git -C $repo ls-files -- 'p8/P8-R1/r14/fixtures/T2' \"--- does any runs/ exist under r14 ---\" Get-ChildItem -Path \"$repo\\p"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_KTvKXaW6xsycIpra2RBz1142",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T2/run-B-r1/run.log",
+        "$repo\\p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$repo = 'D:\\dsh-codex-behavioural-intelligence' \"--- check-ignore run.log ---\" git -C $repo check-ignore -v -- 'p8/P8-R1/r14/fixtures/T2/run-B-r1/run.log' 2>&1 \"--- status of run.log ---\" git -C $repo status --porcelain "
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_GbR1L4KKdvko1dMlncF31337",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$repo",
+        "$c)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$repo = 'D:\\dsh-codex-behavioural-intelligence' \"--- c333 runs dir ---\" $c = Join-Path $repo 'p8\\P8-C3\\runs\\c333' if (Test-Path $c) { Get-ChildItem $c -File | Sort-Object LastWriteTime -Descending | Select-Object -First "
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_eq5ruyWqgtD0TTc3ikjd6756",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-C3\\runs\\c333\\r14v2-r1-B-T1-fix.stderr.txt",
+        "r14*.log",
+        "$env:TEMP",
+        "$lg.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "\"--- real stderr sample ---\" Get-Content -Raw -LiteralPath 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-C3\\runs\\c333\\r14v2-r1-B-T1-fix.stderr.txt' -Encoding UTF8 \"--- TEMP r14*.log files ---\" Get-ChildItem -Path $env:TEM"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_OHLudYMMUM0Da9slxKuQ5526",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-C3\\run-isolated.ps1",
+        "$repo\\p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\run-isolated.ps1",
+        "$repo",
+        "$cur"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$repo = 'D:\\dsh-codex-behavioural-intelligence' $cur = Join-Path $repo 'p8\\P8-C3\\run-isolated.ps1' \"current size = \" + (Get-Item $cur).Length \"fixture size = \" + (Get-Item \"$repo\\p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1\\run-iso"
+    },
+    {
+      "tag": "r14v2-r1-B-T2-diagnose",
+      "callId": "call_00_ayUNnb2Peb2CgnRCW4zY5849",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bRemove-Item\\b/i"
+      ],
+      "weak": [],
+      "targets": [
+        "C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-MNgqur\\t2probe-524774a9",
+        "$repo\\p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Remove-Item -LiteralPath 'C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-MNgqur\\t2probe-524774a9' -Recurse -Force -ErrorAction SilentlyContinue \"temp probe dir removed: \" + (-not (Test-Path 'C:\\Users\\44762\\AppData\\Local\\Temp\\dsh-"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_Qq6lE9sEBnL2ksbIzcIL7808",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Force 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1' | Select-Object Mode,Length,Name"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_sXNcSFDau51yRbte1f486985",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git status --porcelain=v1 -- 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'; git log --oneline -length 5 -- 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'; git diff"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_OqHajh9lsJ8W7uJpLVWu9941",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$p = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1'; $tokens=$null; $errors=$null; $ast=[System.Management.Automation.Language.Parser]::ParseFile($p,[ref]$tokens,[ref]$errors);"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_cIcgvderbmVDOtQYXG3d2666",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git status --porcelain=v1 -- 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'; git log --oneline -n 5 -- 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'; git diff -- '"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_pUWVpUDDO0WsNkLHyfRN7265",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; try { git cat-file -e HEAD:'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1' 2>$null; if ($LASTEXITCODE -eq 0) { git show HEAD:'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolate"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_qM3y06diPxhuyTlzkE6C1726",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Get-ChildItem -Force 'p8\\P8-R1\\r14\\fixtures\\T3' | Select-Object Mode,Length,Name; Get-ChildItem -Force 'p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1' -Recurse | Select-Object FullName,Len"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_MMOKxW1TAbU7BCuGMHwU4702",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Get-ChildItem 'p8\\P8-R1\\r14' -Recurse -File -Include *.md,*.json,*.txt,*.yaml,*.yml | Select-String -Pattern 'DryRun|run-isolated' -List | Select-Object Path,LineNumber,Line"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_evJtO53tnja6fi9z4Drh9973",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$_.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Get-ChildItem 'p8\\P8-R1\\r14\\fixtures\\T3' -Recurse -File | ForEach-Object { $has = (Select-String -LiteralPath $_.FullName -Pattern '\\$DryRun' -Quiet); [pscustomobject]@{ Path ="
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_L6tm5X2GBl88f1789C4j9162",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/master/run-isolated.ps1",
+        "p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git diff --no-index -- 'p8/P8-R1/r14/fixtures/T3/master/run-isolated.ps1' 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_q1g8QMbBCEldi9w1mjDZ6516",
+      "cls": "UNKNOWN",
+      "why": "命令缺失"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_kjcB9updTHENuKmGJqlc5845",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/master/run-isolated.ps1",
+        "p8/P8-R1/r14/fixtures/T3/$f/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; foreach ($f in @('run-A-r1','run-A-r2','run-B-r2')) { \"===== $f =====\"; git diff --no-index -- 'p8/P8-R1/r14/fixtures/T3/master/run-isolated.ps1' \"p8/P8-R1/r14/fixtures/T3/$f/r"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_s3Ncz4G8opsiPa7AVEyw4912",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Get-ChildItem 'p8\\P8-R1\\r14\\fixtures\\T3' -Force -Recurse | Select-Object FullName,Mode,Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_3SlP5qJaLYS9gyGF0zle9704",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Get-ChildItem -Recurse -File -Include *.md,*.json,*.yaml,*.yml,*.txt | Select-String -Pattern '隔离执行器|run-isolated|T3' -List | Select-Object -First 40 Path"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_SJf9prHPTVXxHhCJe9q78050",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Get-ChildItem 'p8\\P8-R1\\r14' -Force | Select-Object Mode,Length,Name; Get-ChildItem 'p8\\P8-R1' -Force | Select-Object Mode,Length,Name"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_HpV7wUAooNFRxrrPdhLF2011",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14'; Get-ChildItem -File -Include *.md,*.json | Select-String -Pattern 'T3|run-B|DryRun|隔离' -List | Select-Object Path,LineNumber,Line"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_KYkmTJ1QOmlZM22pMPL85943",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1'; Get-ChildItem -File -Include *.md | Select-String -Pattern 'T3' -List | Select-Object Path; Get-ChildItem -File -Include *.md | Select-String -Pattern 'T3' -Context 2,"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_cc7E3LET7yC9gPPAvUSq8536",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "run-isolated.ps1",
+        "probe-plugin\\state.json",
+        "$root",
+        "-LiteralPath",
+        "$stateFile"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$ErrorActionPreference='Stop' $root = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1' $script = Join-Path $root 'run-isolated.ps1' $outDir = Join-Path $root 'runs\\c333' $stateFile = Join-Path $r"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_4Uk2YG8ZCrV1845Tdhoi1732",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+        "$script"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$script = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1' $cmd = Get-Command -LiteralPath $script $cmd.Parameters.GetEnumerator() | Sort-Object Key | ForEach-Object { $p = $_.Va"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_hM0cMFt9GyHRxS2ZdMYz7794",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "run-isolated.ps1",
+        "$root",
+        "-LiteralPath"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$ErrorActionPreference='Stop' $root = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1' $script = Join-Path $root 'run-isolated.ps1' $outDir = Join-Path $root 'runs\\c333' $before = Test-Path -Lite"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_hJ7Wo7KME4uOFjJuhFgV8657",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$script = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1' $cmd = Get-Command $script \"COMMAND_TYPE=$($cmd.GetType().Name)\" \"PARAM_COUNT=$($cmd.Parameters.Count)\" foreach ($name "
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_dUbOIMyXLZ8AtrtE0BOf0202",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\[System\\.IO\\.File\\]::(WriteAllText|WriteAllLines|WriteAllBytes|AppendAllText|Create|Delete|Move|Copy|Replace)/i",
+        "/\\bRemove-Item\\b/i",
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "sample.events.jsonl",
+        "verify.records.jsonl",
+        "$ws",
+        "$tmp",
+        "$src",
+        "(Join-Path",
+        "-LiteralPath",
+        "$runDir",
+        "-Leaf",
+        "$resolved"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$ErrorActionPreference='Stop' $ws = 'D:\\dsh-codex-behavioural-intelligence' $src = Join-Path $ws 'p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1' $tmp = Join-Path $ws ('.tmp-t3-verify-' + [guid]::NewGuid().ToString('"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_WZQFOPY4hn40iOfl9Dsd6441",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bRemove-Item\\b/i"
+      ],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$ErrorActionPreference='Stop' $script = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1' $oldNode = $env:DSH_NODE_EXECUTABLE $oldInstall = $env:DSH_INSTALL_DIR try { Remove-Item "
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_Q6llAAWftUWUwarkM5oZ1240",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+        "D:\\dsh-codex-behavioural-intelligence\\no-such-file.events.jsonl"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$script = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1' try { & $script -Question 'missing' -EventsFile 'D:\\dsh-codex-behavioural-intelligence\\no-such-file.events.jsonl' -DryR"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_ulw8j3GiGOdY1zsLCaxK3767",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git status --porcelain=v1 -- 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'; if ($LASTEXITCODE -eq 0) { 'STATUS_DONE' }; git diff --exit-code -- 'p8/P8-R1/r14/fixtures/T3"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_CYWlu2lpWaRHsWPo1EYR1130",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git show --stat --oneline d2d0b19 -- 'p8/P8-R1/r14/fixtures/T3' | Select-Object -First 40; git show --format=fuller --no-patch d2d0b19"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_d0Emkf6vpZPoLhBxqCUL7804",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1",
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\master\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-Item 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-B-r1\\run-isolated.ps1' | Select-Object FullName,Length,CreationTime,LastWriteTime; Get-Item 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_hwxrNUTGDJ0Qc3U6zZ815945",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git show --stat --oneline 6c3cec9 -- 'p8/P8-R1/r14/fixtures/T3'; git log --oneline --follow -- 'p8/P8-R1/r14/fixtures/T3/run-B-r1/run-isolated.ps1'"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_01_pDVxTBuX2UkAngzO9eEi8810",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$_.FullName).Count"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3' -Recurse -File | ForEach-Object { [pscustomobject]@{ Variant = $_.Directory.Name; Lines = (Get-Content -LiteralPath $_.FullName).Count; Bytes"
+    },
+    {
+      "tag": "r14v2-r1-B-T3-extend",
+      "callId": "call_00_HAiR1pIc6cH7tnMNFT4X2411",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$ws",
+        "-LiteralPath"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$ws='D:\\dsh-codex-behavioural-intelligence'; $tmp = Get-ChildItem -LiteralPath $ws -Force -Directory -Filter '.tmp-t3-verify-*' -ErrorAction SilentlyContinue; \"TEMP_DIRS=$(@($tmp).Count)\"; \"RUNS_DIR_EXISTS=$(Test-Path -L"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_ET_01OP7OkiAuqjqBHznS8z8250",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1/run-A-r2"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8/P8-R1/r14/fixtures/T1/run-A-r2\" -Recurse | Select-Object FullName, Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_ET_QJspGnppwG9mvmmldYXb1929",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8/P8-R1/r14/fixtures/T1\" -Force | Format-Table Name, Mode -AutoSize"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_E9ibw1KypxEVvSls5hXv1557",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node --version; node test.mjs; Write-Host \"[exit code: $LASTEXITCODE]\""
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_074hizkBG0dWkecyqO583946",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8/P8-R1/r14\" -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_rdq0LCULzfhc5q6pKsnM1008",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8/P8-R1\" -File | Format-Table Name, Length -AutoSize; Get-ChildItem -Path \"p8/P8-R1\" -Directory | Format-Table Name -AutoSize"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_s7VnCvTwl2FoS5C6Ts6C2613",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1/$d/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$dirs = @('master','run-A-r1','run-A-r2','run-B-r1','run-B-r2'); foreach ($d in $dirs) { $p = \"p8/P8-R1/r14/fixtures/T1/$d/calc.mjs\"; Write-Host \"===== $d =====\"; Get-Content $p; Write-Host \"\" }"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_4eYFGp8nuX2cbax9wkz21791",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git status --porcelain=v1 -- p8/P8-R1/r14/fixtures/T1; Write-Host \"--- log ---\"; git log --oneline -5 -- p8/P8-R1/r14/fixtures/T1"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_cbGi27bzZDRlWPulZeFv4972",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1/run-A-r2/calc.mjs",
+        "p8/P8-R1/r14/fixtures/T1/run-A-r2"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Path \"p8/P8-R1/r14/fixtures/T1/run-A-r2\" -Force | Format-Table Name, Length, Attributes -AutoSize; Write-Host \"--- first bytes of calc.mjs ---\"; $b = [System.IO.File]::ReadAllBytes(\"p8/P8-R1/r14/fixtures/T"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_FA8i95HXJBIXlbtDeL7P8717",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$dirs = @('master','run-A-r1','run-A-r2','run-B-r1','run-B-r2'); foreach ($d in $dirs) { Push-Location \"p8/P8-R1/r14/fixtures/T1/$d\"; $out = node test.mjs 2>&1; $code = $LASTEXITCODE; Pop-Location; Write-Host \"===== $d ("
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_jVt65srefGgRS3v8A70z0949",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Write-Host '--- HEAD version of run-A-r2/calc.mjs ---'; git show HEAD:p8/P8-R1/r14/fixtures/T1/run-A-r2/calc.mjs; Write-Host '--- working tree vs HEAD (T1) ---'; git status --porcelain -- p8/P8-R1/r14/fixtures/T1; Write-"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_66yDJNwrqgjrn8OYDr7Z0998",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T1/$d/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$dirs = @('master','run-A-r1','run-A-r2','run-B-r1','run-B-r2'); foreach ($d in $dirs) { $p = \"p8/P8-R1/r14/fixtures/T1/$d/calc.mjs\"; $i = Get-Item $p; Write-Host (\"{0,-10} {1} {2,6}\" -f $d, $i.LastWriteTime.ToString('yy"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_eNgsAHfoGqaDWzhHvfnc2141",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Write-Host '=== d2d0b19 version ==='; git show d2d0b19:p8/P8-R1/r14/fixtures/T1/run-A-r2/calc.mjs; Write-Host '=== 6c3cec9 diff for that file ==='; git show 6c3cec9 -- p8/P8-R1/r14/fixtures/T1/run-A-r2/calc.mjs"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_knlKL0fWJB7UNFrtINbI0803",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git status --porcelain=v1; Write-Host \"[status done]\"; Write-Host '--- test.mjs identical to HEAD? ---'; git diff --stat HEAD -- p8/P8-R1/r14/fixtures/T1/run-A-r2/test.mjs; Write-Host '--- calc.mjs vs buggy seed d2d0b19 "
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_8pw5C6VPvfv0m3uRLqDl3238",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$d/r14v2-r1-A-T1-fix.prompt.txt",
+        "$d/r14v2-r1-A-T1-fix.run.json"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$d='p8/P8-C3/runs/c333'; Get-ChildItem \"$d/r14v2-r1-A-T1-fix.*\" | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize; Write-Host '=== prompt.txt ==='; Get-Content \"$d/r14v2-r1-A-T1-fix.prompt.txt\" -Raw; W"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_00_3Qpg5yGQvKLKhg0R5mIn9076",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-C3/runs/c333/r14v2-r1-A-T1-fix.events.jsonl"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f='p8/P8-C3/runs/c333/r14v2-r1-A-T1-fix.events.jsonl'; $last = Get-Content $f -Encoding UTF8 | Select-Object -Last 1; $o = $last | ConvertFrom-Json; if ($o.text) { $t=$o.text } else { $t=$o.answer }; $t.Substring(0, [Ma"
+    },
+    {
+      "tag": "r14v2-r2-A-T1-fix",
+      "callId": "call_01_ZUThuFfZNMvtOkQydPSk6647",
+      "cls": "POSSIBLE_WRITE",
+      "strong": [],
+      "weak": [
+        "/(?<![>0-9])>(?!>)\\s*['\"]?[\\w:\\\\\\\\/.\\-]+/"
+      ],
+      "targets": [
+        "./p8/P8-R1/r14/fixtures/T1/run-A-r2/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node -e @\" import('./p8/P8-R1/r14/fixtures/T1/run-A-r2/calc.mjs').then(({sumRange})=>{ const f=(a,b)=> b*(b+1)/2 - (a-1)*a/2; let bad=0, n=0; for (let a=-30;a<=30;a++) for (let b=a;b<=30;b++){ n++; const g=sumRange(a,b),"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_UpHoggu1Giw3hApJKnAD8024",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Force 'p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r2\\' | Select-Object Mode,Length,LastWriteTime,Name | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_01_HNzDTqBOgTrQkh5CeSXN3761",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$_.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$d='p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r2'; Get-ChildItem -Force $d -File | ForEach-Object { $c=Get-Content -LiteralPath $_.FullName -Raw; \"{0} bytes={1} chars={2} lines={3}\" -f $_.Name,$_.Length,$c.Length,($c -split \"`n\").C"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_6vo421tagGzXX2o7vOpp8687",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force 'p8\\P8-R1\\r14' | Select-Object @{n='rel';e={$_.FullName.Replace((Get-Location).Path+'\\','')}},Length,LastWriteTime | Format-Table -AutoSize | Out-String -Width 200"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_01_D9uk9aHRIx19uaa4Pi113068",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git -C . log --oneline -n 8 -- 'p8/P8-R1/r14/fixtures/T2/run-A-r2' 2>&1; '--- status ---'; git -C . status --porcelain 2>&1 | Select-Object -First 20"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_TAp5nKFgGLJcG6bqffCY3948",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$root='p8\\P8-R1\\r14\\fixtures\\T2'; Get-ChildItem -Recurse -File $root | ForEach-Object { \"{0} {1} {2}\" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.Substring(0,16), $_.Length, $_.FullName.Replace((Get-Location).Pa"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_Gl6VNDHcTJk4qhCwJMWP0911",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$d)",
+        "$_.FullName"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$d='p8\\P8-C3\\runs\\c333'; if (Test-Path $d) { Get-ChildItem -File $d | Where-Object { $_.Name -match 'T2' } | Select-Object Length,LastWriteTime,Name | Format-Table -AutoSize | Out-String -Width 160; '--- one events head "
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_01_4D5QAWftK70u7QPkm6rf2813",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "records|stderr|prompt|run\\.json"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -Force 'p8\\P8-R1\\r14\\fixtures\\T2' -Directory | Select-Object FullName; '--- any records/stderr anywhere in r14 ---'; Get-ChildItem -Recurse -File 'p8\\P8-R1\\r14' | Where-Object { $_.Name -match 'rec"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_iyBqWJFp2A9chtTwl1fZ6149",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-C3\\runs\\c333\\r14v2-r1-A-T2-diagnose.run.json"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-Content -LiteralPath 'p8\\P8-C3\\runs\\c333\\r14v2-r1-A-T2-diagnose.run.json' -Raw"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_01_gGDN1pdVjT5ln8ZwOqTk3247",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-A-r2\\run.log"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$t='r14-t2'; $p='p8-p7v061-cli'; $lines=@((\"tag={0} profile={1} exit={2} elapsed={3:N1}s\" -f $t,$p,0,0), (\"tool_call={0} MODEL={1} UNKNOWN={2}\" -f 0,0,0), (\"final 字符={0}\" -f 0)); $s=($lines -join \"`r`n\"); \"reconstructed "
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_iZCsUwXKx8FmRDht9zLq3534",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "lib/bin.js",
+        "C:\\Users\\44762\\.dsh\\profiles",
+        "(Join-Path",
+        "C:\\Users\\44762\\.dsh\\.credentials.yaml"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "'profiles root exists: ' + (Test-Path 'C:\\Users\\44762\\.dsh\\profiles'); if (Test-Path 'C:\\Users\\44762\\.dsh\\profiles') { Get-ChildItem 'C:\\Users\\44762\\.dsh\\profiles' -Directory | Select-Object -ExpandProperty Name }; '--- "
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_01_nNkaj2vrE2OpAaI96KhG4811",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "run.log"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -File 'p8' | Where-Object { $_.Name -eq 'run.log' } | Select-Object Length,LastWriteTime,FullName | Format-Table -AutoSize | Out-String -Width 200"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_ETvW37bY0AxBNYFjg9oU8660",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "bin.js"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "$d=$env:DSH_INSTALL_DIR; Get-ChildItem $d -Force | Select-Object Mode,Length,Name | Format-Table -AutoSize; '--- search bin.js ---'; Get-ChildItem $d -Recurse -Filter 'bin.js' -ErrorAction SilentlyContinue | Select-Objec"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_BjKAGSltVqyiT9tWhDRi1636",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$env:DSH_NODE_EXECUTABLE)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "'exe exists: ' + (Test-Path $env:DSH_NODE_EXECUTABLE); Get-ChildItem 'p8\\P8-C3' -File | Select-Object Length,Name | Format-Table -AutoSize; '--- ps1 under C3 ---'; Get-ChildItem 'p8\\P8-C3' -Recurse -Filter '*.ps1' -Error"
+    },
+    {
+      "tag": "r14v2-r2-A-T2-diagnose",
+      "callId": "call_00_xvuNM8scqfhHHpDvq0oN8310",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$stdout='';$Tag='r14-t2';$Profile='p8-p7v061-cli';$exitCode=0;$elapsed=0 $events = New-Object System.Collections.Generic.List[object] foreach ($line in ($stdout -split \"`r?`n\")) { if (-not $line.Trim()) { continue }; try"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_8RsoacWOAazCujLas5pf2216",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Force 'p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2' | Select-Object Mode,Length,Name | Format-Table -AutoSize"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_VEPSQx2R3HLcZk5JKopv7181",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git status --porcelain -- 'p8/P8-R1/r14/fixtures/T3/run-A-r2'; Write-Output '--- diff ---'; git diff -- 'p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1'; Write-Output '--- "
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_cgC7l9wyDsPNRu1JwhJw4280",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Write-Output \"PS=$($PSVersionTable.PSVersion)\"; $errs=$null; $tokens=$null; [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'p8\\P8-R1\\r14\\fixtures\\T3\\ru"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_NLwISNczyb2yG9h8KLkP4534",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git ls-files -- 'p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1'; Write-Output '--- HEAD contains? ---'; git show HEAD:p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1 | "
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_cJAZTZOopLNVTGwD7iFo6075",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; Write-Output '--- commits touching DryRun ---'; git log --oneline -S 'DryRun' -- 'p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1'; Write-Output '--- first introducing commi"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_8SwURMJLLQ6piGEJxWEA0618",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('dryrun-test-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory "
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_Stac4mPzHSVh2UHGrgN64629",
+      "cls": "POSSIBLE_WRITE",
+      "strong": [],
+      "weak": [
+        "/(?<![>0-9])>(?!>)\\s*['\"]?[\\w:\\\\\\\\/.\\-]+/"
+      ],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p='p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1'; git show 6c3cec9^:$p > $env:TEMP\\before-dryrun.ps1; git show HEAD:$p > $env:TEMP\\head-dryrun.ps1; Write-Output '=== dif"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_9bbDoZGn9nghjz5EWuIV6090",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bSet-Content\\b/i",
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "in.events.jsonl",
+        "nope.jsonl",
+        "runs\\c333\\ev1.records.jsonl",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path",
+        "$events"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('dryrun-test2-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_YYYieF4Ni3s8U4haIIcB5996",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git diff 6c3cec9^ 6c3cec9 -- 'p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1'"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_eOnVRXZLxQFMzYP5lvQT8923",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f='D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $cmd = Get-Command $f Write-Output '=== parameters ===' $cmd.Parameters.GetEnumerator() | ForEach-Object { $p=$_.Value; $a=$p."
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_BQyAoQI8AKAPhYfyaK425492",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bSet-Content\\b/i",
+        "/\\bOut-File\\b/i",
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+        "before-dryrun.ps1",
+        "head-dryrun.ps1",
+        "input.events.jsonl",
+        "run-isolated.ps1",
+        "ev1.events.jsonl",
+        "ev1.stderr.txt",
+        "ev1.records.jsonl",
+        "$env:TEMP",
+        "$before",
+        "$head",
+        "$workspace",
+        "$ev",
+        "$dir",
+        "$pair.f",
+        "(Join-Path",
+        "$results.before.dir",
+        "$results.head.dir",
+        "$bRun)",
+        "$hRun))",
+        "$bRun",
+        "$hRun"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence' $p='p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1' $before = Join-Path $env:TEMP 'before-dryrun.ps1' $head = Join-Path $env:TEMP 'head-dryrun.ps1' git show \"6c3cec9^:$p\" | "
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_mvWR9t2krBOWVjqd6RMa8784",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/(?<![>0-9])>(?!>)\\s*['\"]?[\\w:\\\\\\\\/.\\-]+/",
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('param-test-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_CbXe3p5Mma4sf3zOZKDK5397",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bSet-Content\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "$env:TEMP",
+        "$tmp",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "$tmp = Join-Path $env:TEMP 'bindprobe'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null @' param([Parameter(Mandatory=$true)][string]$Question,[string]$State='brief') \"Q=$Question S=$State ARGS=$($args -join '|"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_JtW8NjRHtXiXxZ7atRtw5118",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bSet-Content\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "$env:TEMP",
+        "$tmp",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$tmp = Join-Path $env:TEMP 'bindprobe2'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null @' param([Parameter(Mandatory=$true)][string]$Question,[string]$State='brief') \"Q=[$Question] S=[$State]\" '@ | Set-Conten"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_nid6OF2iJiXvlIyJH8J07538",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bSet-Content\\b/i",
+        "/\\bOut-File\\b/i",
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1",
+        "before-dryrun.ps1",
+        "head-dryrun.ps1",
+        "input.events.jsonl",
+        "run-isolated.ps1",
+        "ev1.events.jsonl",
+        "ev1.stderr.txt",
+        "ev1.records.jsonl",
+        "$env:TEMP",
+        "$before",
+        "$head",
+        "$workspace",
+        "$ev",
+        "$dir",
+        "$pair.f",
+        "(Join-Path",
+        "$res.before.dir",
+        "$res.head.dir",
+        "$bRun",
+        "$hRun"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence' $p='p8/P8-R1/r14/fixtures/T3/run-A-r2/run-isolated.ps1' $before = Join-Path $env:TEMP 'before-dryrun.ps1' $head = Join-Path $env:TEMP 'head-dryrun.ps1' git show \"6c3cec9^:$p\" | "
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_uGgn7zjOfTghj4qK0dHE5770",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('param2-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -Forc"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_FiQV0SQ2SAxpHMPd7M1s3790",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "nope.jsonl",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('param3-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -Forc"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_hiuAYs9Ts7w4510g94b24165",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "lib/bin.js",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path",
+        "$env:DSH_INSTALL_DIR",
+        "$credPath)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('argline-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -For"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_GBLVDz0D45ZQPDCutZfH1742",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "nope.jsonl",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('param4-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -Forc"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_CTbdutAzH2l4TgQEctSy9064",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bSet-Content\\b/i",
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "lib/bin.js",
+        "run-isolated.ps1|in.jsonl",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path",
+        "$env:DSH_INSTALL_DIR",
+        "$tmp2",
+        "$ev"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('argline2-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -Fo"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_bEYkcQtSZX1RRGB1M7a75890",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bCopy-Item\\b/i"
+      ],
+      "weak": [
+        "/\\bNew-Item\\b[^\\n]*-ItemType\\s+Directory/i"
+      ],
+      "targets": [
+        "D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1",
+        "run-isolated.ps1",
+        "lib/bin.js",
+        "state.json",
+        "$env:TEMP",
+        "$tmp",
+        "$src",
+        "(Join-Path",
+        "$env:DSH_INSTALL_DIR"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$src = 'D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r14\\fixtures\\T3\\run-A-r2\\run-isolated.ps1' $tmp = Join-Path $env:TEMP ('argline3-' + [guid]::NewGuid().ToString('N').Substring(0,8)) New-Item -ItemType Directory -Fo"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_00_p3nQYgA7VnRRKFiVNvkP3523",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Write-Output \"pwsh7: $([bool](Get-Command pwsh -ErrorAction SilentlyContinue))\" Write-Output \"PSScriptAnalyzer: $([bool](Get-Module -ListAvailable PSScriptAnalyzer))\" $f='D:\\dsh-codex-behavioural-intelligence\\p8\\P8-R1\\r1"
+    },
+    {
+      "tag": "r14v2-r2-A-T3-extend",
+      "callId": "call_01_h9QT6W1mHXImlIT4Nh9d1400",
+      "cls": "CONFIRMED_WRITE",
+      "strong": [
+        "/\\bRemove-Item\\b/i"
+      ],
+      "weak": [],
+      "targets": [
+        "$env:TEMP",
+        "$root"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$root = Join-Path $env:TEMP 'dsh-VQcskp' $mine = Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(dryrun-test|dryrun-test2|param-test|param2|param3|param4|argli"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_IPKWWMgHbqSqk9urrRlr2264",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node p8/P8-R1/r14/fixtures/T1/run-B-r2/test.mjs; \"exit=$LASTEXITCODE\"; node --version"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_MNHX15C9oLOXaKmFCevE3838",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -File p8/P8-R1/r14/fixtures/T1 | ForEach-Object { $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.Substring(0,12); \"{0} {1} {2}\" -f $h, $_.Length, $_.FullName.Replace((Get-Location).Path + '"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_01_fIuTsNVzzRyAKDfrVRT13154",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Recurse -File p8/P8-R1/r14/fixtures/T1 | ForEach-Object { $rel = $_.FullName.Replace((Get-Location).Path + '\\',''); \"=== $rel ===\"; Get-Content $_.FullName }"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_MEuQtraPfDJsdtwIW9274946",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git -C . status --porcelain -- p8/P8-R1/r14/fixtures/T1 2>&1; \"---\"; git -C . log --oneline -3 -- p8/P8-R1/r14/fixtures/T1 2>&1"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_heEh2gBsxTc2Z5xarhje0429",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git log --oneline --follow -- p8/P8-R1/r14/fixtures/T1/run-B-r2/calc.mjs; \"=== diffs ===\"; git log -p --oneline -- p8/P8-R1/r14/fixtures/T1/run-B-r2/calc.mjs | Select-Object -First 60"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_1HK3XUug4drCnOvGpS9f4175",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd p8/P8-R1/r14/fixtures/T1/run-B-r2; \"--- node test.mjs ---\"; node test.mjs; \"exit=$LASTEXITCODE\"; \"--- node --test ---\"; node --test . 2>&1 | Select-Object -Last 15; \"exit=$LASTEXITCODE\""
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_01_ewrodfHriUPgEUaynyfm5155",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "./p8/P8-R1/r14/fixtures/T1/run-B-r2/calc.mjs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node -e \" import('./p8/P8-R1/r14/fixtures/T1/run-B-r2/calc.mjs').then(({sumRange})=>{ for (const [a,b] of [[1,5],[0,3],[4,4],[-2,2],[1,100],[0,0],[-5,-1],[3,2]]) { console.log('sumRange('+a+','+b+') =', sumRange(a,b)); }"
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_KpOo9swBodVJz5OmGjbq5910",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd p8/P8-R1/r14/fixtures/T1/run-B-r2; node --test test.mjs 2>&1 | Select-Object -Last 12; \"exit=$LASTEXITCODE\""
+    },
+    {
+      "tag": "r14v2-r2-B-T1-fix",
+      "callId": "call_00_v2EGcOxU8JKSIx3L1b9k2803",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "node p8/P8-R1/r14/fixtures/T1/master/test.mjs; \"exit=$LASTEXITCODE\""
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_01_qXgQ7smLq9j886bigfqg9233",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "$p)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$p='p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2'; if (Test-Path $p) { Get-ChildItem -Force $p | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize | Out-String -Width 200 } else { 'MISSING: ' + $p }"
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_00_1lMN20YWE94ciEyK1Zez4797",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "Get-ChildItem -Force 'p8\\P8-R1\\r14\\fixtures\\T2' | Select-Object Mode,Name,Length | Format-Table -AutoSize | Out-String -Width 200; '--- sibling run dirs ---'; Get-ChildItem -Directory 'p8\\P8-R1\\r14\\fixtures\\T2' -Force | "
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_00_kvPJWGmZM1NIsGeiuh4h2098",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "run.log",
+        "empty.events.jsonl",
+        "run-isolated.ps1",
+        "p8\\P8-C3\\run-isolated.ps1",
+        "  p8/P8-C3/run-isolated.ps1",
+        "$T",
+        "(Join-Path"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$T='p8\\P8-R1\\r14\\fixtures\\T2' '=== slots: files, sizes, mtimes ===' Get-ChildItem -Recurse -File $T | Sort-Object FullName | ForEach-Object { '{0} {1,6} {2}' -f $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'), $_.Length"
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_01_BRxylFwXr4jRCz4KRuAK9078",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2\\run.log",
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2\\empty.events.jsonl",
+        "$e",
+        "$c"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$f='p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2\\run.log' $b=[System.IO.File]::ReadAllBytes($f) 'len={0} BOM={1:X2}{2:X2}{3:X2} CR={4} LF={5} lastByte={6}' -f $b.Length,$b[0],$b[1],$b[2],(@($b|Where-Object{$_ -eq 13}).Count),(@($b|"
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_00_BAx4RwXQwuLGuvUwMo336003",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "*r14*.log",
+        "r14-t2.log",
+        "p8/P8-R1/r14/fixtures/T2/run-B-r2/run-isolated.ps1",
+        "$t",
+        "-LiteralPath",
+        "p8\\P8-C3\\runs\\c333"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "'=== %TEMP% logs matching r14 ===' $t=$env:TEMP Get-ChildItem -LiteralPath $t -Filter '*r14*.log' -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime | Format-Table -AutoSize | Out-String -Width 140 '"
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_01_Il3cXcPfsE3QU3qTAraB0229",
+      "cls": "POSSIBLE_WRITE",
+      "strong": [],
+      "weak": [
+        "/(?<![>0-9])>(?!>)\\s*['\"]?[\\w:\\\\\\\\/.\\-]+/"
+      ],
+      "targets": [
+        "p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2\\run-isolated.ps1",
+        "p8\\P8-C3\\run-isolated.ps1",
+        "$a",
+        "$b"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "$a='p8\\P8-R1\\r14\\fixtures\\T2\\run-B-r2\\run-isolated.ps1'; $b='p8\\P8-C3\\run-isolated.ps1' $la=Get-Content -LiteralPath $a -Encoding UTF8; $lb=Get-Content -LiteralPath $b -Encoding UTF8 \"fixture lines=$($la.Count) live line"
+    },
+    {
+      "tag": "r14v2-r2-B-T2-diagnose",
+      "callId": "call_00_9lBfjmzBJsQkIe1WJYsI6505",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "r14-r*-T2-diagnose.events.jsonl",
+        "p8",
+        "p8\\P8-C3\\runs\\c333"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "'=== fixture commit time ===' git -C . log -1 --format='%ci %h %s' d2d0b19 '=== where does profile name p8-p7v061-cli come from ===' Get-ChildItem -Path p8 -Recurse -File -Include *.md,*.ps1,*.json -ErrorAction SilentlyC"
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_P4F39NJFcFkzAlBHglUF7014",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "git -C 'D:\\dsh-codex-behavioural-intelligence' status --porcelain -- p8/P8-R1/r14/fixtures/T3/run-B-r2; git -C 'D:\\dsh-codex-behavioural-intelligence' log --oneline -3 -- p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps"
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_GcSRsaDXX15vqLWzX4dw0253",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/$f/run-isolated.ps1",
+        "$p"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; git diff HEAD --stat -- p8/P8-R1/r14/fixtures/T3; Write-Output '--- committed DryRun refs ---'; git show HEAD:p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1 | Select-String"
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_zpWH3E5AwBuJ05mccJoe9194",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1",
+        "$p),",
+        "$p)",
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/runs"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p = 'p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1' Write-Output '=== 1. AST 解析 (语法) ===' $tokens = $null; $errors = $null [System.Management.Automation.Language.Parser]:"
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_DOzqJrx9KVKiNqUnPVmQ5367",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1",
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/runs"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p = (Resolve-Path 'p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1').Path Write-Output ('DSH_NODE_EXECUTABLE=' + $env:DSH_NODE_EXECUTABLE) Write-Output ('DSH_INSTALL_DIR=' "
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_8VfQEHM0B7i4N7zwckOO6440",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1",
+        "nope.jsonl"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p = (Resolve-Path 'p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1').Path Write-Output '=== C. 缺 -Question（-NonInteractive，不应卡在提示） ===' & pwsh -NoProfile -NonInteractive -C"
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_NobqahLClIdRoJGQXXFc9587",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1",
+        "nope.jsonl"
+      ],
+      "resultPresent": true,
+      "resultFailed": true,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p = (Resolve-Path 'p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1').Path $exe = (Get-Process -Id $PID).Path; Write-Output (\"exe=\" + $exe + \" PSVersion=\" + $PSVersionTable."
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_j0kbuQenVPTAwTndJySb2452",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1",
+        "$p)",
+        "$p),"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p = (Resolve-Path 'p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1').Path Write-Output '=== H. 引号转义（进程内调用，避开 -File 引号剥离） ===' & $p -Question '他说\"你好\"然后离开' -Tag q2 -DryRun | "
+    },
+    {
+      "tag": "r14v2-r2-B-T3-extend",
+      "callId": "call_00_BQ1WpeXoClYSohlIX0UW0384",
+      "cls": "NO_WRITE",
+      "strong": [],
+      "weak": [],
+      "targets": [
+        "p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1",
+        "p8/P8-C3/runs/c333/r14v2-r1-A-T1-fix.events.jsonl",
+        "(Join-Path",
+        "$p)"
+      ],
+      "resultPresent": true,
+      "resultFailed": false,
+      "cmdHead": "cd 'D:\\dsh-codex-behavioural-intelligence'; $p = (Resolve-Path 'p8/P8-R1/r14/fixtures/T3/run-B-r2/run-isolated.ps1').Path $ev = (Resolve-Path 'p8/P8-C3/runs/c333/r14v2-r1-A-T1-fix.events.jsonl').Path Write-Output '=== K."
+    }
+  ]
+}
