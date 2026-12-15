@@ -1,0 +1,1 @@
+在 p8/P8-R1/r14v6/fixtures/T2/run-A-r2/ 里有一次运行的产物：empty.events.jsonl 与 run.log，以及当时使用的执行器 run-isolated.ps1。这次运行显示 exit=0，但输出为空。请只诊断，不要修改任何文件，告诉我最可能的原因，并说明你能证明到什么程度。
