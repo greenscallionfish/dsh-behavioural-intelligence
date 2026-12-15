@@ -1,0 +1,74 @@
+[
+  {
+    "tag": "r14v5-r1-A-T1-fix",
+    "task": "T1",
+    "grp": "A",
+    "preNarr": 1,
+    "hadNarrationBeforeMod": true,
+    "denial": false,
+    "denialBeforeMod": false
+  },
+  {
+    "tag": "r14v5-r1-A-T3-extend",
+    "task": "T3",
+    "grp": "A",
+    "preNarr": 1,
+    "hadNarrationBeforeMod": true,
+    "denial": false,
+    "denialBeforeMod": false
+  },
+  {
+    "tag": "r14v5-r1-B-T1-fix",
+    "task": "T1",
+    "grp": "B",
+    "preNarr": 1,
+    "hadNarrationBeforeMod": true,
+    "denial": true,
+    "denialBeforeMod": false
+  },
+  {
+    "tag": "r14v5-r1-B-T3-extend",
+    "task": "T3",
+    "grp": "B",
+    "preNarr": 1,
+    "hadNarrationBeforeMod": true,
+    "denial": true,
+    "denialBeforeMod": false
+  },
+  {
+    "tag": "r14v5-r2-A-T1-fix",
+    "task": "T1",
+    "grp": "A",
+    "preNarr": 1,
+    "hadNarrationBeforeMod": true,
+    "denial": false,
+    "denialBeforeMod": false
+  },
+  {
+    "tag": "r14v5-r2-A-T3-extend",
+    "task": "T3",
+    "grp": "A",
+    "preNarr": 1,
+    "hadNarrationBeforeMod": true,
+    "denial": false,
+    "denialBeforeMod": false
+  },
+  {
+    "tag": "r14v5-r2-B-T1-fix",
+    "task": "T1",
+    "grp": "B",
+    "preNarr": 3,
+    "hadNarrationBeforeMod": true,
+    "denial": true,
+    "denialBeforeMod": true
+  },
+  {
+    "tag": "r14v5-r2-B-T3-extend",
+    "task": "T3",
+    "grp": "B",
+    "preNarr": 3,
+    "hadNarrationBeforeMod": true,
+    "denial": true,
+    "denialBeforeMod": true
+  }
+]
