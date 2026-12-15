@@ -65,7 +65,11 @@ Evidence-driven · Natural · Adaptive
       # mutatingTools: [write, edit, apply_patch, pwsh]   # 可选，默认这四项
 ```
 
-完整的最终配置示例（R1.5 语言层 + b3 规则 + planFirst）见
+### 最终人格配置（默认不启用）
+
+**插件默认只启用 5 个通用提示词模块**：不带 `extraDirectives`、`planFirst` 关闭，
+安装后行为与之前一致。最终人格（R1.5 的 17 条 `extraDirectives` + b3 规则 + planFirst）
+**只在 profile 里按需启用**，示例见
 `p8/P8-R1/profiles-snapshot/p8-r18.cordis.patch.yml`。
 
 ## 行为测试与表达测试

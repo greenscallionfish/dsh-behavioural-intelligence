@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-behavioral-intelligence",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Evidence-driven behavioral and interaction guidance for every DSH agent.",
