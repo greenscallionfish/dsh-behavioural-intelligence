@@ -77,3 +77,10 @@ BI 插件变体：expression-a24（A2.4，过度限定） + adaptive.js（收敛
   powershell -NoProfile -ExecutionPolicy Bypass -File .\p8\P8-C3\push-baseline.ps1 -Remote "<repo-url>"
   ```
 - 远端仓库：**尚未连接**。`github.com/greenscallionfish/dsh-codex-experience` 是插件产品仓库（192 文件，无本实验内容），强推会毁掉它，已排除。
+## 9. 最终采用（2026-12-15）
+
+- 最终产品：`p8-r18`（`843F37AE2AFD`）= `p8-persona-v1`（`D2CDC4A39B54`）+ b3 基线规则 + plan-first 插件
+- 语言层：R1.5 FUSION，owner 体验确认达到预期
+- 行为层：H7 门禁 100%、H3 写前基线 75%（7 项中 6 项达标）
+- 收尾文档：`p8/P8-R1/PROJECT-CLOSEOUT-2026-12-15.md`
+- 回退：使用 `p8-persona-v1`（`D2CDC4A39B54`），原配置未改动
