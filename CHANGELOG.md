@@ -2,6 +2,13 @@
 
 All notable changes to `@local/dsh-behavioral-intelligence`.
 
+## [0.2.5] — 2026-12-15
+
+- README 按同系列仓库（dsh-workspace-identity）风格重写：徽章、目录、一句话总结、对照表、工作原理图、
+  升级检查清单、版本兼容策略、已知边界、FAQ、质量保证、仓库结构。
+- 新增 `README.en.md`（英文版，顶部语言切换）。
+- `package.json` 的 `files` 增加 `README.en.md` 与 `CHANGELOG.md`。
+
 ## [0.2.4] — 2026-12-15
 
 - README 完善：增加当前版本状态行、目录、功能一览表；更新发布标签至 `plugin-v0.2.4`。
