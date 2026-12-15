@@ -67,3 +67,10 @@ dsh --profile p8-human-trial --port 13600
 - 试用 profile 补丁哈希 = p8-r18 补丁哈希 ✅
 - 试用工作区 `sum.test.mjs` 当前失败（exit 1，AssertionError）✅
 - Web UI 带 token 访问 HTTP 200 ✅
+## 9. 体验后说明（2026-12-15 20:19 发现）
+
+- 试用 profile 的 `cordis.patch.yml` 在 Web 应用使用期间被**重写**：
+  - YAML 换行被折叠 -> 文件哈希从 `843F37AE2AFD` 变为 `C72344E16204`；
+  - 追加了两条界面配置：`ui-settings-general`、`agent-default-model`。
+- **语义核对**：17 条 `extraDirectives` 逐条相同、`planFirst` 配置相同（归一化空白后比较）。
+- 产品 `p8-r18` 的补丁哈希仍为 `843F37AE2AFD`（未被改）。
