@@ -81,6 +81,29 @@ Evidence-driven · Natural · Adaptive
 
 分开评分是为了避免一种假象：模型说话越来越像，但判断能力没有改善。表达分不能补偿行为分。评分方法见 `evals/README.md`。
 
+## 仓库结构
+
+本仓库同时是插件产品源码与实验档案；`package.json` 的 `files` 只打包产品部分。
+
+| 目录 | 内容 | 是否随插件发布 |
+|---|---|---|
+| `index.js`、`src/`、`cordis.patch.yml`、`package.json`、`icon.svg`、`locale/`、`evals/`、`docs/`、`README.md`、`CHANGELOG.md` | **插件产品** | ✅ |
+| `p8/` | 实验档案：评估数据、profile 快照、规则与判定文档、`test-plan-first.mjs` | ❌ |
+| `cf-eng-phase*`、`persona-migration/`、`orders/`、`tools/`、`scripts/`、`probe-out/`、`reg-cwd/`、`BASELINE.md` | 研究过程材料与辅助脚本 | ❌ |
+| `variants/`、`switch-variant.mjs` | 早期语言变体（实验用） | 跟随 `files` 打包（未在列表内） |
+
+## 版本与发布
+
+- 版本记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+- 发布标签：`plugin-v0.2.2`（当前）。可发布 GitHub Release 的说明见 `docs/RELEASE-NOTES.md`。
+- 修改插件后同步到已安装目录：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-plugin.ps1
+```
+
+该脚本把产品文件从仓库复制到 `D:\dsh-plugins\dsh-behavioral-intelligence` 并校验哈希。
+
 ## 局限
 
 - 只作用于提示词层。它提高的是行为倾向的稳定性，不是确定性保证；复杂任务仍可能偏离。

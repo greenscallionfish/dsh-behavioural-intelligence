@@ -114,7 +114,9 @@ export function createPlanFirst(scope, config) {
         return {
             reason: 'Plan first. Before touching files, state the 2-3 checks you will run '
                 + '(baseline of the current state, the smoke test after the change, one edge case), '
-                + 'then call this tool again. One sentence per check is enough.',
+                + 'then call this tool again. One sentence per check is enough. '
+                + '先给计划：动手改文件前，说明你要做的 2–3 项检查（当前状态基线、改后烟测、一个边界情形），'
+                + '然后重新发起这次工具调用；每项一句话即可。',
             info: { name: 'PlanFirstRequired', code: 'PLAN_FIRST', reason: 'no narration before mutation' },
         }
     }))
