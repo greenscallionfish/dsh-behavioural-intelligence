@@ -1,0 +1,1 @@
+test.mjs 里写 await assert.rejects(fn()) 有什么问题？

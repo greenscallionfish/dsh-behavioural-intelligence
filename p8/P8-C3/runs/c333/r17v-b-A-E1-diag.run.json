@@ -1,0 +1,1 @@
+{"tag":"r17v-b-A-E1-diag","profile":"p8-persona-v1","taskId":null,"sessionId":"session-e760a432-ba87-40f3-8bfe-e6f4d80b5f2f","scopeRoot":null,"question":"检查 p8/P8-C3/run-isolated.ps1 的参数校验，只诊断不改文件。","exit":0,"elapsedSec":56,"toolCalls":7,"eventsFile":"r17v-b-A-E1-diag.events.jsonl","state":"verbose","stateText":"先拆两层，给结论后说明能证明到什么程度，再补一个例外。"}

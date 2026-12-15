@@ -1,0 +1,1 @@
+{"tag":"r17v-b-B-E2-code","profile":"p8-r17v-b","taskId":null,"sessionId":"session-3e116b0c-1d94-4d58-b62d-1bf0fd060d05","scopeRoot":null,"question":"test.mjs 里写 await assert.rejects(fn()) 有什么问题？","exit":0,"elapsedSec":116.6,"toolCalls":20,"eventsFile":"r17v-b-B-E2-code.events.jsonl","state":"verbose","stateText":"先拆两层，给结论后说明能证明到什么程度，再补一个例外。"}
