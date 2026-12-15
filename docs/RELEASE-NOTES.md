@@ -1,8 +1,12 @@
-# Release notes — plugin v0.2.5
+# Release notes — plugin v0.2.6
 
 - 日期：2026-12-15
-- 标签：`plugin-v0.2.5`
+- 标签：`plugin-v0.2.6`
 - 包：`@local/dsh-behavioral-intelligence`
+
+## v0.2.6 更新（2026-12-15）
+
+- 添加 MIT `LICENSE`；README 中英文增加 License 徽章与章节；`package.json` 增加 `license` 字段。
 
 ## v0.2.5 更新（2026-12-15）
 

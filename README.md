@@ -2,7 +2,8 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.5-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.6-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
 
@@ -271,3 +272,7 @@ node p8/P8-R1/test-plan-first.mjs
 
 最新版本与完整更新记录见 [CHANGELOG.md](./CHANGELOG.md) 与
 [Releases](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)。
+
+## License
+
+[MIT](./LICENSE)

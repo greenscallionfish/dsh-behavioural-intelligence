@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $fail = 0
 
-$files = @('index.js', 'cordis.patch.yml', 'package.json', 'README.md', 'README.en.md', 'icon.svg', 'switch-variant.mjs', 'CHANGELOG.md')
+$files = @('index.js', 'cordis.patch.yml', 'package.json', 'README.md', 'README.en.md', 'icon.svg', 'switch-variant.mjs', 'CHANGELOG.md', 'LICENSE')
 $dirs = @('src', 'locale', 'docs', 'evals', 'variants')
 
 foreach ($f in $files) {

@@ -2,6 +2,11 @@
 
 All notable changes to `@local/dsh-behavioral-intelligence`.
 
+## [0.2.6] — 2026-12-15
+
+- 添加 `LICENSE`（MIT）与 README 的 License 徽章/章节。
+- `package.json` 增加 `"license": "MIT"`，`files` 包含 `LICENSE`。
+
 ## [0.2.5] — 2026-12-15
 
 - README 按同系列仓库（dsh-workspace-identity）风格重写：徽章、目录、一句话总结、对照表、工作原理图、

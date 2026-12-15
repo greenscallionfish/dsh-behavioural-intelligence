@@ -2,7 +2,8 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.5-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.6-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
 
@@ -280,3 +281,7 @@ This repository is both the plugin source and the experiment archive; `package.j
 
 Latest version and the full change history: [CHANGELOG.md](./CHANGELOG.md) and
 [Releases](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases).
+
+## License
+
+[MIT](./LICENSE)
