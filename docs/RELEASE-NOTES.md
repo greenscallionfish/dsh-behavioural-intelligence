@@ -1,8 +1,12 @@
-# Release notes — plugin v0.2.2
+# Release notes — plugin v0.2.4
 
 - 日期：2026-12-15
-- 标签：`plugin-v0.2.2`
+- 标签：`plugin-v0.2.4`
 - 包：`@local/dsh-behavioral-intelligence`
+
+## v0.2.4 更新（2026-12-15）
+
+- README 完善：当前版本状态行、目录、功能一览表。
 
 ## v0.2.3 更新（2026-12-15）
 

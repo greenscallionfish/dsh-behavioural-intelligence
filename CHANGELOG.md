@@ -2,6 +2,11 @@
 
 All notable changes to `@local/dsh-behavioral-intelligence`.
 
+## [0.2.4] — 2026-12-15
+
+- README 完善：增加当前版本状态行、目录、功能一览表；更新发布标签至 `plugin-v0.2.4`。
+- 兼容性说明补充 plan-first 修复（0.2.3）与升级检查步骤。
+
 ## [0.2.3] — 2026-12-15
 
 - **修复 plan-first 在 DSH 事件结构上的兼容问题**：`session/event` 的 `assistant/message` 现在从 `event.data.message.content` 解析（兼容旧的 `event.message.content`）；此前解析不到内容导致"已说话"恒为假，每个 turn 的第一次写操作都会被拒绝。

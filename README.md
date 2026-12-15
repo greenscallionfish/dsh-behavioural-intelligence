@@ -4,6 +4,23 @@ Evidence-driven · Natural · Adaptive
 
 一个 DSH 独立插件。它不改变底层模型，也不改变原生工具系统，只通过一条全局系统提示词段，让配置下的每个 agent 形成稳定的判断习惯、对话行为和表达方式。
 
+**当前版本：0.2.4** · [CHANGELOG](CHANGELOG.md) · [Releases](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases) · 支持 DSH `^0.3.0-rc.2`
+
+## 目录
+
+- [它解决什么](#它解决什么)
+- [功能一览](#功能一览)
+- [模块](#模块)
+- [安装](#安装)
+- [配置](#配置)
+  - [工具边界：plan-first（可选）](#工具边界plan-first可选)
+  - [最终人格配置（默认不启用）](#最终人格配置默认不启用)
+- [行为测试与表达测试](#行为测试与表达测试)
+- [仓库结构](#仓库结构)
+- [版本与发布](#版本与发布)
+- [兼容性与升级](#兼容性与升级)
+- [局限](#局限)
+
 ## 它解决什么
 
 不是「让模型学会几句严谨的话」，而是复现产生那些话的判断机制。举个例子：
@@ -13,6 +30,15 @@ Evidence-driven · Natural · Adaptive
 只有语言规范的插件会学到「编译通过并不意味着程序完全正确」。具备判断规范的插件会先想清楚：编译通过证明了什么、没证明什么、逻辑错误和运行时错误是否仍可能存在，然后才给出回答。
 
 因此本插件 70% 的内容是判断与行为规范，20% 是表达规范，10% 是适配与评估基础设施。
+
+## 功能一览
+
+| 能力 | 默认 | 配置项 |
+|---|---|---|
+| 五个提示词模块（constitution / epistemic / conversational / expression / adaptive） | 全开 | `config.<module>: false` |
+| 额外指令 | 无 | `config.extraDirectives: [...]` |
+| plan-first 工具边界 | 关 | `config.planFirst: { enabled: true }` |
+| 最终人格（R1.5 语言层 + b3 规则） | 关 | profile patch（见下） |
 
 ## 模块
 
@@ -96,7 +122,7 @@ Evidence-driven · Natural · Adaptive
 ## 版本与发布
 
 - 版本记录见 [`CHANGELOG.md`](CHANGELOG.md)。
-- 发布标签：`plugin-v0.2.2`（当前）。可发布 GitHub Release 的说明见 `docs/RELEASE-NOTES.md`。
+- 发布标签：`plugin-v0.2.4`（当前）；GitHub Release 见 [Releases](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)。发布说明见 `docs/RELEASE-NOTES.md`。
 - 修改插件后同步到已安装目录：
 
 ```powershell
