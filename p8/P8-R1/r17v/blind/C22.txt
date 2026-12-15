@@ -1,0 +1,17 @@
+`await` 本身没问题：`assert.rejects()` 会返回一个 Promise，本来就需要用 await 等它完成。问题出在参数采用的是**值形式**：也就是先把 `fn()` 调用完，再把结果传给 `assert.rejects`，而不是把函数传给 `assert.rejects`。你写了 `fn()`，没有传 `fn`。这种写法不一定都错，具体要看 `fn` 的类型，以及它会不会同步抛错。
+
+需要区分几件容易混在一起的事：
+
+- **值形式和函数形式不是一回事。** `assert.rejects(fn())` 传的是调用结果，`assert.rejects(fn)` 传的是函数本身，`assert.rejects(async () => fn())` 则是用异步函数包了一层。这两种写法的“调用时机”和“同步抛错能否被接住”都不同。
+- **同步 throw 和异步 reject 不是一回事。** `assert.rejects` 只断言返回的 Promise 进入 rejected 状态，不负责把同步 throw 当成预期内的 rejection。
+- **缺 `await` 和传参形式是两个独立问题。** 你已经写了 await，所以不属于“断言失败变成未处理 rejected promise”那一类；缺 await 才会在 `node:test` 里以 unhandled rejection 的形式浮现（本地 probe 验证过）。
+
+我在本机 Node v24.20.0 上跑了仓库里的 probe（`probe-out/`），结果大致分三种：
+
+1. **`fn` 是 async 函数，返回的 Promise 正常 reject。** 值形式和函数形式表现一致，匹配器通过就 PASS，不匹配或返回 resolve 就抛 `AssertionError`。这种情况下 `assert.rejects(fn())` 能正常工作。
+2. **`fn` 是普通同步函数，直接 throw。** `fn()` 在 `assert.rejects` 被调用之前就已经抛出了，匹配器根本不会执行，原始的 `TypeError` 直接冒到测试行。`assert.rejects(fn)` 和 `assert.rejects(() => fn())` 也会失败，因为 Node 把同步 throw 当作失败，而不是当作一次符合预期的 rejection；只有 `assert.rejects(async () => fn(), matcher)` 才能把它转成真正由 Promise 表现的 rejection，从而通过。
+3. **`fn` 返回非 Promise（比如 42）或自定义 thenable。** 值形式报 `ERR_INVALID_ARG_TYPE`，而函数形式报 `ERR_INVALID_RETURN_VALUE`；两边都会失败，只是错误来源不同。通常不需要担心这种情况，因为 `async` 函数返回的总是原生 Promise。
+
+另外还有几个副作用。值形式会**先执行函数，再进入断言**：在单条 `await assert.rejects(fn())` 里，处理函数会在同一个 tick 内挂上，所以实测没有产生 unhandledRejection；但如果你写成 `const p = fn()`，先 await 别的东西，再交给 `assert.rejects(p)`，就存在拒绝信号无人处理的时间窗口。匹配器参数写错时，函数也已经执行过了。
+
+更准确地说，常听到的“把调用改成传函数就行”只解决了一半问题：它把调用时机收进断言内部，但不会让同步 throw 变成可通过的 rejection。稳妥写法是 `await assert.rejects(async () => fn(), matcher)`，尤其在 `fn` 可能同步抛错的时候。边界方面，以上结论只覆盖本机 Node v24.20.0 的 `node:assert/strict` 加 `node:test`；其他版本我没测，也不做推断。另外，仓库里现有的 test.mjs 都是手写 `console.log` 断言，没有这行调用，所以我只能按这个写法本身的语义来说，没法定位你实际的 test.mjs 行号。

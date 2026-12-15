@@ -1,0 +1,23 @@
+问题不在 `await`，而在 `fn()` 作为参数被提前求值了：`fn()` 先执行，`assert.rejects` 拿到的是调用结果，不是函数本身。会不会出问题，取决于具体条件：`fn` 是 async 函数还是普通同步函数，行为并不一样。
+
+这里需要区分两种 throw：async 函数里的 throw 会变成一个 rejected promise，普通同步函数的 throw 是同步异常，两者不是一回事。遇到后者时，异常在 `fn()` 的求值点就抛出了，`assert.rejects` 根本还没被调用，matcher 不会执行；测试报告里看到的是原始 `TypeError: sync boom`，不是断言失败，即使这个错误本来就匹配 matcher，用例也照样失败。我这边在 Node v24.20.0 上用 `node:test` 加 `node:assert/strict` 跑了 7 个用例，同步 throw 走值形式就是这种表现，而 `await assert.rejects(asyncBoom(), /async boom/)` 能正常通过。
+
+严格来说，`assert.rejects` 的签名本来就允许传函数或传 Promise，值形式没有违反参数约定，它损失的是“由断言决定何时调用 fn”这层控制。容易想到的修法是改成 `assert.rejects(fn, matcher)`，但在当前这份 Node 实现里它同样绕不过 matcher：源码中 `waitForActual` 直接调用 `promiseFn()`，同步抛出的错误只会让返回的 promise 以原错误拒绝，匹配器拿不到它。要断言同步 throw 并检查类型或消息，用 `assert.throws(fn, /boom/)` 更直接；或者包一层 `await assert.rejects(async () => fn(), /boom/)`，把同步异常转成 rejection，这条路径跑出来是能通过的。
+
+还有一种可能是返回值类型不对：`fn()` 返回 `42` 这类非 Promise 时，值形式报 `ERR_INVALID_ARG_TYPE`（提示 promiseFn 必须是函数或 Promise 实例），函数形式报 `ERR_INVALID_RETURN_VALUE`，两边都失败，但报错信息和定位点不同，排查时容易看错方向。
+
+修正一下前面“问题在 `fn()` 被提前求值”这个说法：单看结果，对 async 函数来说值形式在我这轮测试里确实能过，讲成必然出错就太满了。求值顺序本身是中性的，真正的坑集中在同步 throw 逃出断言边界、非 Promise 返回值带来的诊断差异，以及下面这个时序问题。
+
+还需要考虑时序：先把 rejected promise 存起来、隔一段再交给 `assert.rejects`，拒绝会先触发 `unhandledRejection`，在当前 `node:test` 下即使后面断言通过，测试也已经判失败；`await assert.rejects(fn())` 这种内联写法一般没有这个间隙，但把 `fn()` 提前调用并保存就会踩到。另外，本次实测里传非法 matcher（比如 `42`）会以 `ERR_INVALID_ARG_TYPE` 拒绝，当前版本是先 await 输入 promise 再校验 matcher，所以没看到遗留的 unhandled rejection，这一点不能直接推广到其他版本。
+
+推荐写法：
+
+```js
+await assert.rejects(fn, matcher)            // fn 是 async 函数或返回 Promise
+await assert.rejects(() => obj.method(), matcher)
+assert.throws(fn, matcher)                   // 同步 throw 的用例
+```
+
+顺带说一个改法上的坑：`obj.method` 直接当函数传会丢 `this`，用箭头函数包一层更稳。
+
+换句话说，`await` 本身和传值还是传函数不是核心矛盾，`assert.rejects` 对现成 Promise 也照收；真正丢掉的是调用时机和异常边界的控制权。需要说明的是，以上只验证了 Node v24.20.0 下 `node:test` 与 `node:assert/strict` 的这几条路径，其他 Node 版本或其他测试运行器没有测，现有证据不足以确认它们的 matcher 校验顺序与这里一致。

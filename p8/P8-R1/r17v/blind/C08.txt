@@ -1,0 +1,37 @@
+结论先说：参数声明块里做了校验，但只覆盖一部分；真正的问题有两类：一是参数拼进子进程命令行时转义不够，二是 `EventsFile`、`ProfileDir` 等路径参数只查了存在性，没查类型和内容。全程只读，没有改动任何文件。
+
+**一、参数绑定阶段已经生效的校验**
+
+- `-Question` 是 `Mandatory` 的 `[string]`。在本机的 Windows PowerShell 5.1.26100 上实测，空字符串会被绑定拒绝，这点是对的；但它只检查空值，不检查空白，所以 `"   "` 能通过，并原样送给模型。
+- `-State` 有 `ValidateSet('brief','verbose')`，默认 `brief`，覆盖完整。
+- `-Tag` 和 `-Profile` 用 `^[A-Za-z0-9_\-]+$`，能挡掉路径分隔符、点号和引号，因此 `Tag` 想通过 `..\` 之类越出 `runs\c333` 是做不到的。
+- 这里需要区分“绑定期校验”和“使用期输入校验”两件事：前者只管参数值能不能传进来，不管这个值后面怎么被拼接、写盘、读取。后面说的多数问题属于后者，不是一回事。
+- 准确地说，`ValidatePattern` 的 `$` 在 .NET 正则里会匹配末尾换行之前的位置。实测 `"abc`n"` 能通过校验，所以 `Tag`、`Profile`、`TaskId` 带尾随换行也能绑进来，进而进到文件名和记录字段里。
+- `-TaskId` 的模式是 `^[A-Za-z0-9_\-]*$`，用 `*` 明确允许空串；显式传 `-TaskId ''` 会静默变成 `$null` 记录，与 `Tag`、`Profile` 要求至少一个字符不一致。
+- `-ProfileDir`、`-EventsFile`、`-StateText`、`-ScopeRoot` 四个参数完全没有声明校验。
+
+**二、运行期校验缺口**
+
+- `EventsFile` 在脚本第 20 行只做了 `Test-Path -LiteralPath`，只确认“存在”，不确认“是文件、可读、非空、可解析”。目录也能过这一关，实测 `Test-Path -LiteralPath` 对目录返回 `True`；随后第 38 行 `Get-Content` 读目录会报错，脚本在 `$ErrorActionPreference='Stop'` 下终止。
+- 还有一个问题：第 20 行用 `-LiteralPath`，第 38 行的 `Get-Content` 没用 `-LiteralPath`。实测路径 `...[r]un-isolated.ps1` 在 `Test-Path -LiteralPath` 下为 `False`，但 `Get-Content` 会按通配符把它展开并读到真实文件。换句话说，真实文件名里带 `[ ]` 时，校验和读取对同一个字符串的解释不一致，可能读错文件或读失败。这里只验证了通配符语义本身，具体读到哪个文件取决于目录里有什么。
+- 空事件文件也能过存在性检查。实测 `Get-Content -Raw` 对 0 字节文件返回 `$null`，接着第 86 行把它交给 `WriteAllText`；按 .NET 的约定，这里的 `$null` 内容会抛 `ArgumentNullException`。这一步我没真去写文件，属于依据既有行为的推断。
+- 事件文件里的坏行在第 94 行被 `catch {}` 静默吞掉，而且 `-EventsFile` 分支第 40–41 行把 `$exitCode` 写死为 0、`$elapsed` 写死为 0。结果是：一个格式完全不对的事件文件，也可能输出 `exit=0` 和 `sessionId=UNKNOWN`，看起来像成功。现有证据不足以把它当作“正确处理了输入”，更准确的说法是“失败被伪装成了空结果”。
+- `ProfileDir` 不校验空白、存在性或范围；默认值还硬编码了 `C:\Users\44762\.dsh\profiles\$Profile`。`ScopeRoot` 只记录不校验，空白字符串会被当作非空值照记，这一点取决于该参数是否本来就只要求“忠实记录调用方给的字符串”。
+
+**三、参数使用处的转义缺陷（第 61 行）**
+
+第 61 行把 `$Question` 和 `$Profile` 用字符串拼接塞进 `ProcessStartInfo.Arguments`，`$Question` 只把 `"` 替换成 `\"`，没有处理反斜杠。我用同样的拼接方式加 node 实测 argv：  
+- `Question = 'C:\temp\'`（单个结尾反斜杠）时，子进程收到的值变成 `C:\temp"`，多出一个引号；  
+- `Question = 'he said \" hi'` 时，argv 裂成两个元素 `--json` 后面的值被截断，并多出一个位置参数 `hi`；  
+- 普通 `"` 和双反斜杠结尾时表现正常。
+
+严格来说，这跟 `bin.js` 怎么解析无关，argv 层数据已经失真了。`Profile` 没有加引号，只是碰巧被正则挡在安全字符集里；但它允许以 `-` 开头，`--profile -foo` 会不会被下游选项解析器当成缺值，取决于解析器实现，我没看到 `bin.js`，这一点还不能确认。
+
+**四、修复方向（仅供参考，未改）**
+
+1. 把 `Question` 的转义改成“先统一处理反斜杠和引号”，或者改用 `ArgumentList` 传参，避免手工拼 `Arguments`。
+2. `EventsFile` 加 `-PathType Leaf`、非空、可读检查，并让读取和校验统一使用 `-LiteralPath`；解析失败的行至少计数或告警，不要悄悄吞掉。
+3. 明确 `TaskId` 是否允许空串，让它和 `Tag`、`Profile` 的语义一致；`Tag`、`Profile`、`TaskId` 可考虑拒绝尾随换行、限制长度，并检查 Windows 保留设备名（`CON`、`NUL`、`COM1` 都能通过现有正则，实际写盘行为我没测）。
+4. `ProfileDir` 补存在性检查或明确说明允许任意路径；空白值按空处理或直接拒绝。
+
+**边界说明**：以上静态结论来自第 1–164 行代码和本机 PowerShell 5.1 的行为测试；没有跑完整模型调用链路，也没有改任何文件。已证实的是绑定行为、argv 失真、路径检查与读取的不一致、空文件读取结果；未证实的是 `bin.js` 的选项解析细节、保留设备名真实写盘结果以及端到端运行表现。
