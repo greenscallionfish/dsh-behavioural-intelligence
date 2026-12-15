@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.8-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.9-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
@@ -13,7 +13,7 @@
 
 **一句话：五个可开关的提示词模块 + 一个可选的工具边界守卫；装上即生效，默认不改动任何人的体验。**
 
-![dsh-behavioral-intelligence — 让每个 agent 都多一点梗图 GPT 的过度认真](docs/assets/hero.svg)
+![dsh-behavioral-intelligence — 让每个 agent 都多一点梗图 GPT 的过度认真](docs/assets/hero.png)
 
 ---
 

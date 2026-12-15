@@ -1,8 +1,12 @@
-# Release notes — plugin v0.2.8
+# Release notes — plugin v0.2.9
 
 - 日期：2026-12-15
-- 标签：`plugin-v0.2.8`
+- 标签：`plugin-v0.2.9`
 - 包：`@local/dsh-behavioral-intelligence`
+
+## v0.2.9 更新（2026-12-15）
+
+- README hero 使用带 Q 版鲸鱼娘的实图（中英文）：`docs/assets/hero.png`、`hero-en.png`。
 
 ## v0.2.8 更新（2026-12-15）
 

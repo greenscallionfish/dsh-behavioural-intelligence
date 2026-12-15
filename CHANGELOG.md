@@ -2,6 +2,10 @@
 
 All notable changes to `@local/dsh-behavioral-intelligence`.
 
+## [0.2.9] — 2026-12-15
+
+- README hero 换成带 Q 版鲸鱼娘的实图：`hero.png`（中文）与 `hero-en.png`（英文）；裁掉白边并移除预留区字样。
+
 ## [0.2.8] — 2026-12-15
 
 - README 图解：新增 `why.svg` / `why-en.svg`（同一问题的两种回答）；hero 改为无角色版，右侧预留角色插画区（x 820–1150）。
