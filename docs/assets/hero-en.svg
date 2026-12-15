@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="dsh-behavioral-intelligence — a little overly serious, on purpose">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#101A2E"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#1E293B"/>
+    </pattern>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#dots)" opacity="0.5"/>
+  <rect x="0" y="0" width="1200" height="3" fill="url(#accent)" opacity="0.9"/>
+
+  <!-- 左上角鲸鱼剪影 -->
+  <g transform="translate(36,26) scale(1.05)" opacity="0.22">
+    <path d="M2 26 C 18 8, 48 6, 66 22 C 74 28, 82 30, 92 28 L 108 18 L 104 36 L 120 44 L 100 48 C 86 66, 52 74, 26 62 C 8 54, 0 40, 2 26 Z" fill="#38BDF8"/>
+    <circle cx="30" cy="30" r="2.6" fill="#0B1220"/>
+  </g>
+
+  <!-- 左侧文字 -->
+  <g font-family="Inter, 'Segoe UI', 'Microsoft YaHei', system-ui, -apple-system, Arial, sans-serif">
+    <rect x="64" y="48" width="128" height="26" rx="13" fill="#0F2A3D" stroke="#1E4A66"/>
+    <text x="128" y="66" fill="#7DD3FC" font-size="12" font-weight="600" letter-spacing="1.4" text-anchor="middle">DSH PLUGIN</text>
+
+    <text x="64" y="126" fill="#F8FAFC" font-size="40" font-weight="700" letter-spacing="-0.6">dsh-behavioral-intelligence</text>
+    <text x="64" y="164" fill="#94A3B8" font-size="18">Give every agent the overly serious GPT habit</text>
+
+    <g font-size="13" font-weight="600">
+      <rect x="64" y="194" width="122" height="30" rx="8" fill="#0E2436" stroke="#1B3B52"/>
+      <text x="125" y="214" fill="#67E8F9" text-anchor="middle">5 prompt modules</text>
+
+      <rect x="196" y="194" width="150" height="30" rx="8" fill="#0E2436" stroke="#1B3B52"/>
+      <text x="271" y="214" fill="#67E8F9" text-anchor="middle">plan-first tool guard</text>
+
+      <rect x="356" y="194" width="126" height="30" rx="8" fill="#0E2436" stroke="#1B3B52"/>
+      <text x="419" y="214" fill="#67E8F9" text-anchor="middle">quiet by default</text>
+    </g>
+    <text x="64" y="252" fill="#475569" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Evidence-driven · Natural · Adaptive</text>
+  </g>
+
+  <!-- 右侧：Q 版鲸鱼娘 -->
+  <g transform="translate(955,150) scale(1.12)">
+    <ellipse cx="0" cy="10" rx="120" ry="128" fill="url(#glow)"/>
+
+    <!-- 鲸尾 -->
+    <path d="M26 72 Q 68 80 100 56" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+    <path d="M100 56 C 106 34 122 24 134 18 C 128 36 122 48 114 56 C 124 60 132 68 136 82 C 120 78 106 70 100 56 Z" fill="#3B82F6"/>
+
+    <!-- 后发 -->
+    <path d="M-58 -30 C -74 30 -60 72 -42 90 L 42 90 C 60 72 74 30 58 -30 Z" fill="url(#hair)"/>
+    <ellipse cx="0" cy="-44" rx="68" ry="64" fill="url(#hair)"/>
+
+    <!-- 身体 -->
+    <path d="M-30 6 C -42 24 -46 58 -44 84 L 44 84 C 46 58 42 24 30 6 Z" fill="url(#dress)" stroke="#172554" stroke-width="1.4"/>
+    <!-- 领子 -->
+    <path d="M-22 6 L 0 22 L 22 6 L 16 2 L 0 14 L -16 2 Z" fill="#F8FAFC"/>
+    <path d="M-10 14 L 0 24 L 10 14 L 0 10 Z" fill="#1D4ED8"/>
+    <circle cx="0" cy="14" r="2.6" fill="#F8FAFC"/>
+    <!-- 围裙 -->
+    <path d="M-20 30 Q 0 22 20 30 L 27 80 Q 0 88 -27 80 Z" fill="#F8FAFC" stroke="#BAE6FD" stroke-width="1.2"/>
+    <!-- 鲸鱼徽章 -->
+    <g transform="translate(0,48) scale(0.82)">
+      <path d="M-15 2 C -12 -8 2 -10 10 -2 C 14 2 20 2 24 0 L 30 -8 L 28 4 L 34 9 L 24 9 C 18 18 4 18 -7 12 C -13 9 -16 6 -15 2 Z" fill="#3B82F6"/>
+      <circle cx="-6" cy="2" r="1.6" fill="#F8FAFC"/>
+    </g>
+    <!-- 围裙花边 -->
+    <path d="M-27 80 Q -20 89 -13 82 Q -6 90 0 83 Q 6 90 13 82 Q 20 89 27 80 Z" fill="#F8FAFC" stroke="#BAE6FD" stroke-width="1"/>
+    <!-- 手臂（右臂举起打招呼） -->
+    <path d="M28 16 Q 42 6 48 -2" fill="none" stroke="#1E3A8A" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="50" cy="-6" r="7.5" fill="#FFE8D9"/>
+    <!-- 左臂垂下 -->
+    <path d="M-28 16 Q -44 34 -40 58" fill="none" stroke="#1E3A8A" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="-40" cy="64" r="7.5" fill="#FFE8D9"/>
+    <!-- 腿 / 袜 / 鞋 -->
+    <rect x="-22" y="80" width="12" height="26" fill="#FFE8D9"/>
+    <rect x="10" y="80" width="12" height="26" fill="#FFE8D9"/>
+    <rect x="-22" y="96" width="12" height="12" fill="#F8FAFC"/>
+    <rect x="10" y="96" width="12" height="12" fill="#F8FAFC"/>
+    <ellipse cx="-16" cy="114" rx="12" ry="6" fill="#1E3A8A"/>
+    <ellipse cx="16" cy="114" rx="12" ry="6" fill="#1E3A8A"/>
+
+    <!-- 头 -->
+    <circle cx="0" cy="-50" r="54" fill="#FFE8D9" stroke="#F1C7AE" stroke-width="1.5"/>
+    <circle cx="-52" cy="-50" r="7" fill="#FFE8D9"/>
+    <circle cx="52" cy="-50" r="7" fill="#FFE8D9"/>
+
+    <!-- 眼睛 -->
+    <ellipse cx="-21" cy="-48" rx="12" ry="15.5" fill="#1E3A8A"/>
+    <ellipse cx="21" cy="-48" rx="12" ry="15.5" fill="#1E3A8A"/>
+    <circle cx="-25" cy="-54" r="4.4" fill="#FFFFFF"/>
+    <circle cx="17" cy="-54" r="4.4" fill="#FFFFFF"/>
+    <circle cx="-16" cy="-42" r="2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="26" cy="-42" r="2" fill="#FFFFFF" opacity="0.85"/>
+    <!-- 腮红 -->
+    <ellipse cx="-36" cy="-34" rx="9" ry="5" fill="#FCA5A5" opacity="0.6"/>
+    <ellipse cx="36" cy="-34" rx="9" ry="5" fill="#FCA5A5" opacity="0.6"/>
+    <!-- 嘴 -->
+    <path d="M-8 -30 Q 0 -19 8 -30 Q 0 -25 -8 -30 Z" fill="#F87171"/>
+
+    <!-- 刘海 -->
+    <path d="M-54 -56 C -58 -96 -30 -114 0 -112 C 30 -114 58 -96 54 -56 C 46 -76 36 -84 26 -86 C 20 -76 10 -72 2 -72 C -4 -80 -14 -86 -24 -84 C -36 -80 -46 -70 -54 -56 Z" fill="url(#hair)"/>
+    <path d="M-56 -60 C -66 -30 -62 0 -52 14 C -48 0 -48 -24 -44 -44 Z" fill="url(#hair)"/>
+    <path d="M56 -60 C 66 -30 62 0 52 14 C 48 0 48 -24 44 -44 Z" fill="url(#hair)"/>
+    <path d="M-30 -98 Q 0 -110 30 -98" fill="none" stroke="#93C5FD" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+
+    <!-- 女仆头饰 -->
+    <path d="M-46 -92 Q -38 -104 -29 -97 Q -20 -109 -10 -101 Q 0 -112 10 -102 Q 20 -111 29 -100 Q 38 -107 46 -94 L 45 -86 Q 34 -96 24 -90 Q 14 -98 4 -90 Q -6 -98 -16 -90 Q -26 -98 -36 -90 Q -42 -94 -46 -86 Z" fill="#F8FAFC" stroke="#BAE6FD" stroke-width="1"/>
+    <path d="M36 -100 L 48 -108 L 44 -96 Z M36 -100 L 48 -92 L 42 -94 Z" fill="#60A5FA"/>
+
+    <!-- 小星星 / 气泡 -->
+    <g fill="#FDE68A" opacity="0.9">
+      <path d="M78 -96 L 80.5 -89.5 L 87 -87 L 80.5 -84.5 L 78 -78 L 75.5 -84.5 L 69 -87 L 75.5 -89.5 Z"/>
+      <path d="M-74 -110 L -72 -105 L -67 -103 L -72 -101 L -74 -96 L -76 -101 L -81 -103 L -76 -105 Z" fill="#67E8F9"/>
+    </g>
+    <g fill="#67E8F9" opacity="0.55">
+      <circle cx="88" cy="-58" r="3.4"/>
+      <circle cx="98" cy="-84" r="2.2"/>
+      <circle cx="-88" cy="-70" r="2.8"/>
+    </g>
+  </g>
+</svg>

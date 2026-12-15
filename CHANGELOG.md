@@ -2,6 +2,11 @@
 
 All notable changes to `@local/dsh-behavioral-intelligence`.
 
+## [0.2.7] — 2026-12-15
+
+- README 增加图示：中英文主视觉 hero（Q 版鲸鱼娘）与 plan-first 判定流程图（SVG）。
+- 新增 `docs/assets/`：`hero.svg`、`hero-en.svg`、`flow.svg`、`flow-en.svg`。
+
 ## [0.2.6] — 2026-12-15
 
 - 添加 `LICENSE`（MIT）与 README 的 License 徽章/章节。

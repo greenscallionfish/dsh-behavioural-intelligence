@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.6-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.7-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
@@ -13,6 +13,8 @@
 > model state its plan before it touches files.
 
 **One line: five switchable prompt modules plus an optional tool-boundary guard; installed it just works, and by default it changes nobody's experience.**
+
+![dsh-behavioral-intelligence — a little overly serious, on purpose](docs/assets/hero-en.svg)
 
 ---
 
@@ -133,6 +135,8 @@ is enabled **per profile**, example in `p8/P8-R1/profiles-snapshot/p8-r18.cordis
 (config hash `843F37AE2AFD`).
 
 ## How it works: plan-first
+
+![plan-first flow: check for visible text, then allow or deny once at the tool boundary](docs/assets/flow-en.svg)
 
 ```text
 Model output: assistant/message
@@ -272,7 +276,7 @@ This repository is both the plugin source and the experiment archive; `package.j
 
 | Path | Contents | Shipped with the plugin |
 | --- | --- | --- |
-| `index.js`, `src/`, `cordis.patch.yml`, `package.json`, `icon.svg`, `locale/`, `evals/`, `docs/`, `README.md`, `CHANGELOG.md` | **Plugin product** | ✅ |
+| `index.js`, `src/`, `cordis.patch.yml`, `package.json`, `icon.svg`, `locale/`, `evals/`, `docs/`, `docs/assets/`, `README.md`, `README.en.md`, `CHANGELOG.md`, `LICENSE` | **Plugin product** | ✅ |
 | `p8/` | Experiment archive: evaluation data, profile snapshots, rules and verdicts, `test-plan-first.mjs` | ❌ |
 | `cf-eng-phase*`, `persona-migration/`, `orders/`, `tools/`, `scripts/`, `probe-out/`, `reg-cwd/`, `BASELINE.md` | Research material and helper scripts | ❌ |
 | `variants/`, `switch-variant.mjs` | Early language variants (experiment use) | packed via `files` (not in its list) |

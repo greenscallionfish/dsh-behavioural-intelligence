@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.6-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.7-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
@@ -12,6 +12,8 @@
 > 可选的 plan-first 工具边界守卫：动手写文件前，先把计划说出来。
 
 **一句话：五个可开关的提示词模块 + 一个可选的工具边界守卫；装上即生效，默认不改动任何人的体验。**
+
+![dsh-behavioral-intelligence — 让每个 agent 都多一点梗图 GPT 的过度认真](docs/assets/hero.svg)
 
 ---
 
@@ -126,6 +128,8 @@
 `p8/P8-R1/profiles-snapshot/p8-r18.cordis.patch.yml`（配置哈希 `843F37AE2AFD`）。
 
 ## 工作原理：plan-first
+
+![plan-first 判定流程：先看有没有可见文字，再在工具边界决定放行还是拒绝一次](docs/assets/flow.svg)
 
 ```text
 模型输出 assistant/message
@@ -263,7 +267,7 @@ node p8/P8-R1/test-plan-first.mjs
 
 | 目录 | 内容 | 是否随插件发布 |
 | --- | --- | --- |
-| `index.js`、`src/`、`cordis.patch.yml`、`package.json`、`icon.svg`、`locale/`、`evals/`、`docs/`、`README.md`、`CHANGELOG.md` | **插件产品** | ✅ |
+| `index.js`、`src/`、`cordis.patch.yml`、`package.json`、`icon.svg`、`locale/`、`evals/`、`docs/`、`docs/assets/`、`README.md`、`README.en.md`、`CHANGELOG.md`、`LICENSE` | **插件产品** | ✅ |
 | `p8/` | 实验档案：评估数据、profile 快照、规则与判定文档、`test-plan-first.mjs` | ❌ |
 | `cf-eng-phase*`、`persona-migration/`、`orders/`、`tools/`、`scripts/`、`probe-out/`、`reg-cwd/`、`BASELINE.md` | 研究过程材料与辅助脚本 | ❌ |
 | `variants/`、`switch-variant.mjs` | 早期语言变体（实验用） | 跟随 `files` 打包（未在列表内） |

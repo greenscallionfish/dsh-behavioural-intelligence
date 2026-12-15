@@ -1,8 +1,12 @@
-# Release notes — plugin v0.2.6
+# Release notes — plugin v0.2.7
 
 - 日期：2026-12-15
-- 标签：`plugin-v0.2.6`
+- 标签：`plugin-v0.2.7`
 - 包：`@local/dsh-behavioral-intelligence`
+
+## v0.2.7 更新（2026-12-15）
+
+- README 增加 hero（Q 版鲸鱼娘，中英双语 SVG）与 plan-first 判定流程图。
 
 ## v0.2.6 更新（2026-12-15）
 

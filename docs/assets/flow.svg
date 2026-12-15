@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430" role="img" aria-label="plan-first：写文件前先把检查说出来">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1524"/>
+      <stop offset="100%" stop-color="#0A101C"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="430" rx="14" fill="url(#panel)" stroke="#1B3B52"/>
+
+  <g font-family="Inter, 'Segoe UI', 'Microsoft YaHei', system-ui, Arial, sans-serif">
+    <text x="40" y="52" fill="#F8FAFC" font-size="19" font-weight="700">plan-first：写文件前，先把检查说出来</text>
+    <text x="40" y="76" fill="#64748B" font-size="13">工具边界守卫 · 每 turn 最多拒绝 1 次 · 读工具永远放行</text>
+
+    <!-- A 泳道：模型输出 -->
+    <text x="40" y="118" fill="#67E8F9" font-size="12.5" font-weight="700">A · 模型输出（session/event · assistant/message）</text>
+    <line x1="40" y1="128" x2="1060" y2="128" stroke="#16283C" stroke-width="1"/>
+
+    <g font-size="12.5">
+      <rect x="40" y="144" width="250" height="56" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="165" y="168" fill="#E2E8F0" font-weight="600" text-anchor="middle">assistant/message</text>
+      <text x="165" y="187" fill="#94A3B8" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">data.message.content</text>
+
+      <line x1="290" y1="172" x2="326" y2="172" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="330" y="144" width="300" height="56" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="480" y="168" fill="#E2E8F0" font-weight="600" text-anchor="middle">第一个 tool-call 之前</text>
+      <text x="480" y="187" fill="#94A3B8" font-size="11.5" text-anchor="middle">有可见 text 块？</text>
+
+      <line x1="630" y1="172" x2="666" y2="172" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="648" y="162" fill="#67E8F9" font-size="11" font-weight="600" text-anchor="middle">是</text>
+
+      <rect x="670" y="144" width="178" height="56" rx="10" fill="#0E2436" stroke="#1B5A6B"/>
+      <text x="759" y="168" fill="#A5F3FC" font-weight="600" text-anchor="middle">本 turn 已说话</text>
+      <text x="759" y="187" fill="#7AA2B8" font-size="11.5" text-anchor="middle">reasoning 不算</text>
+
+      <line x1="848" y1="172" x2="884" y2="172" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="866" y="162" fill="#94A3B8" font-size="11" font-weight="600" text-anchor="middle">否</text>
+
+      <rect x="888" y="144" width="172" height="56" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="974" y="168" fill="#E2E8F0" font-weight="600" text-anchor="middle">尚未说话</text>
+      <text x="974" y="187" fill="#94A3B8" font-size="11.5" text-anchor="middle">进入 B 的判定</text>
+    </g>
+
+    <!-- 从 A「尚未说话」到 B 的虚线 -->
+    <path d="M974 200 L974 232 L740 232 L740 264" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-dash)"/>
+
+    <!-- B 泳道：工具边界 -->
+    <text x="40" y="256" fill="#67E8F9" font-size="12.5" font-weight="700">B · 工具边界（ctx.tools.guard）</text>
+    <line x1="40" y1="266" x2="1060" y2="266" stroke="#16283C" stroke-width="1"/>
+
+    <g font-size="12.5">
+      <rect x="40" y="280" width="210" height="56" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="145" y="304" fill="#E2E8F0" font-weight="600" text-anchor="middle">工具调用</text>
+      <text x="145" y="323" fill="#94A3B8" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">ctx.tools.guard</text>
+
+      <line x1="250" y1="308" x2="286" y2="308" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="290" y="280" width="250" height="56" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="415" y="304" fill="#E2E8F0" font-weight="600" text-anchor="middle">是写工具？</text>
+      <text x="415" y="323" fill="#94A3B8" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">write / edit / apply_patch / pwsh</text>
+
+      <line x1="415" y1="336" x2="415" y2="356" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="432" y="350" fill="#94A3B8" font-size="11" font-weight="600">否</text>
+      <rect x="290" y="358" width="250" height="42" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="415" y="384" fill="#E2E8F0" text-anchor="middle">放行（读工具永不拦截）</text>
+
+      <line x1="540" y1="308" x2="576" y2="308" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="558" y="298" fill="#67E8F9" font-size="11" font-weight="600" text-anchor="middle">是</text>
+
+      <rect x="580" y="280" width="250" height="56" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="705" y="304" fill="#E2E8F0" font-weight="600" text-anchor="middle">本 turn 已说话？</text>
+      <text x="705" y="323" fill="#94A3B8" font-size="11.5" text-anchor="middle">或拒绝配额已用？</text>
+
+      <line x1="830" y1="308" x2="866" y2="308" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="848" y="298" fill="#67E8F9" font-size="11" font-weight="600" text-anchor="middle">是</text>
+      <rect x="870" y="280" width="190" height="56" rx="10" fill="#0E2436" stroke="#1B5A6B"/>
+      <text x="965" y="314" fill="#A5F3FC" font-weight="600" text-anchor="middle">放行</text>
+
+      <line x1="705" y1="336" x2="705" y2="356" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="722" y="350" fill="#94A3B8" font-size="11" font-weight="600">否</text>
+      <rect x="580" y="358" width="250" height="42" rx="10" fill="#2A1E12" stroke="#8B5E34"/>
+      <text x="705" y="384" fill="#FCD34D" text-anchor="middle">拒绝 1 次：先说明 2–3 项检查</text>
+
+      <line x1="830" y1="379" x2="866" y2="379" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="870" y="358" width="190" height="42" rx="10" fill="#111C2E" stroke="#24405A"/>
+      <text x="965" y="384" fill="#E2E8F0" text-anchor="middle">模型补计划 → 重试</text>
+    </g>
+
+    <text x="40" y="414" fill="#475569" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">每 turn 最多 maxDenialsPerTurn（默认 1）次拒绝；事件畸形或缺少 tools 服务时退化为不拦截。</text>
+  </g>
+</svg>
