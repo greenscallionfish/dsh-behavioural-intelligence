@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Behavioral intelligence",
-    "description": "Gives every agent in this profile the same judgment habits: it separates verified facts from inference and assumption, keeps conclusions inside their evidence, disagrees when it has a reason, and writes natural, restrained prose instead of template filler. The module switches (constitution, epistemic, conversational, expression, adaptive) and extraDirectives live in the plugin row's config. It changes prompt guidance only, not the model or the tool system, and its text is present in every request.",
+    "description": "Gives every agent in this profile the same judgment habits: it separates verified facts from inference and assumption, keeps conclusions inside their evidence, disagrees when it has a reason, and writes natural, restrained prose instead of template filler. The module switches (constitution, epistemic, conversational, expression, adaptive) and extraDirectives live in the plugin row's config. An optional planFirst setting adds a tool-boundary guard: a write must be preceded by a stated plan. It changes prompt guidance only, not the model or the tool system, and its text is present in every request.",
     "detail": "docs/DETAIL.md"
   }
 }

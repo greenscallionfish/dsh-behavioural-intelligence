@@ -15,6 +15,7 @@ import { EPISTEMIC } from './src/epistemic.js'
 import { CONVERSATIONAL } from './src/conversational.js'
 import { EXPRESSION } from './src/expression.js'
 import { ADAPTIVE } from './src/adaptive.js'
+import { createPlanFirst } from './src/plan-first.js'
 
 export const name = 'behavioral-intelligence'
 
@@ -78,4 +79,16 @@ export function apply(ctx, config) {
     text,
     interpolate: false,
   }))
+
+  // Optional tool-boundary enforcement. Registered through ctx.inject so a
+  // profile without the Tools service stays valid instead of throwing.
+  const planFirstConfig = config !== null && typeof config === 'object' && config.planFirst
+    ? config.planFirst
+    : undefined
+  if (planFirstConfig && planFirstConfig.enabled !== false) {
+    ctx.inject(['tools'], (toolCtx) => {
+      const controller = createPlanFirst(toolCtx, planFirstConfig)
+      toolCtx.effect(() => () => controller.dispose())
+    })
+  }
 }

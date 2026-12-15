@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "行为智能",
-    "description": "为这个配置下的每个 agent 建立一致的判断习惯：区分已核实的事实、推断与假设，把结论限制在证据范围内，有理由时明确表达不同意见，并用自然克制的表达代替模板化套话。各模块开关（constitution、epistemic、conversational、expression、adaptive）与 extraDirectives 写在插件行的 config 中。它只改变提示词层面的行为引导，不改变模型和工具系统，其文本会出现在每一次请求中。",
+    "description": "为这个配置下的每个 agent 建立一致的判断习惯：区分已核实的事实、推断与假设，把结论限制在证据范围内，有理由时明确表达不同意见，并用自然克制的表达代替模板化套话。各模块开关（constitution、epistemic、conversational、expression、adaptive）与 extraDirectives 写在插件行的 config 中。可选的 planFirst 会在工具边界要求模型先说明计划，再做写操作。它只改变提示词层面的行为引导，不改变模型和工具系统，其文本会出现在每一次请求中。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

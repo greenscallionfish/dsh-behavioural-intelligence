@@ -48,6 +48,26 @@ Evidence-driven · Natural · Adaptive
 
 关闭全部模块且不填 `extraDirectives` 时，插件不贡献任何提示词段。`extraDirectives` 会以列表形式追加在末尾，文本按字面处理（不做变量插值）。
 
+### 工具边界：plan-first（可选）
+
+`config.planFirst` 打开后，插件通过 `ctx.tools.guard` 在工具边界拦下**每个 turn 的第一次写操作**
+（`write` / `edit` / `apply_patch` / `pwsh`）：如果模型在这个 turn 里还没有输出过文字或推理，
+那次调用会被拒绝一次，错误消息要求它先说明要做的 2–3 项检查（基线、烟测、边界），
+模型补上计划后重试即可通过。每 turn 最多拦 `maxDenialsPerTurn`（默认 1）次，不会死锁；
+读工具（`read` / `grep` / `glob` 等）永不拦截。**默认关闭**，未配置时行为与之前完全一致。
+
+```yaml
+- id: behavioral-intelligence
+  config:
+    planFirst:
+      enabled: true
+      maxDenialsPerTurn: 1
+      # mutatingTools: [write, edit, apply_patch, pwsh]   # 可选，默认这四项
+```
+
+完整的最终配置示例（R1.5 语言层 + b3 规则 + planFirst）见
+`p8/P8-R1/profiles-snapshot/p8-r18.cordis.patch.yml`。
+
 ## 行为测试与表达测试
 
 `evals/` 下分两类用例，必须分开评分：
@@ -63,4 +83,5 @@ Evidence-driven · Natural · Adaptive
 - 每条系统提示词都会随每次请求发送，占用固定 token；模块越多，占用越大。
 - 不记忆跨会话的长期偏好：`extraDirectives` 是静态配置，不做个性化学习。
 - 不包含自动评测框架，`evals/` 提供用例与评分口径，运行与打分需由会话或人工执行。
+- `planFirst` 只在有 Tools 服务的 profile 生效（通过可选注入挂载）；没有 Tools 的 profile 自动跳过，不会报错。
 - 没有声明 `Config` schema。本地链接安装的插件从自身目录解析依赖，够不到 profile 里的 `@deepseek-ai/schemastery`，因此改为零依赖实现：模块开关照常读取 `cordis.patch.yml` 中该行的 `config`，但插件页面不会渲染带校验的表单，字段拼错也不会报错。
