@@ -51,7 +51,8 @@ Evidence-driven · Natural · Adaptive
 ### 工具边界：plan-first（可选）
 
 `config.planFirst` 打开后，插件通过 `ctx.tools.guard` 在工具边界拦下**每个 turn 的第一次写操作**
-（`write` / `edit` / `apply_patch` / `pwsh`）：如果模型在这个 turn 里还没有输出过文字或推理，
+（`write` / `edit` / `apply_patch` / `pwsh`）：如果模型在这个 turn 里还没有输出过**可见文字**
+（`reasoning` 内部思考不算），
 那次调用会被拒绝一次，错误消息要求它先说明要做的 2–3 项检查（基线、烟测、边界），
 模型补上计划后重试即可通过。每 turn 最多拦 `maxDenialsPerTurn`（默认 1）次，不会死锁；
 读工具（`read` / `grep` / `glob` 等）永不拦截。**默认关闭**，未配置时行为与之前完全一致。
@@ -112,3 +113,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-plugin.ps1
 - 不包含自动评测框架，`evals/` 提供用例与评分口径，运行与打分需由会话或人工执行。
 - `planFirst` 只在有 Tools 服务的 profile 生效（通过可选注入挂载）；没有 Tools 的 profile 自动跳过，不会报错。
 - 没有声明 `Config` schema。本地链接安装的插件从自身目录解析依赖，够不到 profile 里的 `@deepseek-ai/schemastery`，因此改为零依赖实现：模块开关照常读取 `cordis.patch.yml` 中该行的 `config`，但插件页面不会渲染带校验的表单，字段拼错也不会报错。
+
+## 兼容性与升级
+
+- **版本声明**：`package.json` 的 `engines.dsh` 为 `^0.3.0-rc.2`（当前验证过的最低版本）。
+  DSH 在 0.3.x 中加载本插件；超出范围时由 DSH 直接拒绝（`incompatible-version`），
+  不会出现"装上了但行为坏掉"的情况。
+- **DSH 升级时的检查清单**：
+  1. 读 `docs/upgrade-guide/README.md` 中影响以下接口的条目：
+     `systemPrompt.section`、`ctx.tools.guard`、`session/event`、`agent/pre-step`、`ctx.inject`；
+  2. 跑 `p8/P8-R1/test-plan-first.mjs`（事件形状、拒绝/放行、降级）与 `--dump-config`；
+  3. 通过后放宽 `engines.dsh` 并发布新版本。
+- **防御性实现**：
+  - `assistant/message` 解析同时支持当前形状 `event.data.message.content` 与旧形状 `event.message.content`；
+  - 事件或工具执行出现未预期结构时不会抛错（plan-first 最坏退化为不拦截，不会阻断工具批次）；
+  - 缺少 `tools` 服务时 plan-first 自动跳过（`ctx.inject(['tools'])`）。
+- **已知事件契约**（0.3.0-rc.2）：`session/event(session, event)`，
+  `assistant/message` 含 `data.turn`、`data.step`、`data.message`、`data.stream`；`agent/pre-step` 含 `payload.agent.id`、`payload.turn`。

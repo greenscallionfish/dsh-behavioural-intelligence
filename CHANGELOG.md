@@ -2,6 +2,15 @@
 
 All notable changes to `@local/dsh-behavioral-intelligence`.
 
+## [0.2.3] — 2026-12-15
+
+- **修复 plan-first 在 DSH 事件结构上的兼容问题**：`session/event` 的 `assistant/message` 现在从 `event.data.message.content` 解析（兼容旧的 `event.message.content`）；此前解析不到内容导致"已说话"恒为假，每个 turn 的第一次写操作都会被拒绝。
+- **旁白判定改为仅可见 `text` 块**：`reasoning` 内部思考不算"已说明计划"。
+- **防御性**：事件/工具执行遇异常不抛出；缺少 `tools` 服务时 plan-first 静默跳过；`session/event`/`agent/pre-step` 的 turn 重置更稳健。
+- **版本声明**：`package.json` 增加 `engines.dsh: ^0.3.0-rc.2`，超出范围由 DSH 明确拒绝。
+- 测试扩展：真实事件形状、仅 reasoning 拒绝、旧形状兼容、跨 turn 重置、缺 API 降级、畸形事件安全。
+- README 增加「兼容性与升级」章节。
+
 ## [0.2.2] — 2026-12-15
 
 - `planFirst` 拒绝理由改为中英双语（保留英文开头以满足既有测试）。

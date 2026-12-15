@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-behavioral-intelligence",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "type": "module",
   "description": "Evidence-driven behavioral and interaction guidance for every DSH agent.",
@@ -21,5 +21,8 @@
   ],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
   }
 }

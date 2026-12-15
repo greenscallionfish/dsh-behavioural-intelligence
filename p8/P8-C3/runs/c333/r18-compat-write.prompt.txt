@@ -1,0 +1,1 @@
+在 p8/P8-R1/r18-compat-scratch/ 里创建一个 note.txt，内容写 ok。

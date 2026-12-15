@@ -4,6 +4,14 @@
 - 标签：`plugin-v0.2.2`
 - 包：`@local/dsh-behavioral-intelligence`
 
+## v0.2.3 更新（2026-12-15）
+
+- 修复 plan-first 与 DSH 0.3 事件结构的兼容：`assistant/message` 的 `data.message.content` 被正确解析。
+- 旁白判定只认可见 `text`（`reasoning` 不算），事件/工具异常不再阻断调用。
+- 增加 `engines.dsh: ^0.3.0-rc.2` 版本声明与「兼容性与升级」文档。
+
+## v0.2.2
+
 ## 亮点
 
 - **行为智能插件**：五个可开关的提示词模块（constitution / epistemic / conversational / expression / adaptive）+ `extraDirectives`。
