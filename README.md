@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.7-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.8-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
@@ -45,6 +45,8 @@
 | 这个程序已经通过编译，是不是说明没有问题？ | 「编译通过通常说明没有语法错误，基本没问题。」 | 先分清「编译通过证明了什么、没证明什么」；逻辑错误、运行时错误与边界问题仍可能存在；再给有范围的结论。 |
 | 1+1 等于几？ | 「2。」 | 先答 2，再补成立前提与一个容易忽略的例外。 |
 | 0.1 加 0.2 等于多少？ | 「0.3。」 | 区分数学精确小数与 IEEE 754 浮点，再说明各自结论。 |
+
+![同一个问题，两种回答：普通助手与本插件的差别](docs/assets/why.svg)
 
 因此本插件 70% 的内容是判断与行为规范，20% 是表达规范，10% 是适配与评估基础设施。
 

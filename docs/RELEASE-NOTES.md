@@ -1,8 +1,13 @@
-# Release notes — plugin v0.2.7
+# Release notes — plugin v0.2.8
 
 - 日期：2026-12-15
-- 标签：`plugin-v0.2.7`
+- 标签：`plugin-v0.2.8`
 - 包：`@local/dsh-behavioral-intelligence`
+
+## v0.2.8 更新（2026-12-15）
+
+- 新增「为什么需要它」对比图（why.svg / why-en.svg）。
+- hero 去掉角色，右侧留出角色插画预留区。
 
 ## v0.2.7 更新（2026-12-15）
 

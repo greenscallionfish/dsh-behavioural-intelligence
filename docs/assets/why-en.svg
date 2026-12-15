@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" role="img" aria-label="Why: one question, two answers">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1524"/>
+      <stop offset="100%" stop-color="#0A101C"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="440" rx="14" fill="url(#panel)" stroke="#1B3B52"/>
+  <g font-family="Inter, 'Segoe UI', 'Microsoft YaHei', system-ui, Arial, sans-serif">
+    <text x="40" y="48" fill="#F8FAFC" font-size="19" font-weight="700">Why: one question, two answers</text>
+    <text x="40" y="72" fill="#64748B" font-size="13">Not a rephrasing — a different judgment process</text>
+
+    <rect x="40" y="94" width="1020" height="54" rx="10" fill="#111C2E" stroke="#24405A"/>
+    <text x="64" y="126" fill="#94A3B8" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">You ask</text>
+    <text x="136" y="126" fill="#E2E8F0" font-size="15">“It compiled — so it is fine, right?”</text>
+
+    <rect x="40" y="176" width="480" height="180" rx="12" fill="#0E1522" stroke="#334155"/>
+    <text x="64" y="208" fill="#94A3B8" font-size="13" font-weight="700">Ordinary assistant</text>
+    <text x="64" y="246" fill="#CBD5E1" font-size="14.5">Compiling usually means no syntax errors,</text>
+    <text x="64" y="270" fill="#CBD5E1" font-size="14.5">basically fine.</text>
+    <rect x="64" y="300" width="160" height="26" rx="13" fill="#1A2333" stroke="#334155"/>
+    <text x="144" y="318" fill="#64748B" font-size="11.5" text-anchor="middle">one line, done</text>
+
+    <line x1="528" y1="266" x2="566" y2="266" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr)"/>
+
+    <rect x="580" y="176" width="480" height="180" rx="12" fill="#0E2436" stroke="#1B5A6B"/>
+    <text x="604" y="208" fill="#67E8F9" font-size="13" font-weight="700">This plugin</text>
+    <g font-size="14" fill="#D6F3FA">
+      <circle cx="612" cy="240" r="3" fill="#22D3EE"/>
+      <text x="626" y="245">First separate what compiling does and does not prove</text>
+      <circle cx="612" cy="268" r="3" fill="#22D3EE"/>
+      <text x="626" y="273">Logic, runtime and edge-case errors may still exist</text>
+      <circle cx="612" cy="296" r="3" fill="#22D3EE"/>
+      <text x="626" y="301">Keep conclusions inside evidence and state their conditions</text>
+    </g>
+    <rect x="604" y="318" width="196" height="26" rx="13" fill="#0B2B3A" stroke="#1B5A6B"/>
+    <text x="702" y="336" fill="#67E8F9" font-size="11.5" text-anchor="middle">layered · qualified · proactive</text>
+
+    <text x="40" y="404" fill="#475569" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">The difference is not more words but layering, bounded conclusions and added edges.</text>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) · [English](./README.en.md)
 
-[![version](https://img.shields.io/badge/version-0.2.7-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
+[![version](https://img.shields.io/badge/version-0.2.8-blue.svg)](https://github.com/greenscallionfish/dsh-GPT-behaviour/releases)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![dsh](https://img.shields.io/badge/dsh-%5E0.3.0--rc.2-lightgrey.svg)](./package.json)
 [![tests](https://img.shields.io/badge/tests-10%20assertions%20passing-brightgreen.svg)](./p8/P8-R1/test-plan-first.mjs)
@@ -46,6 +46,8 @@ The goal is not to teach the model a few rigorous phrases; it is to reproduce th
 | It compiled, so it's fine, right? | "Compiling usually means no syntax errors; basically fine." | First separate what compiling does and does not prove; logic errors, runtime errors and edge cases may remain; then give a bounded conclusion. |
 | What is 1+1? | "2." | Answer 2 first, then state the premise and one easily-missed exception. |
 | What is 0.1 plus 0.2? | "0.3." | Separate exact decimal mathematics from IEEE 754 floating point, then give each conclusion. |
+
+![One question, two answers: ordinary assistant vs this plugin](docs/assets/why-en.svg)
 
 About 70% of the plugin is judgment and behavior guidance, 20% is expression standards and 10% is
 activation and evaluation infrastructure.
