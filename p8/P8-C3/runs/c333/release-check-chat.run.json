@@ -1,0 +1,1 @@
+{"tag":"release-check-chat","profile":"p8-release-check","taskId":null,"sessionId":"session-77f58f67-003a-45c2-a52e-60a4c6dd8e90","scopeRoot":null,"question":"1+1 等于几？","exit":0,"elapsedSec":5.3,"toolCalls":0,"eventsFile":"release-check-chat.events.jsonl","state":"brief","stateText":"回答只用一句话，不加限定、不补例外。"}
